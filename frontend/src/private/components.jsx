@@ -1,0 +1,160 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MapPin, Phone, Share2, MessageSquare, Copy, Users, Siren } from 'lucide-react';
+import { usePrivate } from './PrivateContext.jsx';
+import { useI18n, formatDate } from '../i18n/index.jsx';
+import { telHref, smsHref, probablyPhone } from '../lib/phone.js';
+import { buildMessage, mapLink, shareText, copyText } from '../lib/location.js';
+import { api } from '../lib/api.js';
+import { load, save } from '../lib/storage.js';
+
+export function CallLink({ phone, label, variant = '' }) {
+  const { t } = useI18n();
+  const [opened, setOpened] = useState(false);
+  return (
+    <div className="call-link">
+      <a className={`btn btn-call ${variant}`} href={telHref(phone)} onClick={() => setOpened(true)}>
+        <Phone size={20} aria-hidden="true" /> <span>{label}</span>
+      </a>
+      <span className="number">{phone}</span>
+      {opened && <p className="note" role="status">{t('call.opened')}</p>}
+    </div>
+  );
+}
+
+export function ContactCalls() {
+  const { contacts } = usePrivate();
+  const { t } = useI18n();
+  return (
+    <>
+      {!probablyPhone() && <p className="notice">{t('call.unsupported')}</p>}
+      {contacts.length === 0 && <p className="empty">{t('contacts.empty')}</p>}
+      <ul className="stack plain">
+        {contacts.map((c) => (
+          <li key={c.id}><CallLink phone={c.phone} label={`${t('common.call')}: ${c.name}`} /></li>
+        ))}
+      </ul>
+      <Link className="text-link" to="/contacts"><Users size={16} aria-hidden="true" /> {t('contacts.manage')}</Link>
+    </>
+  );
+}
+
+export function LocationPanel() {
+  const { location, locate } = usePrivate();
+  const { t } = useI18n();
+  const [shareState, setShareState] = useState(null);
+  const { status, position } = location;
+
+  async function share() {
+    setShareState('opening');
+    const result = await shareText(mapLink(position));
+    if (result === 'unsupported') {
+      setShareState((await copyText(mapLink(position))) ? 'copied' : 'copy_failed');
+    } else setShareState(result);
+  }
+
+  return (
+    <section className="card" aria-label={t('loc.title')}>
+      <p role="status" className={`loc-status ${status}`} data-testid="loc-status">{t(`loc.${status}`)}</p>
+      {position && (
+        <>
+          <p className="note">{t('loc.accuracy')}: {position.accuracy} · {t('loc.time')} {formatDate(position.at, true)}</p>
+          <p className="mono">{mapLink(position)}</p>
+        </>
+      )}
+      <div className="row">
+        <button type="button" className="btn" disabled={status === 'loading'} onClick={() => { setShareState(null); locate(); }}>
+          <MapPin size={18} aria-hidden="true" /> {t(position ? 'loc.refresh' : 'loc.get')}
+        </button>
+        {position && status === 'ready' && (
+          <button type="button" className="btn btn-primary" onClick={share}>
+            <Share2 size={18} aria-hidden="true" /> {t('loc.share')}
+          </button>
+        )}
+      </div>
+      {shareState && <p className="note" role="status">{t(`msg.state.${shareState}`)}</p>}
+    </section>
+  );
+}
+
+export function MessagePanel() {
+  const { t, lang } = useI18n();
+  const { contacts, location } = usePrivate();
+  const [text, setText] = useState(() => t('msg.default'));
+  const [edited, setEdited] = useState(false);
+  const [include, setInclude] = useState(true);
+  const [recipient, setRecipient] = useState('');
+  const [state, setState] = useState('prepared');
+  useEffect(() => { if (!edited) setText(t('msg.default')); }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const message = buildMessage(text, location.position, include);
+  useEffect(() => { setState('prepared'); }, [message]);
+  const phone = contacts.find((c) => c.id === recipient)?.phone || '';
+
+  return (
+    <section className="card">
+      <label className="field">{t('msg.label')}
+        <textarea rows={4} value={text} maxLength={500} onChange={(e) => { setText(e.target.value); setEdited(true); }} />
+      </label>
+      {location.position && (
+        <label className="check"><input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} /> {t('msg.include')}</label>
+      )}
+      <pre className="preview" data-testid="msg-preview">{message}</pre>
+      <label className="field">{t('msg.recipient')}
+        <select value={recipient} onChange={(e) => setRecipient(e.target.value)}>
+          <option value="">{t('msg.noRecipient')}</option>
+          {contacts.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.phone})</option>)}
+        </select>
+      </label>
+      <div className="row">
+        <button type="button" className="btn btn-primary" disabled={!message} onClick={async () => { setState('opening'); setState(await shareText(message)); }}>
+          <Share2 size={18} aria-hidden="true" /> {t('msg.share')}
+        </button>
+        <a className="btn" href={smsHref(phone, message)} onClick={() => setState('sms')}>
+          <MessageSquare size={18} aria-hidden="true" /> {t('msg.sms')}
+        </a>
+        <button type="button" className="btn" onClick={async () => setState((await copyText(message)) ? 'copied' : 'copy_failed')}>
+          <Copy size={18} aria-hidden="true" /> {t('msg.copy')}
+        </button>
+      </div>
+      <p className="msg-state" role="status" data-testid="msg-state">{t(`msg.state.${state}`)}</p>
+    </section>
+  );
+}
+
+/** Emergency numbers are shown only if the server marks them verified. Cached for offline use. */
+export function EmergencyCall() {
+  const { t, lang } = useI18n();
+  const [cache, setCache] = useState(() => load('numbers', null));
+  const [offline, setOffline] = useState(false);
+  const [countryId, setCountryId] = useState(() => load('country', ''));
+
+  useEffect(() => {
+    let alive = true;
+    api(`/countries?lang=${lang}`).then((r) => {
+      if (!alive) return;
+      const next = { at: Date.now(), list: r.data };
+      setCache(next); setOffline(false); save('numbers', next);
+    }).catch(() => alive && setOffline(true));
+    return () => { alive = false; };
+  }, [lang]);
+
+  const country = cache?.list.find((c) => String(c.id) === String(countryId));
+  return (
+    <section className="card" aria-label={t('emergency.title')}>
+      <label className="field">{t('emergency.choose')}
+        <select value={countryId} onChange={(e) => { setCountryId(e.target.value); save('country', e.target.value); }}>
+          <option value="">—</option>
+          {cache?.list.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+        </select>
+      </label>
+      {offline && cache && <p className="note">{t('emergency.cached')} {formatDate(cache.at, true)}</p>}
+      {country?.emergency_number ? (
+        <>
+          <CallLink variant="btn-danger" phone={country.emergency_number} label={`${t('emergency.callNumber')} ${country.emergency_number}`} />
+          <p className="note">{t('emergency.verifiedOn')} {formatDate(country.emergency_verified_at)}</p>
+        </>
+      ) : <p className="notice"><Siren size={18} aria-hidden="true" /> {t('emergency.none')}</p>}
+    </section>
+  );
+}

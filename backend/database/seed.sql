@@ -1,0 +1,73 @@
+-- Reference data only. No organizations, phone numbers or emergency numbers are seeded:
+-- an administrator must enter and verify them from official sources.
+
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('sq','Shqip',1);
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('mk','Македонски',1);
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('bcms','Bosanski / Hrvatski / Srpski',1);
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('en','English',0);
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('tr','Türkçe',0);
+INSERT IGNORE INTO languages (code,name,is_ui) VALUES ('rom','Romani',0);
+
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (1,'domestic-violence',1);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (1,'sq','Mbështetje për dhunën në familje');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (1,'mk','Поддршка при семејно насилство');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (1,'bcms','Podrška kod nasilja u porodici');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (2,'shelters',2);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (2,'sq','Strehimore dhe akomodim i sigurt');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (2,'mk','Засолништа и безбедно сместување');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (2,'bcms','Skloništa i siguran smještaj');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (3,'legal',3);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (3,'sq','Ndihmë juridike');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (3,'mk','Правна помош');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (3,'bcms','Pravna pomoć');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (4,'psychological',4);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (4,'sq','Mbështetje psikologjike');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (4,'mk','Психолошка поддршка');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (4,'bcms','Psihološka podrška');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (5,'harassment',5);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (5,'sq','Mbështetje për ngacmim seksual');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (5,'mk','Поддршка при сексуално вознемирување');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (5,'bcms','Podrška kod seksualnog uznemiravanja');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (6,'womens-rights',6);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (6,'sq','Organizata për të drejtat e grave');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (6,'mk','Организации за правата на жените');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (6,'bcms','Organizacije za prava žena');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (7,'emergency',7);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (7,'sq','Shërbime emergjente');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (7,'mk','Итни служби');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (7,'bcms','Hitne službe');
+INSERT IGNORE INTO categories (id,slug,sort_order) VALUES (8,'general-safety',8);
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (8,'sq','Burime të përgjithshme për sigurinë');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (8,'mk','Општи ресурси за безбедност');
+INSERT IGNORE INTO category_translations (category_id,lang,name) VALUES (8,'bcms','Opći resursi o sigurnosti');
+
+INSERT IGNORE INTO countries (id,code) VALUES (1,'MK');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (1,'sq','Maqedonia e Veriut');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (1,'mk','Северна Македонија');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (1,'bcms','Sjeverna Makedonija');
+INSERT IGNORE INTO countries (id,code) VALUES (2,'AL');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (2,'sq','Shqipëria');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (2,'mk','Албанија');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (2,'bcms','Albanija');
+INSERT IGNORE INTO countries (id,code) VALUES (3,'XK');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (3,'sq','Kosova');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (3,'mk','Косово');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (3,'bcms','Kosovo');
+INSERT IGNORE INTO countries (id,code) VALUES (4,'BA');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (4,'sq','Bosnja dhe Hercegovina');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (4,'mk','Босна и Херцеговина');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (4,'bcms','Bosna i Hercegovina');
+INSERT IGNORE INTO countries (id,code) VALUES (5,'HR');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (5,'sq','Kroacia');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (5,'mk','Хрватска');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (5,'bcms','Hrvatska');
+INSERT IGNORE INTO countries (id,code) VALUES (6,'RS');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (6,'sq','Serbia');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (6,'mk','Србија');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (6,'bcms','Srbija');
+INSERT IGNORE INTO countries (id,code) VALUES (7,'ME');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (7,'sq','Mali i Zi');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (7,'mk','Црна Гора');
+INSERT IGNORE INTO country_translations (country_id,lang,name) VALUES (7,'bcms','Crna Gora');
+
+INSERT IGNORE INTO app_settings (setting_key,setting_value) VALUES ('review_interval_days','180');
