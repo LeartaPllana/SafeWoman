@@ -43,6 +43,9 @@ test('assistant uses the local model without a separate accept checkbox', async 
     assert.equal(request.messages.at(-1).content, 'Nuk ndihem e sigurt.');
     assert.equal(request.stream, false);
     assert.equal(request.think, false);
+    assert.equal(request.options.num_predict, 108);
+    assert.equal(request.options.temperature, 0.4);
+    assert.match(request.messages[0].content, /vetëm faktet që personi ka dhënë/);
   } finally {
     restoreDb();
     globalThis.fetch = originalFetch;
@@ -69,6 +72,89 @@ test('assistant removes unverified phone numbers from local model replies', asyn
     globalThis.fetch = originalFetch;
   }
 });
+test('assistant answers a simple Albanian greeting without calling the model', async () => {
+  const restoreDb = mockCountryQueries();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('A greeting should skip the model'); };
+  try {
+    const text = await generateSafetyAdvice({
+      messages: [{ role: 'user', content: 'Tung!' }], countryId: 1, lang: 'sq',
+    });
+    assert.equal(text, 'Tung! Si mund të të ndihmoj?');
+  } finally {
+    restoreDb();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('assistant keeps an exact verified number and rejects an altered number with the same ending', async () => {
+  const originalQuery = db.query;
+  const originalFetch = globalThis.fetch;
+  db.query = async (sql) => sql.includes('FROM countries')
+    ? [{ code: 'XK', name: 'Kosova', emergency_number: '123' }] : [];
+  globalThis.fetch = async () => Response.json({
+    message: { content: 'Call 123 if safe. Alternate contact: 999.123.' },
+  });
+  try {
+    const text = await generateSafetyAdvice({ messages: [{ role: 'user', content: 'help' }], countryId: 1, lang: 'en' });
+    assert.match(text, /Call 123 if safe/);
+    assert.doesNotMatch(text, /999/);
+  } finally {
+    db.query = originalQuery;
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('assistant can answer a short privacy question without guessing a situation or calling the model', async () => {
+  const restoreDb = mockCountryQueries();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('A simple privacy question should skip the model'); };
+  try {
+    const text = await generateSafetyAdvice({
+      messages: [{ role: 'user', content: 'Si mund ta përshkruaj shkurt situatën pa nda emra?' }],
+      countryId: 1, lang: 'sq',
+    });
+    assert.match(text, /një ose dy fjali/);
+  } finally {
+    restoreDb();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('assistant asks for the app when a first message requests blocking without naming one', async () => {
+  const restoreDb = mockCountryQueries();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('The clarification should skip the model'); };
+  try {
+    const text = await generateSafetyAdvice({
+      messages: [{ role: 'user', content: 'Kam marrë mesazhe të padashura online. Si mund ta bllokoj personin?' }],
+      countryId: 1, lang: 'sq',
+    });
+    assert.match(text, /^Cilin aplikacion/);
+  } finally {
+    restoreDb();
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('assistant drops an unfinished sentence when the model hits the response limit', async () => {
+  const restoreDb = mockCountryQueries();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({
+    message: { content: 'Which app are you using? Open the' },
+    done_reason: 'length',
+  });
+  try {
+    const text = await generateSafetyAdvice({
+      messages: [{ role: 'user', content: 'Can you suggest a next step?' }], countryId: 1, lang: 'en',
+    });
+    assert.equal(text, 'Which app are you using?');
+  } finally {
+    restoreDb();
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('assistant reports when the local model is unavailable', async () => {
   const restoreDb = mockCountryQueries();
   const originalFetch = globalThis.fetch;
@@ -112,5 +198,35 @@ test('report summary is created locally as a draft and is not saved by the assis
     globalThis.fetch = originalFetch;
     env.ollamaBaseUrl = previousUrl;
     env.ollamaModel = previousModel;
+  }
+});
+test('assistant uses distinct regional languages with existing localized country records', async () => {
+  const originalQuery = db.query;
+  const originalFetch = globalThis.fetch;
+  const countryLanguages = [];
+  let systemPrompt;
+  db.query = async (sql, params) => {
+    if (sql.includes('FROM countries')) {
+      countryLanguages.push(params[0]);
+      return [{ code: 'XK', name: 'Kosovo', emergency_number: null }];
+    }
+    return [];
+  };
+  globalThis.fetch = async (_url, init) => {
+    systemPrompt = JSON.parse(init.body).messages[0].content;
+    return Response.json({ message: { content: 'Short test reply.' } });
+  };
+  try {
+    for (const [lang, style] of [['bs', /bosanskom/], ['hr', /hrvatskom/], ['sr', /srpskom.*ekavicom/]]) {
+      await reply({
+        path: '/ai/chat',
+        body: { country_id: 3, lang, messages: [{ role: 'user', content: 'A custom question.' }] },
+      }, { json() {} });
+      assert.match(systemPrompt, style);
+    }
+    assert.deepEqual(countryLanguages, ['bcms', 'bcms', 'bcms']);
+  } finally {
+    db.query = originalQuery;
+    globalThis.fetch = originalFetch;
   }
 });

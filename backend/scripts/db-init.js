@@ -30,6 +30,15 @@ try {
   await conn.query("ALTER TABLE emergency_cases MODIFY emergency_type VARCHAR(40) NOT NULL DEFAULT 'sos_emergency'");
   await conn.query("ALTER TABLE emergency_cases MODIFY priority ENUM('urgent','high','normal') NOT NULL DEFAULT 'high'");
 
+  // The community chat room was added after some databases already had the post/comment report enum.
+  await conn.query("ALTER TABLE community_reports MODIFY content_type ENUM('post','comment','message') NOT NULL");
+  const [replyColumn] = await conn.query("SHOW COLUMNS FROM community_messages LIKE 'reply_to_id'");
+  if (!replyColumn.length) {
+    await conn.query(`ALTER TABLE community_messages
+      ADD COLUMN reply_to_id BIGINT UNSIGNED NULL AFTER body,
+      ADD CONSTRAINT fk_community_message_reply FOREIGN KEY (reply_to_id) REFERENCES community_messages(id) ON DELETE SET NULL`);
+  }
+
   const [activityColumns] = await conn.query("SHOW COLUMNS FROM user_activity_events");
   const activityColumnNames = new Set(activityColumns.map((column) => column.Field));
   await conn.query("ALTER TABLE user_activity_events MODIFY event_type ENUM('sos_activation','guide_category_opened','ai_safety_session_started','fake_call_activated','fake_call_completed') NOT NULL");

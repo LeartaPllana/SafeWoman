@@ -1,3 +1,4 @@
+import Brand from '../Brand.jsx';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, X } from 'lucide-react';
 import { usePrivate } from './PrivateContext.jsx';
@@ -23,7 +24,7 @@ export function Screen({ title, back = '/home', tone, children }) {
           <button type="button" className="icon-btn" onClick={() => navigate(back)} aria-label={t('common.back')}>
             <ArrowLeft aria-hidden="true" />
           </button>
-        ) : <span className="wordmark">Safe Her</span>}
+        ) : <Brand />}
         <QuickExit />
       </header>
       <main className="screen-main">

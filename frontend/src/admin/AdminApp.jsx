@@ -1,6 +1,7 @@
+import Brand from '../Brand.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Building2, LifeBuoy, Globe, BookOpen, Tags, Languages, BadgeCheck, Users, Siren, Activity as ActivityIcon, Settings as Cog, LogOut, Menu, ShieldAlert } from 'lucide-react';
+import { LayoutDashboard, Building2, Users, Siren, Settings as Cog, LogOut, Menu, ShieldAlert, UserRound, X } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { useI18n } from '../i18n/index.jsx';
 import { AuthContext, LangSelect, ErrorBox, Field } from './ui.jsx';
@@ -10,6 +11,7 @@ import { ServicesPage, CountriesPage, CategoriesPage, ResourcesPage } from './pa
 import { TranslationsPage, VerificationPage, AdminUsersPage, SettingsPage } from './pages/Manage.jsx';
 import { EmergencyCasesPage, UserActivityPage } from './pages/SafetyCases.jsx';
 import AIReportsPage from './pages/AIReports.jsx';
+import CommunityManagementPage from './pages/CommunityManagement.jsx';
 
 function Login({ onLogin }) {
   const { t } = useI18n();
@@ -31,13 +33,15 @@ function Login({ onLogin }) {
   return (
     <main className="login">
       <form className="card" onSubmit={submit}>
-        <p className="wordmark">Safe Her</p>
+        <div className="login-head">
+          <Brand />
+          <LangSelect />
+        </div>
         <h1>{t('admin.login')}</h1>
         <Field label={t('field.email')}><input name="email" type="email" autoComplete="username" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
         <Field label={t('admin.password')}><input name="password" type="password" autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></Field>
         <ErrorBox error={error} />
         <button className="btn btn-primary wide" disabled={busy}>{t('admin.signIn')}</button>
-        <LangSelect />
       </form>
     </main>
   );
@@ -61,14 +65,21 @@ export default function AdminApp() {
   if (!admin) return <Login onLogin={setAdmin} />;
 
   const is = (...roles) => admin.role === 'super_admin' || roles.includes(admin.role);
-  const nav = [
-    ['/', 'admin.overview', LayoutDashboard], ['/organizations', 'admin.organizations', Building2],
-    ['/services', 'admin.services', LifeBuoy], ['/countries', 'admin.countries', Globe],
-    ['/resources', 'admin.resources', BookOpen], ['/categories', 'admin.categories', Tags],
-    ['/translations', 'admin.translations', Languages], ['/verification', 'admin.verification', BadgeCheck],
-    ...(is('reviewer') ? [['/emergency-cases', 'admin.emergencyCases', Siren], ['/user-activity', 'admin.userActivity', ActivityIcon], ['/ai-safety-reports', 'admin.aiReports', ShieldAlert]] : []),
-    ...(is() ? [['/users', 'admin.users', Users]] : []), ['/settings', 'admin.settings', Cog],
+  const primaryNav = [
+    ['/', 'admin.overview', LayoutDashboard],
+    ...(is('reviewer') ? [
+      ['/ai-safety-reports', 'admin.aiReports', ShieldAlert],
+      ['/emergency-cases', 'admin.emergencyCases', Siren],
+      ['/community', 'admin.community', Users],
+    ] : []),
+    ['/organizations', 'admin.organizations', Building2],
   ];
+  const renderLink = ([to, key, Icon]) => (
+    <NavLink key={to} to={to} end={to === '/'}>
+      <Icon size={18} aria-hidden="true" />
+      {t(key)}
+    </NavLink>
+  );
   async function signOut() {
     try { await api('/auth/logout', { method: 'POST' }); } catch { await check(); return; }
     setAdmin(null);
@@ -80,14 +91,15 @@ export default function AdminApp() {
       <div className="shell">
         <aside className={menu ? 'sidebar open' : 'sidebar'}>
           <div className="side-head">
-            <span className="wordmark">Safe Her</span>
-            <button type="button" className="btn menu-toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={20} aria-hidden="true" /> {t('admin.menu')}</button>
+            <NavLink className="admin-brand-link" to="/" aria-label={t('admin.overview')}><Brand /></NavLink>
+            <button type="button" className="btn menu-toggle" aria-expanded={menu} aria-controls="dashboard-menu" onClick={() => setMenu(!menu)}>{menu ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />} {t('admin.menu')}</button>
           </div>
-          <nav>
-            {nav.map(([to, key, Icon]) => <NavLink key={to} to={to} end={to === '/'}><Icon size={18} aria-hidden="true" /> {t(key)}</NavLink>)}
+          <nav id="dashboard-menu" aria-label={t('admin.menu')}>
+            {primaryNav.map(renderLink)}
+            {renderLink(['/settings', 'admin.menu', Cog])}
           </nav>
           <div className="side-foot">
-            <p><strong>{admin.name}</strong><br /><small>{t(`role.${admin.role}`)}</small></p>
+            <div className="admin-profile"><span className="admin-profile-icon"><UserRound size={18} aria-hidden="true" /></span><div><strong>{admin.name}</strong><small>{t(`role.${admin.role}`)}</small></div></div>
             <LangSelect />
             <button type="button" className="btn wide" onClick={signOut}><LogOut size={18} aria-hidden="true" /> {t('admin.signOut')}</button>
           </div>
@@ -104,10 +116,12 @@ export default function AdminApp() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/translations" element={<TranslationsPage />} />
-            <Route path="/verification" element={<VerificationPage />} />
+            <Route path="/organizations/verification" element={<VerificationPage />} />
+            <Route path="/verification" element={<Navigate to="/organizations/verification" replace />} />
             {is('reviewer') && <Route path="/emergency-cases" element={<EmergencyCasesPage />} />}
             {is('reviewer') && <Route path="/user-activity" element={<UserActivityPage />} />}
             {is('reviewer') && <Route path="/ai-safety-reports" element={<AIReportsPage />} />}
+            {is('reviewer') && <Route path="/community" element={<CommunityManagementPage />} />}
             {is() && <Route path="/users" element={<AdminUsersPage />} />}
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

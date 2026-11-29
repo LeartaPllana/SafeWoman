@@ -1,9 +1,9 @@
 import { generateSafetyAdvice, summarizeSafetyReport } from '../services/safetyAssistantService.js';
 import { invalid } from '../utils/errors.js';
 
-const LANGS = new Set(['en', 'sq', 'mk', 'bcms']);
+const LANGS = new Set(['en', 'sq', 'mk', 'bcms', 'bs', 'hr', 'sr']);
 
-function readMessages(body) {
+export function readMessages(body) {
   if (!body || typeof body !== 'object') throw invalid({ messages: 'invalid' });
 
   if (!LANGS.has(body.lang)) throw invalid({ lang: 'invalid' });

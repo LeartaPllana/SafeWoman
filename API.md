@@ -48,4 +48,35 @@ GET routes marked * are public and return only published, verified data; staff a
 | POST /ai/text-to-speech | public, explicit `consent: true` required | Returns generated MP3 audio; not cached or stored by NORA |
 | POST /ai/speech-to-text?consent=true&lang=sq|mk|bcms | public, explicit consent and audio upload required | Accepts short WebM/MP4/WAV/MP3 audio and returns a transcript; clips/transcripts are not persisted |
 
+## Anonymous Community
+
+Community write requests use the same `X-Requested-With: nora-admin` header. A public, HttpOnly,
+SameSite=Strict random cookie manages anonymous ownership; only its SHA-256 hash is stored. No IP,
+profile, contact, or location fields are stored in the community tables. Write endpoints are rate-limited.
+Posts/comments are held as `pending`; only the author can see their own pending content until an
+authorized reviewer approves it. Reporting published content returns it to pending immediately.
+
+| Method and path | Access | Notes |
+|---|---|---|
+| GET /community/session, /community/categories | public | Creates/uses an anonymous browser session and lists active categories |
+| GET /community/posts?category=&page= | public | Recent approved posts plus only the caller's own pending posts |
+| GET/POST /community/chat/messages | anonymous session | Shared group chat. GET includes published messages and the caller's pending messages, with a chat-specific `author_code`. POST accepts `body` and an optional `reply_to_id` for a published message. Quote previews are returned only while the original is published. |
+| DELETE /community/chat/messages/:id | owner session | Scrubs the caller's own message |
+| POST /community/posts | anonymous session | `{ category, title, body }`; returns pending post |
+| PUT/DELETE /community/posts/:id | owner session | Edits return to moderation; delete scrubs post text and removes reactions |
+| GET/POST /community/posts/:id/comments | public / anonymous session | Only approved comments and the caller's own pending comments are returned; new comments need review |
+| DELETE /community/comments/:id | owner session | Hides and scrubs the comment |
+| POST /community/posts/:id/reaction | anonymous session | Toggles one support reaction per anonymous session |
+| POST /community/reports | anonymous session | `{ content_type: post\|comment\|message, content_id, reason }`; hides published content pending review |
+| GET /admin/community/stats, /posts, /comments, /messages, /reports, /categories | reviewer, super_admin | Statistics and review queues; session hashes are not exposed to the dashboard |
+| PATCH /admin/community/posts/:id/moderation, /comments/:id/moderation, /messages/:id/moderation | reviewer, super_admin | `{ action: approve\|remove }` |
+| PATCH /admin/community/posts/:id/restrict, /comments/:id/restrict, /messages/:id/restrict | reviewer, super_admin | `{ hours: 1..168 }`; temporarily restricts the content owner's anonymous session |
+| PATCH /admin/community/reports/:id | reviewer, super_admin | `{ status: resolved\|dismissed }` |
+| PATCH /admin/community/categories/:id | reviewer, super_admin | `{ status: active\|inactive }` |
+
+Community retention: deleted/removed content is scrubbed or hidden immediately and purged after 180 days;
+reports are retained for 180 days and moderation logs for 365 days. Publicly approved content remains until
+its author deletes it or a moderator removes it. Detection flags some obvious contact details, threats, and
+spam, but is imperfect; all content remains pending until human approval.
+
 `translations` format: `{ "sq": { "description": "..." }, "mk": { ... } }`.

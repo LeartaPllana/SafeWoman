@@ -23,6 +23,117 @@ CREATE TABLE IF NOT EXISTS admin_sessions (
   FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Anonymous Community: posts remain private to their author until moderator approval.
+CREATE TABLE IF NOT EXISTS community_categories (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(60) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  status ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_community_category_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_posts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  category_id INT UNSIGNED NOT NULL,
+  session_hash CHAR(64) NOT NULL,
+  pseudonym VARCHAR(60) NOT NULL DEFAULT 'Anonymous Member',
+  title VARCHAR(140) NOT NULL,
+  body TEXT NOT NULL,
+  safety_flag ENUM('none','abuse_or_threat','spam') NOT NULL DEFAULT 'none',
+  status ENUM('pending','published','removed','deleted') NOT NULL DEFAULT 'pending',
+  moderated_by INT UNSIGNED NULL,
+  moderated_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_community_posts_public (status, created_at),
+  KEY idx_community_posts_category (category_id, status, created_at),
+  KEY idx_community_posts_owner (session_hash, status),
+  FOREIGN KEY (category_id) REFERENCES community_categories(id),
+  FOREIGN KEY (moderated_by) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_comments (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  post_id BIGINT UNSIGNED NOT NULL,
+  session_hash CHAR(64) NOT NULL,
+  pseudonym VARCHAR(60) NOT NULL DEFAULT 'Anonymous Member',
+  body TEXT NOT NULL,
+  safety_flag ENUM('none','abuse_or_threat','spam') NOT NULL DEFAULT 'none',
+  status ENUM('pending','published','removed','deleted') NOT NULL DEFAULT 'pending',
+  moderated_by INT UNSIGNED NULL,
+  moderated_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_community_comments_post (post_id, status, created_at),
+  KEY idx_community_comments_owner (session_hash, status),
+  FOREIGN KEY (post_id) REFERENCES community_posts(id) ON DELETE CASCADE,
+  FOREIGN KEY (moderated_by) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_messages (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  session_hash CHAR(64) NOT NULL,
+  pseudonym VARCHAR(60) NOT NULL DEFAULT 'Anonymous Member',
+  body TEXT NOT NULL,
+  reply_to_id BIGINT UNSIGNED NULL,
+  safety_flag ENUM('none','abuse_or_threat','spam') NOT NULL DEFAULT 'none',
+  status ENUM('pending','published','removed','deleted') NOT NULL DEFAULT 'pending',
+  moderated_by INT UNSIGNED NULL,
+  moderated_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY idx_community_messages_public (status, created_at),
+  KEY idx_community_messages_owner (session_hash, status),
+  CONSTRAINT fk_community_message_reply FOREIGN KEY (reply_to_id) REFERENCES community_messages(id) ON DELETE SET NULL,
+  FOREIGN KEY (moderated_by) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_reactions (
+  post_id BIGINT UNSIGNED NOT NULL,
+  session_hash CHAR(64) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (post_id, session_hash),
+  KEY idx_community_reactions_created (created_at),
+  FOREIGN KEY (post_id) REFERENCES community_posts(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_reports (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  content_type ENUM('post','comment','message') NOT NULL,
+  content_id BIGINT UNSIGNED NOT NULL,
+  reporter_hash CHAR(64) NOT NULL,
+  reason ENUM('personal_information','abuse','dangerous_advice','spam','other') NOT NULL,
+  status ENUM('new','resolved','dismissed') NOT NULL DEFAULT 'new',
+  resolved_by INT UNSIGNED NULL,
+  resolved_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_community_reporter_content (content_type, content_id, reporter_hash),
+  KEY idx_community_reports_status (status, created_at),
+  KEY idx_community_reports_content (content_type, content_id),
+  FOREIGN KEY (resolved_by) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS community_moderation_logs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT UNSIGNED NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  entity_type VARCHAR(20) NULL,
+  entity_id BIGINT UNSIGNED NULL,
+  session_hash CHAR(64) NULL,
+  restriction_expires_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_community_mod_action (action, created_at),
+  KEY idx_community_mod_session (session_hash, action, restriction_expires_at),
+  FOREIGN KEY (admin_id) REFERENCES admin_users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO community_categories (slug, sort_order) VALUES
+  ('personal_experiences',1),('domestic_violence',2),('relationship_support',3),
+  ('online_harassment',4),('emotional_support',5),('safety_advice',6),
+  ('recovery_healing',7),('positive_stories',8),('general_discussion',9);
+
 CREATE TABLE IF NOT EXISTS languages (
   code VARCHAR(8) NOT NULL PRIMARY KEY,
   name VARCHAR(60) NOT NULL,

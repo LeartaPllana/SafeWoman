@@ -1,53 +1,69 @@
-// Generated tone (no audio files). prime() must run inside a tap so that a delayed
-// call is allowed to play sound under browser autoplay policies.
+// Original chime. Prime audio from the tap that starts or unmutes the call.
+const CHIME = [
+  [0, 783.99], [0.11, 1046.5], [0.22, 1318.51], [0.36, 1046.5],
+  [0.68, 880], [0.79, 1174.66], [0.90, 1396.91], [1.04, 1174.66],
+];
 let ctx = null;
 let loop = null;
-let nodes = [];
+let generation = 0;
+const tones = new Set();
 
 export function prime() {
   try {
-    const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
-    if (!AC) return;
-    ctx ||= new AC();
-    ctx.resume?.().catch(() => {});
+    const AudioContext = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!AudioContext) return;
+    ctx ||= new AudioContext();
+    ctx.resume().catch(() => {});
   } catch { ctx = null; }
 }
 
-function burst(start) {
-  for (const [offset, freq] of [[0, 784], [0.18, 988], [0.36, 784], [0.54, 988], [1.0, 784], [1.18, 988], [1.36, 784], [1.54, 988]]) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, start + offset);
-    gain.gain.exponentialRampToValueAtTime(0.25, start + offset + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.16);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(start + offset);
-    osc.stop(start + offset + 0.17);
-    nodes.push(osc);
+function vibrate(pattern) {
+  try { globalThis.navigator?.vibrate?.(pattern); } catch { /* optional on supported devices */ }
+}
+
+function chime(context, start) {
+  for (const [offset, frequency] of CHIME) {
+    const time = start + offset;
+    const osc = context.createOscillator();
+    const gain = context.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(0.22, time + 0.009);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.26);
+    osc.connect(gain).connect(context.destination);
+    tones.add(osc);
+    osc.onended = () => { tones.delete(osc); osc.disconnect(); gain.disconnect(); };
+    osc.start(time);
+    osc.stop(time + 0.3);
   }
 }
 
-/** Resolves true only if the browser reports that audio is actually running. */
+/** Resolves true only if the browser is running the ringtone audio. */
 export async function startRingtone() {
   stopRingtone();
+  const attempt = generation;
   prime();
-  if (!ctx) return false;
-  if (ctx.state !== 'running') {
-    await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+  const context = ctx;
+  if (!context) return false;
+  if (context.state !== 'running') {
+    await Promise.race([context.resume().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 300))]);
   }
-  if (ctx.state !== 'running') return false;
-  stopRingtone();
-  const ring = () => { nodes = []; burst(ctx.currentTime + 0.05); globalThis.navigator?.vibrate?.([400, 200, 400]); };
+  if (context.state !== 'running' || attempt !== generation) return false;
+  const ring = () => {
+    chime(context, context.currentTime + 0.04);
+    vibrate([260, 160, 260]);
+  };
   ring();
-  loop = setInterval(ring, 3200);
+  loop = setInterval(ring, 3100);
   return true;
 }
 
 export function stopRingtone() {
+  generation += 1;
   clearInterval(loop);
   loop = null;
-  for (const n of nodes) { try { n.stop(); } catch { /* already stopped */ } }
-  nodes = [];
-  try { globalThis.navigator?.vibrate?.(0); } catch { /* unsupported */ }
+  for (const tone of tones) { try { tone.stop(); } catch { /* already stopped */ } }
+  tones.clear();
+  vibrate(0);
 }

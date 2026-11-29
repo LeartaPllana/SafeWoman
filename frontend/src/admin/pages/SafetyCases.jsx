@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FileText, Phone } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useFetch } from '../../lib/useFetch.js';
 import { useI18n, formatDate } from '../../i18n/index.jsx';
+import AIReportsPage from './AIReports.jsx';
 import { ErrorBox, Loading, Pill, useAction, Field } from '../ui.jsx';
 
 const STATUSES = ['new', 'pending', 'in_progress', 'resolved'];
@@ -15,8 +18,12 @@ function CaseCard({ item, organizations, reload }) {
   const action = useAction();
   const choices = (organizations || []).filter((org) => org.country_id === item.country_id && org.status === 'verified' && org.is_published);
 
+  const hasChanges = status !== item.status || priority !== item.priority ||
+    organizationId !== String(item.assigned_organization_id ?? '');
+
   function submit(e) {
     e.preventDefault();
+    if (!hasChanges || action.busy) return;
     action.run(() => api(`/emergency-cases/${item.id}`, {
       method: 'PUT',
       body: {
@@ -28,66 +35,100 @@ function CaseCard({ item, organizations, reload }) {
   }
 
   return (
-    <article className="card case-card">
-      <div className="page-head">
+    <article className="card case-card emergency-case-card">
+      <header className="page-head emergency-case-head">
         <h2>{t('field.caseId')} #{item.id}</h2>
-        <span className={`pill ${item.status}`}>{t(`cases.status.${item.status}`)}</span>
-      </div>
+        <div className="row">
+          <span className={`pill emergency-priority emergency-priority-${item.priority}`}>{t(`cases.priority.${item.priority}`)}</span>
+          <span className={`pill emergency-status-${item.status}`}>{t(`cases.status.${item.status}`)}</span>
+        </div>
+      </header>
       <dl className="case-grid">
         <div><dt>{t('field.caseDate')}</dt><dd>{formatDate(item.created_at, true)}</dd></div>
         <div><dt>{t('field.emergencyType')}</dt><dd>{t(`cases.type.${item.emergency_type}`)}</dd></div>
         <div><dt>{t('field.country')}</dt><dd>{item.country_name} ({item.country_code})</dd></div>
-        <div><dt>{t('field.priority')}</dt><dd>{t(`cases.priority.${item.priority}`)}</dd></div>
-        <div><dt>{t('field.caseStatus')}</dt><dd>{t(`cases.status.${item.status}`)}</dd></div>
         <div><dt>{t('field.callStatus')}</dt><dd>{t(`cases.callStatus.${item.call_status}`)}</dd></div>
         <div><dt>{t('cases.caseKind')}</dt><dd>{t(item.is_demonstration ? 'cases.demonstration' : 'cases.live')}</dd></div>
         <div><dt>{t('field.assignedInstitution')}</dt><dd>{item.assigned_institution || t('cases.unassigned')}</dd></div>
       </dl>
-      <section className="case-detail">
-        <h3>{t('cases.details')}</h3>
+      <details className="case-detail emergency-case-details">
+        <summary>{t('cases.details')}</summary>
         <p>{item.details === 'sos_activation' ? t('cases.sosDetails') : item.details}</p>
         <small>{t('cases.consentAt')}: {formatDate(item.consent_at, true)}</small>
-      </section>
-      <form className="case-form grid2" onSubmit={submit}>
-        <Field label={t('field.caseStatus')}>
-          <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            {STATUSES.map((value) => <option key={value} value={value}>{t(`cases.status.${value}`)}</option>)}
-          </select>
-        </Field>
-        <Field label={t('field.priority')}>
-          <select value={priority} onChange={(e) => setPriority(e.target.value)}>
-            {PRIORITIES.map((value) => <option key={value} value={value}>{t(`cases.priority.${value}`)}</option>)}
-          </select>
-        </Field>
-        <Field label={t('field.assignedInstitution')}>
-          <select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
-            <option value="">{t('cases.unassigned')}</option>
-            {choices.map((org) => <option key={org.id} value={org.id}>{org.name}</option>)}
-          </select>
-        </Field>
-        <div className="case-save"><button className="btn btn-primary" disabled={action.busy}>{t('cases.save')}</button></div>
-        {action.feedback}
-      </form>
+      </details>
+      <details className="emergency-case-edit">
+        <summary>{t('common.edit')}</summary>
+        <form className="case-form grid2" onSubmit={submit}>
+          <Field label={t('field.caseStatus')}>
+            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              {STATUSES.map((value) => <option key={value} value={value}>{t(`cases.status.${value}`)}</option>)}
+            </select>
+          </Field>
+          <Field label={t('field.priority')}>
+            <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+              {PRIORITIES.map((value) => <option key={value} value={value}>{t(`cases.priority.${value}`)}</option>)}
+            </select>
+          </Field>
+          <Field label={t('field.assignedInstitution')}>
+            <select value={organizationId} disabled={!choices.length && !organizationId} onChange={(e) => setOrganizationId(e.target.value)}>
+              <option value="">{t('cases.unassigned')}</option>
+              {choices.map((org) => <option key={org.id} value={org.id}>{org.name}</option>)}
+            </select>
+          </Field>
+          <div className="case-save"><button className="btn btn-primary" disabled={action.busy || !hasChanges}>{t('cases.save')}</button></div>
+          {action.feedback}
+        </form>
+        {organizations && choices.length === 0 && (
+          <p className="note emergency-case-no-institution">
+            {t('guide.noContacts')} <Link to="/organizations">{t('admin.organizations')}</Link>
+          </p>
+        )}
+      </details>
     </article>
   );
 }
 
 export function EmergencyCasesPage() {
+  const { t } = useI18n();
+  const [view, setView] = useState('calls');
+  return (
+    <>
+      <h1>{t('cases.title')}</h1>
+      <div className="community-admin-tabs emergency-case-tabs" role="group" aria-label={t('cases.title')}>
+        <button type="button" aria-pressed={view === 'calls'} onClick={() => setView('calls')}><Phone size={18} aria-hidden="true" />{t('emergency.title')}</button>
+        <button type="button" aria-pressed={view === 'reports'} onClick={() => setView('reports')}><FileText size={18} aria-hidden="true" />{t('aiReports.title')}</button>
+      </div>
+      {view === 'calls' ? <EmergencyCallCases /> : <AIReportsPage embedded />}
+    </>
+  );
+}
+
+function EmergencyCallCases() {
   const { t, lang } = useI18n();
   const { data, reload, ...status } = useFetch(`/emergency-cases?lang=${lang}`);
-  const { data: organizations } = useFetch('/organizations?scope=admin&lang=sq');
+  const { data: organizations } = useFetch(`/organizations?scope=admin&lang=${lang}`);
+  const [statusFilter, setStatusFilter] = useState('');
   useEffect(() => {
     const timer = setInterval(reload, 2500);
     return () => clearInterval(timer);
   }, [reload]);
+  const cases = data?.filter((item) => !statusFilter || item.status === statusFilter);
   return (
     <>
-      <h1>{t('cases.title')}</h1>
-      <p className="notice demo-warning">{t('cases.demoWarning')}</p>
       <Loading {...status} loading={status.loading && !data} reload={reload} />
-      {data?.length === 0 && <p className="empty">{t('cases.noCases')}</p>}
+      {data?.length > 0 && (
+        <div className="card emergency-case-toolbar">
+          <Field label={t('field.caseStatus')}>
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+              <option value="">{t('common.all')}</option>
+              {STATUSES.map((value) => <option key={value} value={value}>{t(`cases.status.${value}`)}</option>)}
+            </select>
+          </Field>
+        </div>
+      )}
+      {cases?.length === 0 && <p className="empty">{t('cases.noCases')}</p>}
       <div className="stack">
-        {data?.map((item) => <CaseCard key={item.id} item={item} organizations={organizations} reload={reload} />)}
+        {cases?.map((item) => <CaseCard key={item.id} item={item} organizations={organizations} reload={reload} />)}
       </div>
     </>
   );
@@ -95,7 +136,11 @@ export function EmergencyCasesPage() {
 
 export function UserActivityPage() {
   const { t, lang } = useI18n();
-  const { data, ...status } = useFetch(`/user-activity?lang=${lang}`);
+  const { data, reload, ...status } = useFetch(`/user-activity?lang=${lang}`);
+  useEffect(() => {
+    const timer = setInterval(reload, 5000);
+    return () => clearInterval(timer);
+  }, [reload]);
   const totals = data?.totals || {};
   const cards = [
     ['activity.totalSos', totals.sos_activations],
@@ -108,7 +153,7 @@ export function UserActivityPage() {
     <>
       <h1>{t('activity.title')}</h1>
       <p className="notice">{t('activity.note')}</p>
-      <Loading {...status} loading={status.loading && !data} />
+      <Loading {...status} loading={status.loading && !data} reload={reload} />
       {data && (
         <>
           <div className="activity-totals">

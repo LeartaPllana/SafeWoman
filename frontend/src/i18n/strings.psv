@@ -73,7 +73,7 @@ sos.title|SOS Emergjencë|SOS Итен случај|SOS Hitna pomoć
 sos.button|SOS — KAM NEVOJË PËR NDIHMË|SOS — МИ ТРЕБА ПОМОШ|SOS — TREBAM POMOĆ
 sos.hint|Asgjë nuk dërgohet dhe askush nuk telefonohet pa prekjen tënde.|Ништо не се испраќа и никој не се повикува без ваш допир.|Ništa se ne šalje i niko se ne poziva bez vašeg dodira.
 sos.activeTitle|Zgjidh veprimin tani|Изберете дејство сега|Odaberite radnju sada
-sos.notContacted|NORA nuk ka njoftuar askënd dhe nuk ka kontaktuar shërbimet emergjente.|NORA никого не известила и не контактирала итни служби.|NORA nije nikoga obavijestila niti kontaktirala hitne službe.
+sos.notContacted|SHEild nuk ka njoftuar askënd dhe nuk ka kontaktuar shërbimet emergjente.|SHEild никого не известила и не контактирала итни служби.|SHEild nije nikoga obavijestila niti kontaktirala hitne službe.
 sos.shareLocation|Ndaj vendndodhjen time|Сподели ја мојата локација|Podijeli moju lokaciju
 sos.callTrusted|Telefono një person të besuar|Јави се на доверливо лице|Pozovi povjerljivu osobu
 sos.message|Përgatit mesazh emergjent|Подготви итна порака|Pripremi hitnu poruku
@@ -103,7 +103,7 @@ msg.recipient|Marrësi për SMS|Примач за SMS|Primalac SMS-a
 msg.noRecipient|Zgjidhe në aplikacionin e mesazheve|Изберете во апликацијата за пораки|Odaberite u aplikaciji za poruke
 msg.state.prepared|Mesazhi u përgatit. Nuk është dërguar.|Пораката е подготвена. Не е испратена.|Poruka je pripremljena. Nije poslana.
 msg.state.opening|Dritarja e ndarjes u hap.|Прозорецот за споделување е отворен.|Prozor za dijeljenje je otvoren.
-msg.state.handed_off|Mesazhi iu kalua një aplikacioni. NORA nuk mund të konfirmojë se u dërgua apo mbërriti — kontrolloje aty.|Пораката е предадена на апликација. NORA не може да потврди дека е испратена или доставена — проверете таму.|Poruka je predana aplikaciji. NORA ne može potvrditi da je poslana ili isporučena — provjerite tamo.
+msg.state.handed_off|Mesazhi iu kalua një aplikacioni. SHEild nuk mund të konfirmojë se u dërgua apo mbërriti — kontrolloje aty.|Пораката е предадена на апликација. SHEild не може да потврди дека е испратена или доставена — проверете таму.|Poruka je predana aplikaciji. SHEild ne može potvrditi da je poslana ili isporučena — provjerite tamo.
 msg.state.cancelled|Ndarja u anulua. Asgjë nuk u konfirmua si e dërguar.|Споделувањето е откажано. Ништо не е потврдено како испратено.|Dijeljenje je otkazano. Ništa nije potvrđeno kao poslano.
 msg.state.failed|Ndarja dështoi. Përdor SMS ose Kopjo.|Споделувањето не успеа. Користете SMS или Копирај.|Dijeljenje nije uspjelo. Koristite SMS ili Kopiraj.
 msg.state.unsupported|Ndarja nuk mbështetet këtu. Përdor SMS ose Kopjo.|Споделувањето не е поддржано тука. Користете SMS или Копирај.|Dijeljenje ovdje nije podržano. Koristite SMS ili Kopiraj.
@@ -117,7 +117,7 @@ emergency.verifiedOn|Numër i verifikuar më|Бројот е проверен н
 emergency.none|Nuk ka numër emergjent të verifikuar për këtë zgjedhje. Hap telefonin dhe shkruaj numrin lokal të emergjencës.|Нема проверен број за итни случаи за овој избор. Отворете го телефонот и внесете го локалниот број.|Nema provjerenog broja za hitne slučajeve za ovaj izbor. Otvorite telefon i unesite lokalni broj.
 emergency.cached|Pa lidhje: po shfaqet informacioni i ruajtur më|Без врска: се прикажуваат податоци зачувани на|Bez veze: prikazuju se podaci sačuvani
 call.title|Telefono dikë — Thirrje reale|Јави се на некого — Вистински повик|Pozovi nekoga — Pravi poziv
-call.explain|Kjo hap telefonin e pajisjes. Thirrja fillon vetëm kur ta konfirmosh atje. NORA nuk di nëse thirrja u realizua.|Ова го отвора телефонот на уредот. Повикот започнува само кога ќе го потврдите таму. NORA не знае дали повикот е остварен.|Ovo otvara telefon uređaja. Poziv počinje tek kada ga tamo potvrdite. NORA ne zna da li je poziv ostvaren.
+call.explain|Kjo hap telefonin e pajisjes. Thirrja fillon vetëm kur ta konfirmosh atje. SHEild nuk di nëse thirrja u realizua.|Ова го отвора телефонот на уредот. Повикот започнува само кога ќе го потврдите таму. SHEild не знае дали повикот е остварен.|Ovo otvara telefon uređaja. Poziv počinje tek kada ga tamo potvrdite. SHEild ne zna da li je poziv ostvaren.
 call.unsupported|Kjo pajisje ndoshta nuk mund të bëjë thirrje. Shkruaje numrin në një telefon.|Овој уред веројатно не може да повикува. Внесете го бројот на телефон.|Ovaj uređaj vjerovatno ne može pozivati. Unesite broj na telefonu.
 call.opened|U kërkua hapja e telefonit. Nëse nuk ndodhi asgjë, thirre numrin me dorë.|Побарано е отворање на телефонот. Ако ништо не се случи, повикајте го бројот рачно.|Zatraženo je otvaranje telefona. Ako se ništa nije desilo, pozovite broj ručno.
 call.select|Zgjidh një kontakt|Изберете контакт|Odaberite kontakt
@@ -142,13 +142,18 @@ fake.custom|Emër i personalizuar (opsional)|Свое име (по избор)|V
 fake.delay5|Pas 5 sekondash|По 5 секунди|Za 5 sekundi
 fake.delay10|Pas 10 sekondash|По 10 секунди|Za 10 sekundi
 fake.sound|Zile|Мелодија|Zvono
-fake.explain|Kjo është simulim brenda NORA, jo thirrje reale, dhe askush nuk kontaktohet. Funksionon vetëm kur aplikacioni është i hapur dhe ekrani aktiv. Zilja varet nga volumi, modaliteti pa zë dhe shfletuesi.|Ова е симулација во NORA, не вистински повик, и никој не се контактира. Работи само додека апликацијата е отворена и екранот активен. Звукот зависи од јачината, тивкиот режим и прелистувачот.|Ovo je simulacija unutar NORA, nije pravi poziv i niko se ne kontaktira. Radi samo dok je aplikacija otvorena i ekran aktivan. Zvuk zavisi od glasnoće, nečujnog načina i preglednika.
+fake.explain|Kjo është simulim brenda SHEild, jo thirrje reale, dhe askush nuk kontaktohet. Funksionon vetëm kur aplikacioni është i hapur dhe ekrani aktiv. Zilja varet nga volumi, modaliteti pa zë dhe shfletuesi.|Ова е симулација во SHEild, не вистински повик, и никој не се контактира. Работи само додека апликацијата е отворена и екранот активен. Звукот зависи од јачината, тивкиот режим и прелистувачот.|Ovo je simulacija unutar SHEild, nije pravi poziv i niko se ne kontaktira. Radi samo dok je aplikacija otvorena i ekran aktivan. Zvuk zavisi od glasnoće, nečujnog načina i preglednika.
 fake.incoming|Thirrje hyrëse|Дојдовен повик|Dolazni poziv
 fake.answer|Përgjigju|Одговори|Odgovori
 fake.decline|Refuzo|Одбиј|Odbij
 fake.end|Mbyll|Прекини|Prekini
 fake.mute|Fik zilen|Исклучи звук|Isključi zvono
 fake.unmute|Ndiz zilen|Вклучи звук|Uključi zvono
+fake.playVoice|Luaj zërin|Пушти глас|Pusti glas
+fake.voice|Zëri|Глас|Glas
+fake.callOptions|Opsionet e thirrjes|Опции за повикот|Opcije poziva
+fake.ringOn|Ndiz zilen|Пушти го ѕвонењето|Uključi zvono
+fake.ringMute|Fik zilen|Исклучи го ѕвонењето|Utišaj zvono
 fake.soundBlocked|Shfletuesi e bllokoi zërin.|Прелистувачот го блокира звукот.|Preglednik je blokirao zvuk.
 fake.waiting|Në pritje|Се чека|Čekanje
 fake.simulated|simulim|симулација|simulacija
@@ -180,9 +185,9 @@ privacy.title|Privatësia dhe kufizimet|Приватност и ограничу
 privacy.1|Nuk kërkohet regjistrim. Aktiviteti anonim regjistrohet vetëm me pëlqimin tënd.|Не е потребна регистрација. Анонимната активност се бележи само со ваша согласност.|Registracija nije potrebna. Anonimna aktivnost bilježi se samo uz vaš pristanak.
 privacy.2|Kontaktet dhe cilësimet ruhen vetëm në këtë pajisje. Vendndodhja dhe mesazhet nuk i dërgohen serverit tonë.|Контактите и поставките остануваат само на овој уред. Локацијата и пораките не се испраќаат на нашиот сервер.|Kontakti i postavke ostaju samo na ovom uređaju. Lokacija i poruke ne šalju se na naš server.
 privacy.3|Serveri merr kërkesat për informacion publik, përfshirë tekstin e kërkimit. Ai dhe rrjeti mund të shohin adresën tënde IP.|Серверот ги прима барањата за јавни информации, вклучително и текстот за пребарување. Тој и мрежата може да ја видат вашата IP-адреса.|Server prima zahtjeve za javne informacije, uključujući tekst pretrage. On i mreža mogu vidjeti vašu IP adresu.
-privacy.4|NORA nuk është e padukshme. Historiku, aktiviteti i sistemit, njoftimet, regjistri i thirrjeve, SMS-të dhe programet e përgjimit mund të zbulojnë përdorimin.|NORA не е невидлива. Историјата, активноста на системот, известувањата, дневникот на повици, SMS и софтверот за следење може да откријат користење.|NORA nije nevidljiva. Historija, aktivnost sistema, obavijesti, dnevnik poziva, SMS i softver za nadzor mogu otkriti korištenje.
+privacy.4|SHEild nuk është e padukshme. Historiku, aktiviteti i sistemit, njoftimet, regjistri i thirrjeve, SMS-të dhe programet e përgjimit mund të zbulojnë përdorimin.|SHEild не е невидлива. Историјата, активноста на системот, известувањата, дневникот на повици, SMS и софтверот за следење може да откријат користење.|SHEild nije nevidljiva. Historija, aktivnost sistema, obavijesti, dnevnik poziva, SMS i softver za nadzor mogu otkriti korištenje.
 privacy.5|«Dil shpejt» kthen kalkulatorin, por nuk fshin gjurmët e pajisjes.|„Брз излез“ го враќа калкулаторот, но не ги брише трагите на уредот.|„Brzi izlaz“ vraća kalkulator, ali ne briše tragove na uređaju.
-privacy.erase|Fshi të dhënat e NORA nga kjo pajisje|Избриши ги податоците на NORA од овој уред|Obriši NORA podatke s ovog uređaja
+privacy.erase|Fshi të dhënat e SHEild nga kjo pajisje|Избриши ги податоците на SHEild од овој уред|Obriši SHEild podatke s ovog uređaja
 privacy.eraseConfirm|Të fshihen kontaktet dhe cilësimet?|Да се избришат контактите и поставките?|Obrisati kontakte i postavke?
 privacy.erased|Të dhënat lokale u fshinë.|Локалните податоци се избришани.|Lokalni podaci su obrisani.
 status.pending|Në pritje|Во очекување|Na čekanju
@@ -284,14 +289,14 @@ home.guideText|Hapa praktikë për situata të vështira.|Практични ч�
 sos.moreTools|Mjete të tjera emergjente|Други алатки за итни случаи|Ostali alati za hitne slučajeve
 sos.country|Shteti për thirrjen emergjente|Држава за итен повик|Država za hitni poziv
 sos.noVerified|Nuk ka numër emergjent të verifikuar për këtë shtet. Mos përdorim numra të paverifikuar.|Нема проверен број за итни случаи за оваа држава. Не користиме непроверени броеви.|Za ovu državu nema provjerenog broja za hitne slučajeve. Ne koristimo neprovjerene brojeve.
-sos.temporaryContact|Ky është kontakt i përkohshëm i NORA-s, jo polici ose shërbim emergjent.|Ова е привремен контакт на NORA, не е полиција или итна служба.|Ovo je privremeni kontakt NORA-e, nije policija niti hitna služba.
-sos.reportConsent|Pajtohem të dërgoj raportin minimal te sistemi demonstrues i rasteve NORA.|Се согласувам да испратам минимален извештај до демонстрацискиот систем за случаи на NORA.|Pristajem poslati minimalni izvještaj u demonstracijski sistem slučajeva NORA.
+sos.temporaryContact|Ky është kontakt i përkohshëm i SHEild-s, jo polici ose shërbim emergjent.|Ова е привремен контакт на SHEild, не е полиција или итна служба.|Ovo je privremeni kontakt SHEild-e, nije policija niti hitna služba.
+sos.reportConsent|Pajtohem të dërgoj raportin minimal te sistemi demonstrues i rasteve SHEild.|Се согласувам да испратам минимален извештај до демонстрацискиот систем за случаи на SHEild.|Pristajem poslati minimalni izvještaj u demonstracijski sistem slučajeva SHEild.
 sos.reportConsentDetails|Ruhet vetëm shteti, koha, përparësia urgjente dhe aktivizimi i SOS-it. Nuk dërgohen emri, kontakti, mesazhi ose vendndodhja. Rastet fshihen 90 ditë pasi shënohen të zgjidhura.|Се чуваат само државата, времето, итниот приоритет и активирањето на SOS. Не се испраќаат име, контакти, порака или локација. Случаите се бришат 90 дена по означувањето како решени.|Čuvaju se samo država, vrijeme, hitni prioritet i aktivacija SOS-a. Ne šalju se ime, kontakti, poruka ni lokacija. Slučajevi se brišu 90 dana nakon označavanja kao riješeni.
 sos.reportSending|Raporti po dërgohet…|Извештајот се испраќа…|Izvještaj se šalje…
-sos.reportSubmitted|Raporti u pranua nga sistemi demonstrues i rasteve. NORA nuk mund të dijë nëse telefonata u krye.|Демонстрацискиот систем за случаи го прими извештајот. NORA не може да знае дали повикот е остварен.|Demonstracijski sistem slučajeva primio je izvještaj. NORA ne može znati je li poziv obavljen.
-sos.reportFailed|Raporti nuk u dërgua. NORA nuk ka njoftuar askënd; provo numrin e verifikuar drejtpërdrejt.|Извештајот не е испратен. NORA не известила никого; обидете се директно со проверениот број.|Izvještaj nije poslan. NORA nikoga nije obavijestila; pokušajte direktno pozvati provjereni broj.
+sos.reportSubmitted|Raporti u pranua nga sistemi demonstrues i rasteve. SHEild nuk mund të dijë nëse telefonata u krye.|Демонстрацискиот систем за случаи го прими извештајот. SHEild не може да знае дали повикот е остварен.|Demonstracijski sistem slučajeva primio je izvještaj. SHEild ne može znati je li poziv obavljen.
+sos.reportFailed|Raporti nuk u dërgua. SHEild nuk ka njoftuar askënd; provo numrin e verifikuar drejtpërdrejt.|Извештајот не е испратен. SHEild не известила никого; обидете се директно со проверениот број.|Izvještaj nije poslan. SHEild nikoga nije obavijestila; pokušajte direktno pozvati provjereni broj.
 sos.notMonitored|Sistemi demonstrues nuk monitorohet dhe nuk është shërbim reagimi emergjent.|Демонстрацискиот систем не се следи и не е служба за итен одговор.|Demonstracijski sistem se ne prati i nije služba za hitni odgovor.
-sos.dialerNotice|Aplikacioni i telefonit mund të kërkojë konfirmimin tënd. NORA nuk mund të konfirmojë nëse telefonata u krye.|Телефонската апликација може да побара потврда. NORA не може да потврди дали повикот е остварен.|Aplikacija telefona može tražiti potvrdu. NORA ne može potvrditi je li poziv obavljen.
+sos.dialerNotice|Aplikacioni i telefonit mund të kërkojë konfirmimin tënd. SHEild nuk mund të konfirmojë nëse telefonata u krye.|Телефонската апликација може да побара потврда. SHEild не може да потврди дали повикот е остварен.|Aplikacija telefona može tražiti potvrdu. SHEild ne može potvrditi je li poziv obavljen.
 guide.title|Udhëzuesi i sigurisë|Водич за безбедност|Vodič za sigurnost
 guide.intro|Zgjidh situatën dhe lexo hapat e shkurtër. Zgjidh vetëm atë që duket më e sigurt për ty.|Изберете ситуација и прочитајте ги кратките чекори. Изберете само она што ви изгледа најбезбедно.|Odaberite situaciju i pročitajte kratke korake. Izaberite samo ono što vam djeluje najsigurnije.
 guide.immediate|Çfarë të bësh menjëherë|Што да направите веднаш|Šta učiniti odmah
@@ -302,7 +307,7 @@ guide.country|Shteti për kontaktet e verifikuara|Држава за провер
 guide.contacts|Organizata dhe kontakte të verifikuara|Проверени организации и контакти|Provjerene organizacije i kontakti
 guide.noContacts|Nuk ka kontakte të verifikuara për këtë temë dhe shtet. Shiko drejtorinë e mbështetjes.|Нема проверени контакти за оваа тема и држава. Проверете го каталогот за поддршка.|Nema provjerenih kontakata za ovu temu i državu. Pogledajte direktorij podrške.
 guide.directory|Hap drejtorinë e mbështetjes|Отворете го каталогот за поддршка|Otvori direktorij podrške
-guide.note|Udhëzime të përgjithshme, jo plan individual sigurie. Në rrezik të menjëhershëm, telefono shërbimin lokal të emergjencës. Kontakti i vetëm me NORA-n nuk njofton urgjencën.|Општи насоки, не индивидуален план за безбедност. При непосредна опасност јавете се на локалната итна служба. Самото користење на NORA не ја известува итната служба.|Opće smjernice, ne lični plan sigurnosti. U neposrednoj opasnosti pozovite lokalnu hitnu službu. Korištenje NORA-e samo po sebi ne obavještava hitnu službu.
+guide.note|Udhëzime të përgjithshme, jo plan individual sigurie. Në rrezik të menjëhershëm, telefono shërbimin lokal të emergjencës. Kontakti i vetëm me SHEild-n nuk njofton urgjencën.|Општи насоки, не индивидуален план за безбедност. При непосредна опасност јавете се на локалната итна служба. Самото користење на SHEild не ја известува итната служба.|Opće smjernice, ne lični plan sigurnosti. U neposrednoj opasnosti pozovite lokalnu hitnu službu. Korištenje SHEild-e samo po sebi ne obavještava hitnu službu.
 guide.reference|Burime zyrtare për sigurinë|Ресурси со насоки за безбедност|Izvori sigurnosnih smjernica
 guide.category.domestic|Dhuna në familje|Семејно насилство|Nasilje u porodici
 guide.category.physical|Sulm fizik|Физички напад|Fizički napad
@@ -342,9 +347,9 @@ guide.public.avoid|Mos shko në vend të izoluar dhe mos hip në automjetin e nj
 guide.public.help|Kërko ndihmë nga sigurimi ose stafi i vendit, shërbimi emergjent apo kontaktet lokale të verifikuara më poshtë.|Побарајте помош од обезбедувањето или персоналот на местото, итната служба или проверени локални контакти подолу.|Zatražite pomoć od zaštitara ili osoblja, hitne službe ili provjerenih lokalnih kontakata ispod.
 guide.emergency.immediate|Telefono numrin e verifikuar lokal dhe trego operatorit ku je dhe çfarë po ndodh nëse mundesh.|Повикајте го проверениот локален број и кажете му на операторот каде сте и што се случува ако можете.|Pozovite provjereni lokalni broj i recite operateru gdje ste i šta se događa ako možete.
 guide.emergency.leave|Ndiq udhëzimet e operatorit dhe shko drejt një vendi publik më të sigurt nëse mundesh.|Следете ги упатствата на операторот и одете кон побезбедно јавно место ако можете.|Slijedite upute operatera i otiđite na sigurnije javno mjesto ako možete.
-guide.emergency.avoid|Mos prit përgjigje nga stafi i NORA-s. Raportet shkojnë vetëm në sistem demonstrues dhe nuk kontaktojnë urgjencën.|Не чекајте одговор од персоналот на NORA. Извештаите одат само во демонстрациски систем и не ја контактираат итната служба.|Ne čekajte odgovor osoblja NORA-e. Izvještaji idu samo u demonstracijski sistem i ne kontaktiraju hitne službe.
+guide.emergency.avoid|Mos prit përgjigje nga stafi i SHEild-s. Raportet shkojnë vetëm në sistem demonstrues dhe nuk kontaktojnë urgjencën.|Не чекајте одговор од персоналот на SHEild. Извештаите одат само во демонстрациски систем и не ја контактираат итната служба.|Ne čekajte odgovor osoblja SHEild-e. Izvještaji idu samo u demonstracijski sistem i ne kontaktiraju hitne službe.
 guide.emergency.help|Përdor shërbimet emergjente të verifikuara më poshtë. Nëse nuk shfaqet numër, përdor vetëm numrin zyrtar që e njeh.|Користете ги проверените итни служби подолу. Ако нема прикажан број, користете само официјален број што го знаете.|Koristite provjerene hitne službe u nastavku. Ako broj nije prikazan, koristite samo službeni broj koji poznajete.
-privacy.activityConsent|Lejo regjistrimin anonim të disa ngjarjeve të NORA-s|Дозволете анонимно бележење на некои настани во NORA|Dozvoli anonimno bilježenje nekih događaja u NORA-i
+privacy.activityConsent|Lejo regjistrimin anonim të disa ngjarjeve të SHEild-s|Дозволете анонимно бележење на некои настани во SHEild|Dozvoli anonimno bilježenje nekih događaja u SHEild-i
 privacy.activityDetails|Opsionale dhe e çaktivizuar si parazgjedhje. Ruhet vetëm lloji i ngjarjes dhe koha për deri në 90 ditë. Nuk ruhen identiteti, kontakti, mesazhet ose vendndodhja.|Изборно и стандардно исклучено. Се чуваат само типот и времето на настанот до 90 дена. Не се чуваат идентитет, контакти, пораки или локација.|Opcionalno i isključeno po zadanim postavkama. Čuvaju se samo vrsta i vrijeme događaja do 90 dana. Ne čuvaju se identitet, kontakti, poruke ni lokacija.
 admin.emergencyCases|Rastet emergjente|Итни случаи|Hitni slučajevi
 admin.userActivity|Aktiviteti i përdoruesve|Активност на корисници|Aktivnost korisnika
@@ -355,7 +360,7 @@ cases.noInstitutions|Nuk ka organizata të verifikuara në këtë shtet për cak
 cases.unassigned|Pa institucion të caktuar|Нема доделена институција|Nije dodijeljena institucija
 cases.save|Ruaj përditësimet|Зачувај ги промените|Sačuvaj izmjene
 cases.details|Detajet e rastit|Детали за случајот|Detalji slučaja
-cases.sosDetails|Përdoruesja zgjodhi SOS-in. NORA nuk mund të dijë nëse u hap aplikacioni i telefonit ose nëse telefonata u krye.|Корисникот избра SOS. NORA не може да знае дали се отворила телефонската апликација или дали повикот е остварен.|Korisnica je odabrala SOS. NORA ne može znati je li se otvorila telefonska aplikacija ili je poziv obavljen.
+cases.sosDetails|Përdoruesja zgjodhi SOS-in. SHEild nuk mund të dijë nëse u hap aplikacioni i telefonit ose nëse telefonata u krye.|Корисникот избра SOS. SHEild не може да знае дали се отворила телефонската апликација или дали повикот е остварен.|Korisnica je odabrala SOS. SHEild ne može znati je li se otvorila telefonska aplikacija ili je poziv obavljen.
 cases.consentAt|Pëlqimi u regjistrua|Согласноста е забележана|Pristanak zabilježen
 cases.status.new|I ri|Нов|Novo
 cases.status.pending|Në pritje|На чекање|Na čekanju
@@ -385,7 +390,7 @@ error.emergency_number_unverified|Nuk ka numër emergjent të verifikuar për k�
 error.institution_not_verified|Institucioni i caktuar duhet të jetë organizatë e verifikuar në të njëjtin shtet.|Доделената институција мора да биде проверена организација во истата држава.|Dodijeljena institucija mora biti provjerena organizacija u istoj državi.
 home.assistant|Asistenti AI i sigurisë|AI асистент за безбедност|AI asistent za sigurnost
 home.assistantText|Merr udhëzim praktik për situatën tënde.|Добиј практични совети за твојата ситуација.|Dobij praktične savjete za svoju situaciju.
-field.demo_contact|Numri demonstrues i NORA-s|Демо број на NORA|Demo broj NORA-e
+field.demo_contact|Numri demonstrues i SHEild-s|Демо број на SHEild|Demo broj SHEild-e
 field.callStatus|Statusi i thirrjes|Статус на повикот|Status poziva
 cases.callStatus.dialer_opened|Hapësja e telefonit u hap|Телефонскиот бирач е отворен|Otvoren birač telefona
 cases.caseKind|Lloji i rastit|Вид на случај|Vrsta slučaja
@@ -403,18 +408,18 @@ activity.byCountry|Përdorimi sipas shtetit|Употреба по држава|U
 activity.daily|Aktiviteti ditor|Дневна активност|Dnevna aktivnost
 activity.weekly|Aktiviteti javor|Неделна активност|Sedmična aktivnost
 ai.title|Asistenti AI i sigurisë|AI асистент за безбедност|AI asistent za sigurnost
-ai.disclaimer|Ky asistent ofron udhëzim praktik, nuk zëvendëson shërbimet emergjente apo ndihmën profesionale. NORA është demonstrim dhe nuk monitorohet.|Овој асистент дава практични совети, но не ги заменува итните служби или стручната помош. NORA е демонстрација и не се следи.|Ovaj asistent daje praktične savjete, ali ne zamjenjuje hitne službe ni stručnu pomoć. NORA je demonstracija i niko je ne nadzire.
-ai.consent|E kuptoj që mesazhi im dërgohet te ofruesi AI për përgjigje dhe NORA nuk e ruan bisedën.|Разбирам дека пораката се испраќа до AI-провајдер за одговор и NORA не го чува разговорот.|Razumijem da se moja poruka šalje AI pružaocu radi odgovora i da NORA ne čuva razgovor.
+ai.disclaimer|Ky asistent ofron udhëzim praktik, nuk zëvendëson shërbimet emergjente apo ndihmën profesionale. SHEild është demonstrim dhe nuk monitorohet.|Овој асистент дава практични совети, но не ги заменува итните служби или стручната помош. SHEild е демонстрација и не се следи.|Ovaj asistent daje praktične savjete, ali ne zamjenjuje hitne službe ni stručnu pomoć. SHEild je demonstracija i niko je ne nadzire.
+ai.consent|E kuptoj që mesazhi im dërgohet te ofruesi AI për përgjigje dhe SHEild nuk e ruan bisedën.|Разбирам дека пораката се испраќа до AI-провајдер за одговор и SHEild не го чува разговорот.|Razumijem da se moja poruka šalje AI pružaocu radi odgovora i da SHEild ne čuva razgovor.
 ai.consentRequired|Lexo dhe prano njoftimin e privatësisë para se të dërgosh mesazh.|Прочитај и прифати го известувањето за приватност пред да испратиш порака.|Pročitaj i prihvati obavijest o privatnosti prije slanja poruke.
 ai.country|Shteti për burime lokale|Држава за локални ресурси|Država za lokalne resurse
 ai.selectCountry|Zgjidh shtetin|Избери држава|Odaberi državu
-ai.welcome|Më trego çfarë po ndodh. Mund të shkruash vetëm aq sa ndihesh e sigurt të ndash.|Кажи ми што се случува. Сподели само онолку колку што се чувствуваш безбедно.|Reci mi šta se dešava. Podijeli samo onoliko koliko se osjećaš sigurno.
+ai.welcome|Zgjidh një pyetje të shpejtë ose shkruaj çfarë po ndodh. Përgjigjja vjen në gjuhën e zgjedhur.|Избери брзо прашање или напиши што се случува. Одговорот ќе биде на избраниот јазик.|Izaberi brzo pitanje ili napiši šta se dešava. Odgovor će biti na izabranom jeziku.
 ai.suggestion1|Partneri po më kërcënon. Çfarë të bëj?|Партнерот ми се заканува. Што да правам?|Partner mi prijeti. Šta da uradim?
 ai.suggestion2|Dikush po më ndjek. Si të qëndroj e sigurt?|Некој ме следи. Како да останам безбедна?|Neko me prati. Kako da ostanem sigurna?
 ai.suggestion3|Po përjetoj ngacmim në internet. Çfarë mund të bëj?|Доживувам вознемирување на интернет. Што можам да направам?|Doživljavam uznemiravanje na internetu. Šta mogu uraditi?
 ai.suggestion4|Nuk ndihem e sigurt në shtëpi.|Не се чувствувам безбедно дома.|Ne osjećam se sigurno kod kuće.
 ai.you|Ti|Ти|Ti
-ai.name|Asistenti NORA|NORA асистент|NORA asistent
+ai.name|Asistenti SHEild|SHEild асистент|SHEild asistent
 ai.input|Shkruaj mesazhin tënd…|Напиши порака…|Napiši poruku…
 ai.send|Dërgo|Испрати|Pošalji
 ai.new|Bisedë e re|Нов разговор|Novi razgovor
@@ -423,7 +428,7 @@ ai.error|Nuk u mor përgjigje. Provo përsëri kur të jetë e sigurt.|Не до
 ai.notConfigured|Modeli lokal i AI-së nuk është i disponueshëm. Sigurohu që Ollama po punon dhe qwen3:8b është i instaluar.|Локалниот AI модел не е достапен. Провери дали Ollama работи и дали qwen3:8b е инсталиран.|Lokalni AI model nije dostupan. Provjeri da li Ollama radi i da li je qwen3:8b instaliran.
 fake.voiceNotice|Një zë sintetik i pajisjes do të shqiptojë fraza të përgjithshme.|Уредот ќе изговори општи фрази со синтетички глас.|Uređaj će izgovarati opće fraze sintetičkim glasom.
 fake.voiceFallback|Audioja nuk është e disponueshme; frazat shfaqen në ekran.|Аудиото не е достапно; фразите се прикажуваат на екранот.|Audio nije dostupna; fraze su prikazane na ekranu.
-ai.audioPrivacy|Audio opsionale: kur e zgjedh, zëri dërgohet te ofruesi AI për përpunim dhe nuk ruhet nga NORA.|Опционално аудио: кога ќе изберете, гласот се испраќа до AI провајдерот за обработка и NORA не го зачувува.|Opcionalni zvuk: kada izaberete, glas se šalje AI provajderu na obradu i NORA ga ne pohranjuje.
+ai.audioPrivacy|Audio opsionale: kur e zgjedh, zëri dërgohet te ofruesi AI për përpunim dhe nuk ruhet nga SHEild.|Опционално аудио: кога ќе изберете, гласот се испраќа до AI провајдерот за обработка и SHEild не го зачувува.|Opcionalni zvuk: kada izaberete, glas se šalje AI provajderu na obradu i SHEild ga ne pohranjuje.
 ai.listen|Dëgjo|Слушај|Slušaj
 ai.stopAudio|Ndalo audion|Стопирај го аудиото|Zaustavi zvuk
 ai.voiceInput|Shkruaj me zë|Говорен unos|Govorni unos
@@ -431,7 +436,7 @@ ai.stopRecording|Ndalo regjistrimin|Стопирај го снимањето|Zau
 ai.audioUnavailable|Audioja AI nuk është e disponueshme tani. Mund të vazhdosh me tekst.|AI аудиото не е достапно сега. Можете да продолжите со текст.|AI zvuk trenutno nije dostupan. Možete nastaviti tekstom.
 ai.voiceUnavailable|Mikrofoni ose transkriptimi nuk është i disponueshëm. Provo me tekst.|Микрофонот или транскрипцијата не се достапни. Обидете се со текст.|Mikrofon ili transkripcija nisu dostupni. Pokušajte tekstom.
 fake.enableAi|Aktivizo bisedën AI (mikrofoni dërgohet për përpunim)|Овозможи AI разговор (микрофонот се испраќа на обработка)|Omogući AI razgovor (mikrofon se šalje na obradu)
-fake.aiConsentNotice|Kur flet, audioja dërgohet te ofruesi AI dhe nuk ruhet nga NORA.|Кога зборувате, аудиото се испраќа до AI провајдерот и NORA не го зачувува.|Kada govorite, zvuk se šalje AI provajderu i NORA ga ne pohranjuje.
+fake.aiConsentNotice|Kur flet, audioja dërgohet te ofruesi AI dhe nuk ruhet nga SHEild.|Кога зборувате, аудиото се испраќа до AI провајдерот и SHEild не го зачувува.|Kada govorite, zvuk se šalje AI provajderu i SHEild ga ne pohranjuje.
 fake.talk|Fol|Зборувај|Govori
 fake.stopRecording|Ndalo mikrofonin|Стопирај го микрофонот|Zaustavi mikrofon
 fake.thinking|Po përgjigjet…|Одговара…|Odgovara…
@@ -441,9 +446,131 @@ fake.stopAudio|Ndalo audion|Стопирај аудио|Zaustavi zvuk
 ai.responseLanguage|Gjuha e përgjigjes|Јазик на одговорот|Jezik odgovora
 guide.category.other|Tjetër|Друго|Drugo
 ai.reportThis|Raporto situatën|Пријави ја ситуацијата|Prijavi situaciju
+home.community|Komuniteti anonim|Анонимна заедница|Anonimna zajednica
+home.communityText|Ndani përvoja dhe mbështetni njëra-tjetrën në mënyrë anonime.|Споделувај искуства и поддржувај се анонимно.|Podijelite iskustva i pružite anonimnu podršku.
+community.title|Komuniteti anonim|Анонимна заедница|Anonimna zajednica
+community.slogan|Zëra anonimë. Përvoja të përbashkëta. Më të forta së bashku.|Анонимни гласови. Заеднички искуства. Посилни заедно.|Anonimni glasovi. Zajednička iskustva. Zajedno smo jače.
+community.safetyNotice|Komunitet demonstrues. Postimet dhe komentet mbeten private derisa t’i miratojë administratori. Raportimet nuk monitorohen vazhdimisht; mos e përdor për ndihmë urgjente. Mos ndaj të dhëna identifikuese.|Демо-заедница. Објавите и коментарите остануваат приватни додека администратор не ги одобри. Пријавите не се следат постојано; не користи ја за итна помош. Не споделувај податоци што те идентификуваат.|Demo zajednica. Objave i komentari ostaju privatni dok ih administrator ne odobri. Prijave se ne prate stalno; ne koristi ovo za hitnu pomoć. Ne dijelite podatke koji vas mogu identifikovati.
+community.peerNotice|Anëtaret nuk verifikohen. Këshillat janë nga bashkëmoshatare dhe nuk zëvendësojnë ndihmën profesionale ose emergjente.|Членките не се проверуваат. Советите се од други членки и не се замена за стручна или итна помош.|Članice nisu verifikovane. Savjeti su od vršnjakinja i ne zamjenjuju stručnu ili hitnu pomoć.
+community.share|Ndaj përvojën tënde|Сподели го своето искуство|Podijeli svoje iskustvo
+community.recent|Bisedat e fundit|Последни разговори|Nedavni razgovori
+community.category|Kategoria|Категорија|Kategorija
+community.all|Të gjitha|Сите|Sve
+community.titleField|Titulli|Наслов|Naslov
+community.story|Përvoja ose pyetja jote|Твоето искуство или прашање|Tvoje iskustvo ili pitanje
+community.privacyReminder|Para publikimit, hiq emrat, adresat, numrat e telefonit dhe hollësitë që mund të tregojnë kush je.|Пред објавување, отстрани имиња, адреси, телефонски броеви и детали што може да откријат кој си.|Prije objave uklonite imena, adrese, brojeve telefona i detalje koji mogu otkriti ko ste.
+community.preview|Shiko paraprakisht|Прегледај|Pregledaj
+community.previewNotice|Ky postim dërgohet fillimisht për shqyrtim dhe shihet vetëm nga ti derisa të miratohet.|Објавата прво се испраќа на проверка и ја гледаш само ти додека не биде одобрена.|Objava se prvo šalje na pregled i vidiš je samo ti dok ne bude odobrena.
+community.backEdit|Ndrysho|Уреди|Uredi
+community.publish|Dërgo në mënyrë anonime|Испрати анонимно|Pošalji anonimno
+community.sending|Po dërgohet…|Се испраќа…|Šalje se…
+community.postSent|Postimi u dërgua për shqyrtim. Vetëm ti e sheh derisa të miratohet.|Објавата е испратена на проверка. Само ти ја гледаш додека не биде одобрена.|Objava je poslana na pregled. Samo je ti vidiš dok se ne odobri.
+community.anonymous|Anëtare anonime|Анонимен член|Anonimna članica
+community.pending|Në pritje të shqyrtimit|Чека проверка|Čeka pregled
+community.ownerPending|Postimi yt është privat derisa një moderator ta shqyrtojë.|Твојата објава е приватна додека модератор не ја провери.|Tvoja objava je privatna dok je moderator ne pregleda.
+community.support|Mbështes|Поддржувам|Podržavam
+community.comments|Bisedë|Разговор|Razgovor
+community.commentPlaceholder|Shkruaj mesazh në bisedë…|Напиши порака во разговорот…|Napiši poruku u razgovoru…
+community.submitComment|Dërgo mesazhin|Испрати порака|Pošalji poruku
+community.commentSent|Mesazhi u dërgua për shqyrtim.|Пораката е испратена на проверка.|Poruka je poslana na pregled.
+community.openChat|Hap bisedën|Отвори разговор|Otvori razgovor
+community.chatStart|Bisedë publike anonime · Mesazhet shfaqen pas miratimit.|Јавен анонимен разговор · Пораките се видливи по одобрување.|Javni anonimni razgovor · Poruke se prikazuju nakon odobrenja.
+community.chatLabel|Bisedë anonime|Анонимен разговор|Anonimni razgovor
+community.chatEmpty|Nuk ka ende mesazhe. Fillo bisedën.|Сè уште нема пораки. Започни разговор.|Još nema poruka. Započni razgovor.
+community.groupChat|Bisedë e përbashkët|Заеднички разговор|Zajednički razgovor
+community.groupChatIntro|Trego çfarë po kalon dhe përgjigju anëtareve të grupit.|Сподели низ што поминуваш и одговори им на другите членки во групата.|Podijeli kroz šta prolaziš i odgovori drugim članicama u grupi.
+community.chatNote|Anëtaret i shohin mesazhet e tua pas miratimit.|Членките ги гледаат твоите пораки по одобрувањето.|Članice vide tvoje poruke nakon odobrenja.
+community.roleMode|Bisedë me 3 role|Разговор со 3 улоги|Razgovor s 3 uloge
+community.roleBack|Hap chat-in e grupit|Отвори го групниот разговор|Otvori grupni razgovor
+community.roleLocal|Vetëm në këtë pajisje.|Само на овој уред.|Samo na ovom uređaju.
+community.rolePerson|Personi|Лице|Osoba
+community.roleSelect|Zgjidh kush po shkruan|Избери кој пишува|Odaberi ko piše
+community.roleStart|Zgjidh një person poshtë dhe shkruaj mesazhin e parë.|Избери лице подолу и напиши ја првата порака.|Odaberi osobu ispod i napiši prvu poruku.
+
+community.you|Ti|Ти|Ti
+community.messageOptions|Opsionet e mesazhit|Опции за пораката|Opcije poruke
+community.messagePlaceholder|Shkruaj një mesazh…|Напиши порака…|Napiši poruku…
+community.reply|Përgjigju|Одговори|Odgovori
+community.cancelReply|Anulo përgjigjen|Откажи го одговорот|Otkaži odgovor
+community.replyPlaceholder|Shkruaj një përgjigje…|Напиши одговор…|Napiši odgovor…
+community.replyUnavailable|Mesazhi origjinal nuk është i disponueshëm|Оригиналната порака е недостапна|Izvorna poruka nije dostupna
+community.chatSent|Mesazhi u dërgua për moderim. Anëtaret e tjera do ta shohin pasi të miratohet.|Пораката е испратена на модерација. Другите членки ќе ја видат по одобрувањето.|Poruka je poslana na moderaciju. Druge članice će je vidjeti nakon odobrenja.
+community.report|Raporto|Пријави|Prijavi
+community.reportReason|Arsyeja e raportimit|Причина за пријава|Razlog prijave
+community.reason.personal_information|Të dhëna personale|Лични податоци|Lični podaci
+community.reason.abuse|Fyerje ose ngacmim|Навреда или вознемирување|Uvreda ili uznemiravanje
+community.reason.dangerous_advice|Këshillë e rrezikshme|Опасен совет|Opasan savjet
+community.reason.spam|Spam|Спам|Spam
+community.reason.other|Tjetër|Друго|Drugo
+community.sendReport|Dërgo raportin|Испрати пријава|Pošalji prijavu
+community.reportSent|Raporti u dërgua te moderatorët.|Пријавата е испратена до модераторите.|Prijava je poslana moderatorima.
+community.edit|Ndrysho postimin|Уреди ја објавата|Uredi objavu
+community.delete|Fshije|Избриши|Obriši
+community.deleteConfirm|A dëshiron ta fshish këtë përmbajtje?|Дали сакаш да ја избришеш оваа содржина?|Želite li obrisati ovaj sadržaj?
+community.empty|Nuk ka ende diskutime në këtë kategori.|Сè уште нема разговори во оваа категорија.|Još nema rasprava u ovoj kategoriji.
+community.personalInfoError|Hiq të dhënat personale ose të kontaktit para se të vazhdosh.|Отстрани лични податоци или податоци за контакт пред да продолжиш.|Uklonite lične podatke ili kontakt informacije prije nastavka.
+community.cat.personal_experiences|Përvoja personale|Лични искуства|Lična iskustva
+community.cat.domestic_violence|Dhuna në familje|Семејно насилство|Nasilje u porodici
+community.cat.relationship_support|Mbështetje në marrëdhënie|Поддршка за врски|Podrška u vezama
+community.cat.online_harassment|Ngacmim në internet|Вознемирување на интернет|Uznemiravanje na internetu
+community.cat.emotional_support|Mbështetje emocionale|Емоционална поддршка|Emocionalna podrška
+community.cat.safety_advice|Këshilla për siguri|Совети за безбедност|Sigurnosni savjeti
+community.cat.recovery_healing|Rikuperim dhe shërim|Закрепнување и исцелување|Oporavak i iscjeljenje
+community.cat.positive_stories|Histori pozitive|Позитивни приказни|Pozitivne priče
+community.cat.general_discussion|Diskutim i përgjithshëm|Општа дискусија|Opšta rasprava
+communityAdmin.title|Menaxhimi i komunitetit|Управување со заедницата|Upravljanje zajednicom
+admin.community|Menaxhimi i komunitetit|Управување со заедницата|Upravljanje zajednicom
+communityAdmin.warning|Sistem demonstrues. Postimet dhe komentet nuk bëhen publike pa miratim nga moderatorët. Mos e hapni për publikun pa mbikëqyrje të rregullt.|Демо-систем. Објавите и коментарите не се јавни без одобрение од модератор. Не отворај за јавноста без редовен надзор.|Demo sistem. Objave i komentari nisu javni bez odobrenja moderatora. Ne otvarajte javnosti bez redovnog nadzora.
+communityAdmin.totalPosts|Postime gjithsej|Вкупно објави|Ukupno objava
+communityAdmin.totalComments|Komente gjithsej|Вкупно коментари|Ukupno komentara
+communityAdmin.totalMessages|Mesazhe në chat|Пораки во разговорот|Poruke u chatu
+communityAdmin.supportReactions|Reagime mbështetëse|Реакции за поддршка|Reakcije podrške
+communityAdmin.reportedPosts|Postime të raportuara|Пријавени објави|Prijavljene objave
+communityAdmin.reportedComments|Komente të raportuara|Пријавени коментари|Prijavljeni komentari
+communityAdmin.reportedMessages|Mesazhe të raportuara|Пријавени пораки|Prijavljene poruke
+communityAdmin.pending|Në pritje të moderimit|Чекаат модерација|Čeka moderaciju
+communityAdmin.removed|Përmbajtje e hequr|Отстранета содржина|Uklonjen sadržaj
+communityAdmin.posts7d|Postime · 7 ditët e fundit|Објави · последни 7 дена|Objave · posljednjih 7 dana
+communityAdmin.comments7d|Komente · 7 ditët e fundit|Коментари · последни 7 дена|Komentari · posljednjih 7 dana
+communityAdmin.messages7d|Mesazhe në chat · 7 ditët e fundit|Пораки · последни 7 дена|Poruke u chatu · posljednjih 7 dana
+communityAdmin.support7d|Mbështetje · 7 ditët e fundit|Поддршка · последни 7 дена|Podrška · posljednjih 7 dana
+communityAdmin.reports7d|Raportime · 7 ditët e fundit|Пријави · последни 7 дена|Prijave · posljednjih 7 dana
+communityAdmin.tab.posts|Postime|Објави|Objave
+communityAdmin.tab.messages|Biseda|Разговор|Chat
+communityAdmin.tab.comments|Komente|Коментари|Komentari
+communityAdmin.tab.reports|Raportime|Пријави|Prijave
+communityAdmin.tab.categories|Kategoritë|Категории|Kategorije
+communityAdmin.filter|Filtro sipas statusit|Филтрирај по статус|Filtriraj po statusu
+communityAdmin.all|Të gjitha|Сите|Sve
+communityAdmin.status.pending|Në pritje|Чека|Na čekanju
+communityAdmin.status.published|Publikuar|Објавено|Objavljeno
+communityAdmin.status.removed|Hequr|Отстрането|Uklonjeno
+communityAdmin.status.deleted|Fshirë|Избришано|Obrisano
+communityAdmin.status.active|Aktive|Активна|Aktivna
+communityAdmin.status.inactive|Joaktive|Неактивна|Neaktivna
+communityAdmin.approve|Mirato|Одобри|Odobri
+communityAdmin.remove|Hiqe|Отстрани|Ukloni
+communityAdmin.restrict|Kufizo për 24 orë|Ограничи 24 часа|Ograniči na 24 sata
+communityAdmin.restrictConfirm|Kufizoje këtë sesion anonim për 24 orë?|Да се ограничи ли оваа анонимна сесија 24 часа?|Ograničiti ovu anonimnu sesiju na 24 sata?
+communityAdmin.openReports|Raportime të hapura|Отворени пријави|Otvorene prijave
+communityAdmin.flag.abuse_or_threat|Sinjal automatik: mund të përmbajë kërcënim ose abuzim; kërkon shqyrtim.|Автоматско предупредување: можно е да содржи закана или злоупотреба; потребна е проверка.|Automatska oznaka: moguća prijetnja ili zlostavljanje; potreban pregled.
+communityAdmin.flag.spam|Sinjal automatik: mund të jetë spam.|Автоматско предупредување: можно е да е спам.|Automatska oznaka: moguć spam.
+communityAdmin.reportType.post|Postim i raportuar|Пријавена објава|Prijavljena objava
+communityAdmin.reportType.comment|Koment i raportuar|Пријавен коментар|Prijavljeni komentar
+communityAdmin.reportType.message|Mesazh i raportuar|Пријавена порака|Prijavljena poruka
+communityAdmin.reason|Arsyeja|Причина|Razlog
+communityAdmin.contentStatus|Statusi i përmbajtjes|Статус на содржината|Status sadržaja
+communityAdmin.contentUnavailable|Përmbajtja nuk ekziston më.|Содржината повеќе не постои.|Sadržaj više nije dostupan.
+communityAdmin.resolve|Shëno si zgjidhur|Означи како решено|Označi kao riješeno
+communityAdmin.dismiss|Mbyll raportimin|Отфрли ја пријавата|Odbaci prijavu
+communityAdmin.onPost|Përgjigje te postimi|Коментар на објавата|Komentar na objavu
+communityAdmin.empty|Nuk ka përmbajtje këtu.|Нема содржина тука.|Nema sadržaja ovdje.
+communityAdmin.enable|Aktivizo|Активирај|Aktiviraj
+communityAdmin.disable|Çaktivizo|Деактивирај|Deaktiviraj
+error.community_restricted|Ky sesion anonim është kufizuar përkohësisht.|Оваа анонимна сесија е привремено ограничена.|Ova anonimna sesija je privremeno ograničena.
 ai.keepPrivate|Mbaje private|Задржи приватно|Zadrži privatno
 ai.keptPrivate|Kjo përgjigje mbetet private dhe nuk u ruajt në databazë.|Овој одговор останува приватен и не е зачуван во базата.|Ovaj odgovor ostaje privatan i nije sačuvan u bazi.
-ai.summaryWorking|Po përgatitet drafti për shqyrtim…|Се подготвува нацрт за преглед…|Priprema se nacrt za pregled…
+ai.summaryWorking|Po dërgohet raporti anonim…|Се испраќа анонимниот извештај…|Šalje se anonimna prijava…
 ai.summaryError|Nuk u krijua drafti. Biseda nuk u ruajt.|Нацртот не беше создаден. Разговорот не е зачуван.|Nacrt nije izrađen. Razgovor nije sačuvan.
 ai.reportReviewTitle|Shqyrto raportin para dërgimit|Прегледај го извештајот пред испраќање|Pregledaj prijavu prije slanja
 ai.reportReviewDetails|Ndrysho përmbledhjen. Vetëm përmbledhja e miratuar, kategoria, përparësia dhe të dhënat që zgjedh më poshtë do të ruhen. Ky është sistem demonstrues; shqyrtuesit e panelit dhe administratorët e databazës mund t'i shohin raportet e dërguara.|Уреди го резимето. Ќе се зачуваат само одобреното резиме, категоријата, приоритетот и податоците што ќе ги избереш подолу. Ова е демо-систем; рецензентите и администраторите на базата може да ги видат испратените извештаи.|Uredi sažetak. Čuvaju se samo odobreni sažetak, kategorija, prioritet i podaci koje odabereš ispod. Ovo je demo-sistem; recenzenti i administratori baze mogu vidjeti poslane prijave.
@@ -481,7 +608,23 @@ aiReports.reporterType|Lloji i raportimit|Начин на пријавување
 aiReports.consentAt|Pëlqimi u dha më|Согласност дадена на|Pristanak datiran
 aiReports.updateStatus|Përditëso statusin|Ажурирај статус|Ažuriraj status
 aiReports.saved|Statusi u përditësua.|Статусот е ажуриран.|Status je ažuriran.
-ai.providerPrivacy|Përgjigjet e AI-së gjenerohen lokalisht në këtë kompjuter me Ollama dhe Qwen3. NORA nuk i ruan mesazhet private të bisedës. Ruhen vetëm raportet që i shqyrton dhe i dërgon shprehimisht.|Одговорите на AI се генерираат локално на овој компјутер со Ollama и Qwen3. NORA не ги чува приватните пораки од разговорот. Се зачувуваат само извештаите што ќе ги прегледаш и изречно ќе ги испратиш.|AI odgovore generiše lokalno na ovom računaru pomoću Ollama i Qwen3. NORA ne čuva privatne poruke razgovora. Čuvaju se samo prijave koje pregledaš i izričito pošalješ.
+ai.pick.followed|Po më ndjekin|Некој ме следи|Neko me prati
+ai.pick.unsafe|Nuk ndihem e sigurt|Не се чувствувам безбедно|Ne osjećam se sigurno
+ai.pick.threat|Po më kërcënojnë|Некој ми се заканува|Neko mi prijeti
+ai.chatSettings|Cilësimet e bisedës|Поставки за разговорот|Postavke razgovora
+ai.replyOptions|Opsionet e përgjigjes|Опции за одговорот|Opcije odgovora
+ai.shortDisclaimer|Ky demonstrim nuk monitorohet. Për ndihmë urgjente, hap SOS.|Оваа демо-верзија не се следи. За итна помош, отвори СОС.|Ova demo verzija se ne prati. Za hitnu pomoć otvori SOS.
+ai.reportWrite|Përshkruaj çka ndodhi pa emra, kontakte apo adresa të sakta.|Опиши што се случи без имиња, контакти или точни адреси.|Opiši šta se dogodilo bez imena, kontakt podataka ili tačnih adresa.
+ai.providerPrivacy|Përgjigjet e AI-së gjenerohen lokalisht. Paneli demonstrues merr përshkrimin anonim që e shqyrton dhe e dërgon. SHEild nuk ruan pjesën tjetër të bisedës ose shtetin e zgjedhur në raport.|Одговорите на AI се генерираат локално. Демо-таблата го добива анонимниот опис што ќе го прегледаш и испратиш. SHEild не го зачувува остатокот од разговорот ниту избраната држава во извештајот.|AI odgovori se generišu lokalno. Demo kontrolna tabla dobija anonimni opis koji pregledaš i pošalješ. SHEild ne čuva ostatak razgovora niti odabranu državu u prijavi.
+
 aiReports.priorityFilter|Filtro sipas përparësisë|Филтрирај по приоритет|Filtriraj po prioritetu
 ai.identifiedContactRequired|Jep të paktën një mënyrë kontakti nëse nuk dëshiron të raportosh anonim.|Внеси барем еден контакт ако не сакаш анонимно пријавување.|Unesi barem jedan kontakt ako ne želiš anonimnu prijavu.
 ai.providerPrivacyLink|Lexo rregullat e të dhënave të OpenAI API-së|Прочитај ги правилата за податоци на OpenAI API|Pročitaj pravila za podatke OpenAI API-ja
+
+ai.fastTitle|Nëse dikush po të ndjek|Ако некој те следи|Ako te neko prati
+ai.fastSteps|Shko në një dyqan ose vend tjetër të frekuentuar ku ka staf. Qëndro në rrugë me njerëz dhe ndriçim; mos shko në shtëpi dhe mos u përball me personin. Kërko ndihmë nga stafi dhe telefono një person të besuar. Në rrezik të menjëhershëm, kontakto shërbimet emergjente nëse është e sigurt.|Оди во продавница или друго прометно место со персонал. Држи се до прометни и осветлени улици; не оди дома и не се конфронтирај со лицето. Побарај помош од персоналот и јави се на доверливо лице. При непосредна опасност, контактирај ги итните служби ако е безбедно.|Uđi u prodavnicu ili drugo prometno mjesto s osobljem. Ostani na prometnim, osvijetljenim ulicama; nemoj ići kući niti se sukobljavati s osobom. Zatraži pomoć od osoblja i pozovi osobu od povjerenja. U neposrednoj opasnosti kontaktiraj hitne službe ako je sigurno.
+ai.openSOS|Hap opsionet SOS|Отвори SOS опции|Otvori SOS opcije
+ai.quickTitle|Merr përgjigje me një prekje|Добиј одговор со еден допир|Dobij odgovor jednim dodirom
+ai.quick.followed|Dikush po më ndjek. Çfarë të bëj tani?|Некој ме следи. Што да направам сега?|Neko me prati. Šta da uradim sada?
+ai.quick.unsafe|Nuk ndihem e sigurt në rrugë. Më ndihmo të largohem sigurt.|Не се чувствувам безбедно на улица. Помогни ми безбедно да заминам.|Ne osjećam se sigurno na ulici. Pomozi mi da se sigurno sklonim.
+ai.quick.threat|Dikush po më kërcënon. Çfarë duhet të bëj?|Некој ми се заканува. Што треба да направам?|Neko mi prijeti. Šta treba da uradim?

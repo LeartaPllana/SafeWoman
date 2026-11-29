@@ -32,10 +32,10 @@ export function PrivateProvider({ quickExit, children }) {
 
   const setFakePrefs = useCallback((p) => { setFakePrefsState(p); save('call', p); }, []);
 
-  const startFakeCall = useCallback((delay = 0) => {
-    prime(); // must happen inside the tap
-    recordActivity('fake_call_activated', load('country', null));
-    navigate('/call', { state: { delay, from: pathname === '/call' ? '/home' : pathname } });
+  const startFakeCall = useCallback((delay = 0, { active = false } = {}) => {
+    if (!active) prime(); // must happen inside the tap
+    recordActivity(active ? 'sos_activation' : 'fake_call_activated', load('country', null));
+    navigate('/call', { state: { delay, active, from: pathname === '/call' ? '/home' : pathname } });
   }, [navigate, pathname]);
 
   return (

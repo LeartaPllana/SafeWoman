@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api.js';
 import { useFetch } from '../../lib/useFetch.js';
+import { CATEGORIES, categoryKey } from '../../lib/reportCategories.js';
 import { useI18n, formatDate } from '../../i18n/index.jsx';
 import { ErrorBox, Field, Loading, useAction } from '../ui.jsx';
 
 const STATUSES = ['new', 'pending', 'in_progress', 'resolved'];
 const PRIORITIES = ['urgent', 'high', 'normal'];
-const CATEGORIES = ['domestic_violence', 'physical_assault', 'sexual_harassment', 'stalking', 'online_harassment', 'threats', 'unsafe_public_situation', 'emergency_situation', 'other'];
-const categoryKey = (value) => ({
-  domestic_violence: 'domestic', physical_assault: 'physical', sexual_harassment: 'sexual',
-  online_harassment: 'online', unsafe_public_situation: 'public', emergency_situation: 'emergency',
-}[value] || value);
 
 function ReportCard({ item, lang, reload }) {
   const { t } = useI18n();
@@ -45,7 +41,7 @@ function ReportCard({ item, lang, reload }) {
   );
 }
 
-export default function AIReportsPage() {
+export default function AIReportsPage({ embedded = false }) {
   const { t, lang } = useI18n();
   const [status, setStatus] = useState('');
   const [category, setCategory] = useState('');
@@ -63,11 +59,10 @@ export default function AIReportsPage() {
     ['aiReports.resolved', totals.resolved_count],
   ];
   return <>
-    <h1>{t('aiReports.title')}</h1>
-    <p className="notice demo-warning">{t('aiReports.warning')}</p>
+    {!embedded && <h1>{t('aiReports.title')}</h1>}
     <Loading {...fetchState} loading={fetchState.loading && !data} reload={reload} />
     {data && <>
-      <div className="activity-totals">{cards.map(([key, value]) => <article className="card" key={key}><small>{t(key)}</small><strong>{Number(value || 0)}</strong></article>)}</div>
+      {!embedded && <div className="activity-totals">{cards.map(([key, value]) => <article className="card" key={key}><small>{t(key)}</small><strong>{Number(value || 0)}</strong></article>)}</div>}
       <div className="grid2 ai-report-filters">
         <Field label={t('aiReports.statusFilter')}><select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">{t('common.all')}</option>{STATUSES.map((value) => <option key={value} value={value}>{t(`cases.status.${value}`)}</option>)}</select></Field>
         <Field label={t('aiReports.categoryFilter')}><select value={category} onChange={(e) => setCategory(e.target.value)}><option value="">{t('common.all')}</option>{CATEGORIES.map((value) => <option key={value} value={value}>{t(`guide.category.${categoryKey(value)}`)}</option>)}</select></Field>

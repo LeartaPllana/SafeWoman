@@ -2,18 +2,22 @@ import { db } from '../config/db.js';
 import { HttpError, invalid, notFound } from '../utils/errors.js';
 import { parseId, validate } from '../utils/validate.js';
 
+import { readMessages } from './safetyAssistantController.js';
+import { summarizeSafetyReport } from '../services/safetyAssistantService.js';
+
 const CATEGORIES = ['domestic_violence', 'physical_assault', 'sexual_harassment', 'stalking', 'online_harassment', 'threats', 'unsafe_public_situation', 'emergency_situation', 'other'];
 const PRIORITIES = ['urgent', 'high', 'normal'];
 const STATUSES = ['new', 'pending', 'in_progress', 'resolved'];
 const REPORTER_TYPES = ['anonymous', 'identified'];
 
 export async function create(req, res) {
+  const classify = req.body?.messages !== undefined;
   const d = validate(req.body, {
     consent: { type: 'bool', required: true },
-    category: { type: 'enum', values: CATEGORIES, required: true },
-    summary: { type: 'string', max: 1800, required: true },
+    category: { type: 'enum', values: CATEGORIES, required: !classify },
+    summary: { type: 'string', max: 1800, required: !classify },
     country_id: { type: 'id' },
-    priority: { type: 'enum', values: PRIORITIES, required: true },
+    priority: { type: 'enum', values: PRIORITIES, required: !classify },
     reporter_type: { type: 'enum', values: REPORTER_TYPES, required: true },
     contact_name: { type: 'string', max: 120 },
     contact_email: { type: 'email' },
@@ -21,13 +25,18 @@ export async function create(req, res) {
   });
   if (d.consent !== true) throw invalid({ consent: 'required' });
   d.summary = d.summary?.trim();
-  if (!d.summary) throw invalid({ summary: 'required' });
+  if (!classify && !d.summary) throw invalid({ summary: 'required' });
   if (d.reporter_type === 'identified' && !d.contact_name && !d.contact_email && !d.contact_phone) {
     throw invalid({ contact_name: 'contact_required' });
   }
   if (d.country_id) {
     const [country] = await db.query("SELECT id FROM countries WHERE id = ? AND status = 'active'", [d.country_id]);
     if (!country) throw invalid({ country_id: 'invalid' });
+  }
+  if (classify) {
+    const messages = readMessages(req.body).filter(({ role }) => role === 'user');
+    if (!messages.length) throw invalid({ messages: 'invalid' });
+    Object.assign(d, await summarizeSafetyReport({ messages, lang: req.body.lang }));
   }
   const anonymous = d.reporter_type === 'anonymous';
   const result = await db.query(

@@ -6,7 +6,7 @@ import '../styles/base.css';
 import '../styles/admin.css';
 
 createRoot(document.getElementById('root')).render(
-  <I18nProvider>
+  <I18nProvider preferenceKey="dashboardLanguage">
     <HashRouter>
       <AdminApp />
     </HashRouter>

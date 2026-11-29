@@ -1,4 +1,4 @@
-# NORA
+# SHEild
 
 **One Calculator. Multiple Hidden Access Points. Two Safety Solutions. More Ways to Stay Safe.**
 
@@ -9,8 +9,8 @@ an Express REST API and a MySQL database. Built for the SheSafe Online Regional 
 | Part | Where | Notes |
 |---|---|---|
 | Calculator | `/` | Own parser with precedence and pocket-calculator percent; no `eval` |
-| Safety app | behind a 1.5 s long press | SOS Emergency, AI Safety Assistant, Fake Call |
-| Admin dashboard | `/admin.html` | 12 modules, three roles; case management is demonstration-only |
+| Safety app | behind a 1.5 s long press | SOS Emergency, AI Safety Assistant, Fake Call, Anonymous Community |
+| Admin dashboard | `/admin.html` | 14 modules, three roles; case management and community moderation are demonstrations |
 | API + database | `backend/` | MVC, prepared statements, server-side sessions |
 
 **Opening NORA:** hold any of `0-9 + − × ÷ = .` for about 1.5 s. The keys, duration and an optional

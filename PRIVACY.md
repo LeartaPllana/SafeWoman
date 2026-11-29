@@ -48,6 +48,25 @@ Browsers may also delete local storage on their own.
 - The Emergency Cases dashboard is a demonstration case-management system with no monitored staff
   and no connection to emergency responders. It must not be treated as an emergency service.
 
+## Anonymous Community
+- Community access is only available after opening the hidden calculator interface. Participation uses
+  a random, HttpOnly, SameSite cookie. The database stores only a SHA-256 session hash to let a member
+  edit or delete their own posts and comments and to enforce temporary moderation restrictions. It does
+  not store a real name, email, phone number, profile photo, IP address, location, or device fingerprint.
+- Posts, comments and shared group-chat messages are saved as **pending** and remain visible only to their author until a reviewer
+  approves them. Approved chat is visible to the whole anonymous community; there are no private messages or member-to-member contact details. Reports move public content back to pending review immediately. This is a demonstration
+  moderation workflow: nobody is guaranteed to be monitoring it, so the community must not be publicly
+  launched until regular moderator coverage and response procedures are in place.
+- The app warns against sharing identifying details and rejects obvious email addresses, phone numbers,
+  social handles, and address/name disclosures. Detection is imperfect; users should still review content.
+  A basic rule-based flag highlights some threats and spam for moderators. It is not an AI safety review.
+- Community text is shared with authorized reviewers as needed to moderate it. Peer advice is not
+  professional or emergency assistance. Members are anonymous but not identity-verified as women.
+- A member can delete their own posts, comments and chat messages; these disappear from public view immediately and
+  deleted/removed content is erased after 180 days. Published content stays available until deleted or
+  removed. Content reports are retained for 180 days; moderation logs are retained for 365 days.
+  Reactions are tied only to a session hash and are deleted when their post is deleted.
+
 ## Administrators
 They manage public information and user-approved reports only. NORA has no end-user account table and does
 not store private chats, locations, call history, or recordings. The AI Safety Reports table stores only

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { MapPin, Phone, MessageSquare, Siren, PhoneIncoming, ShieldCheck } from 'lucide-react';
+import { MapPin, Phone, Siren, PhoneIncoming } from 'lucide-react';
 import { Screen, ActionButton } from '../ui.jsx';
 import { ContactCalls, LocationPanel, MessagePanel, EmergencyCall } from '../components.jsx';
 import { usePrivate } from '../PrivateContext.jsx';
@@ -8,17 +8,13 @@ import { useI18n } from '../../i18n/index.jsx';
 export function Sos() {
   const { t } = useI18n();
   const navigate = useNavigate();
-  const { startFakeCall } = usePrivate();
   return (
     <Screen title={t('sos.title')} tone="emergency">
       <p className="notice">{t('sos.notMonitored')}</p>
       <div className="stack">
+        <ActionButton variant="card-action danger" icon={Siren} label={t('sos.emergencyCall')} onClick={() => navigate('/emergency')} />
         <ActionButton icon={Phone} label={t('sos.callTrusted')} onClick={() => navigate('/quick-call')} />
         <ActionButton icon={MapPin} label={t('sos.shareLocation')} onClick={() => navigate('/location')} />
-        <ActionButton icon={MessageSquare} label={t('sos.message')} onClick={() => navigate('/message')} />
-        <ActionButton icon={Siren} label={t('sos.emergencyCall')} onClick={() => navigate('/emergency')} />
-        <ActionButton icon={PhoneIncoming} label={t('sos.fake')} onClick={() => startFakeCall(0)} />
-        <ActionButton icon={ShieldCheck} label={t('sos.safety')} onClick={() => navigate('/safety')} />
         <Link className="text-link center" to="/sos/active">{t('sos.moreTools')}</Link>
       </div>
     </Screen>

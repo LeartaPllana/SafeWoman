@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BadgeCheck, Building2 } from 'lucide-react';
+import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { useFetch } from '../../lib/useFetch.js';
 import { useI18n, formatDate } from '../../i18n/index.jsx';
@@ -7,6 +8,16 @@ import { useAuth, Field, Loading, Pill, Table, useAction, TranslationFields, cle
 import ReviewPanel from './ReviewPanel.jsx';
 
 const SPEC = [['description', true], ['access_instructions', true], ['opening_hours', false]];
+
+export function OrganizationNavigation() {
+  const { t } = useI18n();
+  return (
+    <nav className="organization-navigation" aria-label={t('admin.organizations')}>
+      <NavLink to="/organizations" end><Building2 size={18} aria-hidden="true" />{t('admin.organizations')}</NavLink>
+      <NavLink to="/organizations/verification"><BadgeCheck size={18} aria-hidden="true" />{t('admin.verification')}</NavLink>
+    </nav>
+  );
+}
 
 export function OrganizationList() {
   const { t, lang } = useI18n();
@@ -19,8 +30,12 @@ export function OrganizationList() {
   const country = (id) => countries.data?.find((c) => c.id === id)?.name;
   return (
     <>
-      <div className="page-head"><h1>{t('admin.organizations')}</h1>{is('editor') && <Link className="btn btn-primary" to="/organizations/new">{t('common.add')}</Link>}</div>
-      <div className="filters">
+      <div className="page-head">
+        <h1>{t('admin.organizations')}</h1>
+        {is('editor') && <Link className="btn btn-primary" to="/organizations/new">{t('common.add')}</Link>}
+      </div>
+      <OrganizationNavigation />
+      <div className="filters organization-filters">
         <Field label={t('common.search')}><input type="search" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} /></Field>
         <Field label={t('field.status')}>
           <select value={filter.status} onChange={(e) => setFilter({ ...filter, status: e.target.value })}>

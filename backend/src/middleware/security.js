@@ -13,6 +13,8 @@ export const emergencyCaseLimiter = limiter(15 * 60 * 1000, 5);
 export const userActivityLimiter = limiter(15 * 60 * 1000, 60);
 export const safetyAssistantLimiter = limiter(15 * 60 * 1000, 20);
 export const aiAudioLimiter = limiter(15 * 60 * 1000, 20);
+export const communityReadLimiter = limiter(15 * 60 * 1000, 120);
+export const communityWriteLimiter = limiter(15 * 60 * 1000, 12);
 
 // CSRF defence in depth (in addition to SameSite=Strict): state-changing requests
 // must carry a custom header, which cross-site forms cannot set.

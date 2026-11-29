@@ -35,3 +35,33 @@ h2 { font-size: 1.1rem; margin: 20px 0 8px; }
 .pre { white-space: pre-wrap; }
 .center { text-align: center; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 35px;
+  height: 40px;
+  padding-bottom: 3px;
+  color: #fff;
+  background: linear-gradient(155deg, #ef579a 0%, #ce2371 53%, #9f1859 100%);
+  clip-path: polygon(50% 0, 95% 16%, 95% 52%, 86% 73%, 71% 88%, 50% 100%, 29% 88%, 14% 73%, 5% 52%, 5% 16%);
+}
+.brand-mark svg { stroke-width: 2.4; }
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: 1.78rem;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.brand-emphasis { color: #bf2167; }
+.brand-tail { color: #42192e; font-family: Georgia, serif; font-style: italic; font-weight: 400; }

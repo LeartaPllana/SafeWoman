@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { useI18n, LANGUAGES, DICTS } from '../i18n/index.jsx';
+import { useI18n, APP_LANGUAGES, DICTS } from '../i18n/index.jsx';
 
 export const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -7,10 +7,10 @@ export const useAuth = () => useContext(AuthContext);
 export const Field = ({ label, children }) => <label className="field">{label}{children}</label>;
 
 export function LangSelect() {
-  const { lang, setLang, t } = useI18n();
+  const { locale, setLang, t } = useI18n();
   return (
-    <select className="lang" aria-label={t('lang.title')} value={lang} onChange={(e) => setLang(e.target.value)}>
-      {LANGUAGES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+    <select className="lang" aria-label={t('lang.title')} value={locale} onChange={(e) => setLang(e.target.value)}>
+      {APP_LANGUAGES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
     </select>
   );
 }

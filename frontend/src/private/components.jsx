@@ -5,15 +5,16 @@ import { usePrivate } from './PrivateContext.jsx';
 import { useI18n, formatDate } from '../i18n/index.jsx';
 import { telHref, smsHref, probablyPhone } from '../lib/phone.js';
 import { buildMessage, mapLink, shareText, copyText } from '../lib/location.js';
+import { recordActivity } from '../lib/activity.js';
 import { api } from '../lib/api.js';
 import { load, save } from '../lib/storage.js';
 
-export function CallLink({ phone, label, variant = '' }) {
+export function CallLink({ phone, label, variant = '', onDial }) {
   const { t } = useI18n();
   const [opened, setOpened] = useState(false);
   return (
     <div className="call-link">
-      <a className={`btn btn-call ${variant}`} href={telHref(phone)} onClick={() => setOpened(true)}>
+      <a className={`btn btn-call ${variant}`} href={telHref(phone)} onClick={() => { onDial?.(); setOpened(true); }}>
         <Phone size={20} aria-hidden="true" /> <span>{label}</span>
       </a>
       <span className="number">{phone}</span>
@@ -140,6 +141,16 @@ export function EmergencyCall() {
   }, [lang]);
 
   const country = cache?.list.find((c) => String(c.id) === String(countryId));
+  function onEmergencyDial() {
+    recordActivity('sos_activation', country.id);
+    if (load('sosReportConsent', false) === true) {
+      api('/emergency-cases', {
+        method: 'POST',
+        keepalive: true,
+        body: { consent: true, country_id: country.id },
+      }).catch(() => {});
+    }
+  }
   return (
     <section className="card" aria-label={t('emergency.title')}>
       <label className="field">{t('emergency.choose')}
@@ -151,7 +162,7 @@ export function EmergencyCall() {
       {offline && cache && <p className="note">{t('emergency.cached')} {formatDate(cache.at, true)}</p>}
       {country?.emergency_number ? (
         <>
-          <CallLink variant="btn-danger" phone={country.emergency_number} label={`${t('emergency.callNumber')} ${country.emergency_number}`} />
+          <CallLink variant="btn-danger" onDial={onEmergencyDial} phone={country.emergency_number} label={`${t('emergency.callNumber')} ${country.emergency_number}`} />
           <p className="note">{t('emergency.verifiedOn')} {formatDate(country.emergency_verified_at)}</p>
         </>
       ) : <p className="notice"><Siren size={18} aria-hidden="true" /> {t('emergency.none')}</p>}

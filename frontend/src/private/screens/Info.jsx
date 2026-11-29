@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Screen } from '../ui.jsx';
 import { usePrivate, DEFAULT_FAKE } from '../PrivateContext.jsx';
-import { useI18n, LANGUAGES } from '../../i18n/index.jsx';
+import { useI18n, APP_LANGUAGES } from '../../i18n/index.jsx';
 import { eraseAll, load, save } from '../../lib/storage.js';
 import { loadAccess, saveAccess, TRIGGER_KEYS, MIN_DURATION, MAX_DURATION } from '../../calculator/accessConfig.js';
 
@@ -16,12 +16,12 @@ export function Safety() {
 }
 
 export function Language() {
-  const { t, lang, setLang } = useI18n();
+  const { t, locale, setLang } = useI18n();
   return (
     <Screen title={t('lang.title')}>
       <div className="stack">
-        {LANGUAGES.map(([code, name]) => (
-          <button key={code} type="button" className="chip wide" aria-pressed={lang === code} onClick={() => setLang(code)}>{name}</button>
+        {APP_LANGUAGES.map(([code, name]) => (
+          <button key={code} type="button" className="chip wide" aria-pressed={locale === code} onClick={() => setLang(code)}>{name}</button>
         ))}
       </div>
     </Screen>

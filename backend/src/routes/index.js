@@ -11,8 +11,9 @@ import * as safetyCases from '../controllers/safetyCasesController.js';
 import * as safetyAssistant from '../controllers/safetyAssistantController.js';
 import * as aiReports from '../controllers/aiReportController.js';
 import * as aiAudio from '../controllers/aiAudioController.js';
+import * as community from '../controllers/communityController.js';
 import { requireAuth, requireRole, optionalAdminScope } from '../middleware/auth.js';
-import { emergencyCaseLimiter, loginLimiter, userActivityLimiter, safetyAssistantLimiter, aiAudioLimiter } from '../middleware/security.js';
+import { emergencyCaseLimiter, loginLimiter, userActivityLimiter, safetyAssistantLimiter, aiAudioLimiter, communityReadLimiter, communityWriteLimiter } from '../middleware/security.js';
 import { handle } from '../utils/errors.js';
 
 const router = Router();
@@ -36,6 +37,31 @@ staff('patch', '/admin/ai-reports/:id/status', ['reviewer'], aiReports.updateSta
 router.post('/ai/fake-call', safetyAssistantLimiter, handle(safetyAssistant.reply));
 router.post('/ai/text-to-speech', aiAudioLimiter, handle(aiAudio.textToSpeech));
 router.post('/ai/speech-to-text', aiAudioLimiter, express.raw({ type: ['audio/webm', 'audio/mp4', 'audio/wav', 'audio/mpeg'], limit: '8mb' }), handle(aiAudio.speechToText));
+
+router.get('/community/session', communityReadLimiter, community.communitySession, handle(community.getSession));
+router.get('/community/categories', communityReadLimiter, community.communitySession, handle(community.listCategories));
+router.get('/community/posts', communityReadLimiter, community.communitySession, handle(community.listPosts));
+router.post('/community/posts', communityWriteLimiter, community.communitySession, handle(community.createPost));
+router.put('/community/posts/:id', communityWriteLimiter, community.communitySession, handle(community.updatePost));
+router.delete('/community/posts/:id', communityWriteLimiter, community.communitySession, handle(community.deletePost));
+router.get('/community/posts/:id/comments', communityReadLimiter, community.communitySession, handle(community.listComments));
+router.post('/community/posts/:id/comments', communityWriteLimiter, community.communitySession, handle(community.createComment));
+router.post('/community/posts/:id/reaction', communityWriteLimiter, community.communitySession, handle(community.toggleReaction));
+router.get('/community/chat/messages', communityReadLimiter, community.communitySession, handle(community.listChatMessages));
+router.post('/community/chat/messages', communityWriteLimiter, community.communitySession, handle(community.sendChatMessage));
+router.delete('/community/chat/messages/:id', communityWriteLimiter, community.communitySession, handle(community.deleteChatMessage));
+router.post('/community/reports', communityWriteLimiter, community.communitySession, handle(community.reportContent));
+router.delete('/community/comments/:id', communityWriteLimiter, community.communitySession, handle(community.deleteComment));
+staff('get', '/admin/community/stats', ['reviewer'], community.stats);
+staff('get', '/admin/community/posts', ['reviewer'], community.adminPosts);
+staff('get', '/admin/community/comments', ['reviewer'], community.adminComments);
+staff('get', '/admin/community/messages', ['reviewer'], community.adminMessages);
+staff('get', '/admin/community/reports', ['reviewer'], community.adminReports);
+staff('patch', '/admin/community/reports/:id', ['reviewer'], community.resolveReport);
+staff('patch', '/admin/community/:type/:id/moderation', ['reviewer'], community.moderateContent);
+staff('patch', '/admin/community/:type/:id/restrict', ['reviewer'], community.restrictSession);
+staff('get', '/admin/community/categories', ['reviewer'], community.listAdminCategories);
+staff('patch', '/admin/community/categories/:id', ['reviewer'], community.updateCategory);
 
 router.post('/auth/login', loginLimiter, handle(auth.login));
 router.post('/auth/logout', handle(auth.logout));

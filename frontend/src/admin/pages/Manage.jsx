@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight, Globe, Users } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useFetch } from '../../lib/useFetch.js';
 import { useI18n, formatDate, LANGUAGES } from '../../i18n/index.jsx';
+import { OrganizationNavigation } from './Organizations.jsx';
 import { useAuth, Field, Loading, Pill, Table, useAction } from '../ui.jsx';
 
 const ENTITIES = ['organization', 'service', 'resource', 'category', 'country'];
@@ -76,6 +78,7 @@ export function VerificationPage() {
   return (
     <>
       <h1>{t('admin.verification')}</h1>
+      <OrganizationNavigation />
       <Loading {...status} reload={reload} loading={status.loading && !data} />
       {action.feedback}
       {data && (
@@ -87,7 +90,8 @@ export function VerificationPage() {
             { title: t('field.status'), render: (q) => <Pill value={q.status} /> },
             { title: t('adm.lastReview'), render: (q) => formatDate(q.last_reviewed_at) || '—' },
           ]} />
-          <h2>{t('adm.history')}</h2>
+          <details className="card overview-details verification-history">
+          <summary>{t('adm.history')}</summary>
           <Table rows={data.logs} columns={[
             { title: t('adm.lastReview'), render: (l) => formatDate(l.created_at, true) },
             { title: t('field.name'), render: (l) => l.organization_name || `${t('adm.type.resource')} #${l.resource_id}` },
@@ -95,6 +99,7 @@ export function VerificationPage() {
             { title: t('adm.responsible'), render: (l) => l.admin_name || '—' },
             { title: t('field.notes'), render: (l) => <>{l.notes || '—'} {is('reviewer') && <button type="button" className="btn small" onClick={() => editNote(l)}>{t('adm.editNote')}</button>}</> },
           ]} />
+          </details>
         </>
       )}
     </>
@@ -143,26 +148,60 @@ export function AdminUsersPage() {
 export function SettingsPage() {
   const { t } = useI18n();
   const { is } = useAuth();
-  const { data } = useFetch('/settings');
+  const { data, ...settingsStatus } = useFetch('/settings');
   const [days, setDays] = useState('');
   const [pw, setPw] = useState({ current_password: '', new_password: '' });
   const settings = useAction();
   const password = useAction();
+  const canManage = is();
+  const shortcuts = [
+    ['/countries', 'admin.countries', Globe],
+    ...(canManage ? [['/users', 'admin.users', Users]] : []),
+  ];
   useEffect(() => { if (data) setDays(data.review_interval_days); }, [data]);
+
   return (
     <>
-      <h1>{t('admin.settings')}</h1>
-      <form className="card" noValidate onSubmit={(e) => { e.preventDefault(); settings.run(() => api('/settings', { method: 'PUT', body: { review_interval_days: Number(days) } })); }}>
-        <Field label={t('field.review_interval_days')}><input type="number" min="30" max="730" value={days} disabled={!is()} onChange={(e) => setDays(e.target.value)} /></Field>
-        {is() && <button className="btn btn-primary" disabled={settings.busy}>{t('common.save')}</button>}
-        {settings.feedback}
-      </form>
-      <form className="card" noValidate onSubmit={(e) => { e.preventDefault(); password.run(() => api('/auth/password', { method: 'PUT', body: pw }), () => setPw({ current_password: '', new_password: '' })); }}>
-        <h2>{t('adm.changePassword')}</h2>
-        {['current_password', 'new_password'].map((k) => <Field key={k} label={t(`field.${k}`)}><input type="password" autoComplete={k === 'new_password' ? 'new-password' : 'current-password'} value={pw[k]} onChange={(e) => setPw({ ...pw, [k]: e.target.value })} /></Field>)}
-        <button className="btn btn-primary" disabled={password.busy}>{t('adm.changePassword')}</button>
-        {password.feedback}
-      </form>
+      <h1>{t('admin.menu')}</h1>
+      <div className="dashboard-shortcuts">
+        {shortcuts.map(([to, key, Icon]) => (
+          <Link className="dashboard-shortcut" key={to} to={to}>
+            <span className="dashboard-shortcut-icon"><Icon size={20} aria-hidden="true" /></span>
+            <span>{t(key)}</span>
+            <ArrowUpRight className="dashboard-shortcut-arrow" size={17} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+      <details className="card overview-details">
+        <summary>{t('adm.changePassword')}</summary>
+        <form noValidate onSubmit={(e) => { e.preventDefault(); password.run(() => api('/auth/password', { method: 'PUT', body: pw }), () => setPw({ current_password: '', new_password: '' })); }}>
+          {['current_password', 'new_password'].map((key) => (
+            <Field key={key} label={t(`field.${key}`)}>
+              <input type="password" autoComplete={key === 'new_password' ? 'new-password' : 'current-password'} value={pw[key]} onChange={(e) => setPw({ ...pw, [key]: e.target.value })} />
+            </Field>
+          ))}
+          <button className="btn btn-primary" disabled={password.busy || !pw.current_password || !pw.new_password}>{t('common.save')}</button>
+          {password.feedback}
+        </form>
+      </details>
+      <details className="card overview-details">
+        <summary>{t('admin.settings')}</summary>
+        <div className="row administration-tools">
+          <Link className="btn" to="/services">{t('admin.services')}</Link>
+          <Link className="btn" to="/resources">{t('admin.resources')}</Link>
+          <Link className="btn" to="/categories">{t('admin.categories')}</Link>
+          <Link className="btn" to="/translations">{t('admin.translations')}</Link>
+          {is('reviewer') && <Link className="btn" to="/user-activity">{t('admin.userActivity')}</Link>}
+        </div>
+        <Loading {...settingsStatus} />
+        {data && (
+          <form noValidate onSubmit={(e) => { e.preventDefault(); if (canManage) settings.run(() => api('/settings', { method: 'PUT', body: { review_interval_days: Number(days) } })); }}>
+            <Field label={t('field.review_interval_days')}><input type="number" min="30" max="730" value={days} disabled={!canManage} onChange={(e) => setDays(e.target.value)} /></Field>
+            {canManage && <button className="btn btn-primary" disabled={settings.busy}>{t('common.save')}</button>}
+            {settings.feedback}
+          </form>
+        )}
+      </details>
     </>
   );
 }

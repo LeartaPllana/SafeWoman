@@ -1,34 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bot, RotateCcw, Send } from 'lucide-react';
+import { RotateCcw, Send, ShieldAlert } from 'lucide-react';
+import { usePrivate } from '../PrivateContext.jsx';
 import { Screen } from '../ui.jsx';
-import { LANGUAGES, useI18n } from '../../i18n/index.jsx';
+import { APP_LANGUAGES, useI18n } from '../../i18n/index.jsx';
 import { useFetch } from '../../lib/useFetch.js';
 import { api } from '../../lib/api.js';
 import { load, save } from '../../lib/storage.js';
 import { activityConsent, recordActivity } from '../../lib/activity.js';
 
 export default function SafetyAssistant() {
-  const { t, lang } = useI18n();
+  const { startFakeCall } = usePrivate();
+  const { t, lang, locale: answerLang, setLang } = useI18n();
   const countries = useFetch(`/countries?lang=${lang}`);
   const [countryId, setCountryId] = useState(() => String(load('country', '')));
-  const [assistantLang, setAssistantLang] = useState(lang);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [reportDraft, setReportDraft] = useState(null);
+  const [reportedReplies, setReportedReplies] = useState([]);
   const [reporting, setReporting] = useState(false);
-  const [reportSubmitting, setReportSubmitting] = useState(false);
   const [reportError, setReportError] = useState('');
-  const [reportConsent, setReportConsent] = useState(false);
-  const [reporterType, setReporterType] = useState('anonymous');
-  const [reportContact, setReportContact] = useState({ name: '', email: '', phone: '' });
-  const [includeCountry, setIncludeCountry] = useState(false);
   const [submittedReportId, setSubmittedReportId] = useState(null);
   const [privateReplies, setPrivateReplies] = useState({});
-  const hasReportContact = Object.values(reportContact).some((value) => value.trim());
-  const reportMessages = useRef([]);
+  const selectedCountry = countries.data?.find((country) => String(country.id) === countryId);
   const sessionRecorded = useRef(false);
+  const reportLock = useRef(false);
   const bottom = useRef(null);
 
   useEffect(() => {
@@ -41,8 +37,6 @@ export default function SafetyAssistant() {
     }
   }, [countryId, countries.data]);
 
-  useEffect(() => { setAssistantLang(lang); }, [lang]);
-
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [messages, busy]);
 
   function newConversation() {
@@ -50,80 +44,68 @@ export default function SafetyAssistant() {
     setDraft('');
     setError('');
     sessionRecorded.current = false;
-    setReportDraft(null);
+    setReportedReplies([]);
     setReportError('');
     setSubmittedReportId(null);
     setPrivateReplies({});
   }
 
   async function startReport(assistantIndex) {
-    const selectedMessages = messages.slice(0, assistantIndex + 1).slice(-12);
-    reportMessages.current = selectedMessages;
-    setReportDraft(null);
-    setReportError('');
-    setReportConsent(false);
-    setIncludeCountry(false);
-    setReporterType('anonymous');
-    setReportContact({ name: '', email: '', phone: '' });
+    const reply = messages[assistantIndex];
+    const situation = messages[assistantIndex - 1];
+    if (busy || reportLock.current || reportedReplies.includes(reply) || situation?.role !== 'user') return;
+    reportLock.current = true;
     setReporting(true);
-    try {
-      const result = await api('/ai/summarize', {
-        method: 'POST',
-        body: { lang: assistantLang, messages: selectedMessages },
-      });
-      setReportDraft(result.data);
-    } catch { setReportError(t('ai.summaryError')); }
-    finally { setReporting(false); }
-  }
-
-  async function submitReport(e) {
-    e.preventDefault();
-    if (!reportConsent || !reportDraft || reportSubmitting) return;
-    setReportSubmitting(true);
     setReportError('');
+    setSubmittedReportId(null);
     try {
       const result = await api('/ai/reports', {
         method: 'POST',
-        body: {
-          consent: true,
-          category: reportDraft.category,
-          priority: reportDraft.priority,
-          summary: reportDraft.summary,
-          country_id: includeCountry && countryId ? Number(countryId) : null,
-          reporter_type: reporterType,
-          contact_name: reporterType === 'identified' ? reportContact.name : null,
-          contact_email: reporterType === 'identified' ? reportContact.email : null,
-          contact_phone: reporterType === 'identified' ? reportContact.phone : null,
-        },
+        body: { consent: true, lang: answerLang, messages: [situation], country_id: null, reporter_type: 'anonymous' },
       });
       setSubmittedReportId(result.data.id);
-      setReportDraft(null);
-      reportMessages.current = [];
-    } catch { setReportError(t('ai.reportError')); }
-    finally { setReportSubmitting(false); }
+      setReportedReplies((current) => [...current, reply]);
+    } catch {
+      setReportError(t('ai.reportError'));
+    } finally {
+      reportLock.current = false;
+      setReporting(false);
+    }
+  }
+
+  function recordSession() {
+    if (countryId && !sessionRecorded.current && activityConsent()) {
+      sessionRecorded.current = true;
+      recordActivity('ai_safety_session_started', countryId);
+    }
   }
 
   async function sendMessage(value = draft) {
     const content = value.trim();
     if (!content || busy) return;
-    if (!countryId) { setError(t('ai.selectCountry')); return; }
+    const immediate = content === t('ai.quick.followed');
+    if (!immediate && !countryId) { setError(t('ai.selectCountry')); return; }
     const next = [...messages, { role: 'user', content }];
-    setMessages(next);
     setDraft('');
     setError('');
+    if (immediate) {
+      setMessages([...next, { role: 'assistant', content: t('ai.fastSteps') }].slice(-30));
+      recordSession();
+      return;
+    }
+    setMessages(next);
     setBusy(true);
     try {
       const result = await api('/ai/chat', {
         method: 'POST',
-        body: { country_id: Number(countryId), lang: assistantLang, messages: next.slice(-12) },
+        body: { country_id: Number(countryId), lang: answerLang, messages: next.slice(-12) },
       });
       setMessages((current) => [...current, { role: 'assistant', content: result.data.text }].slice(-30));
-      if (!sessionRecorded.current && activityConsent()) {
-        sessionRecorded.current = true;
-        recordActivity('ai_safety_session_started', countryId);
-      }
+      recordSession();
     } catch (e) {
       const key = e.code === 'ai_not_configured' ? 'ai.notConfigured' : e.code === 'rate_limited' ? 'error.rate_limited' : 'ai.error';
+      setMessages(messages);
+      setDraft(content);
       setError(t(key));
     } finally {
       setBusy(false);
@@ -132,25 +114,26 @@ export default function SafetyAssistant() {
 
   return (
     <Screen title={t('ai.title')}>
-      <div className="assistant-wrap">
-        <p className="notice">{t('ai.disclaimer')}</p>
-        <label className="field">{t('ai.responseLanguage')}
-          <select value={assistantLang} onChange={(e) => setAssistantLang(e.target.value)}>
-            {LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
-          </select>
-        </label>
-        <label className="field">{t('ai.country')}
-          <select value={countryId} onChange={(e) => { setCountryId(e.target.value); save('country', e.target.value); }}>
-            <option value="">{t('ai.selectCountry')}</option>
-            {(countries.data || []).map((country) => <option key={country.id} value={country.id}>{country.name}</option>)}
-          </select>
-        </label>
-        <p className="note">{t('ai.providerPrivacy')}</p>
+      <div className="assistant-wrap" lang={answerLang === 'sr' ? 'sr-Latn' : answerLang}>
+        <div className="assistant-toolbar">
+          <button type="button" className="btn btn-primary" onClick={() => startFakeCall(0, { active: true })}><ShieldAlert size={17} aria-hidden="true" /> {t('ai.openSOS')}</button>
+          {messages.length > 0 && <button type="button" className="icon-btn" onClick={newConversation} disabled={busy || reporting}
+            aria-label={t('ai.new')} title={t('ai.new')}><RotateCcw size={17} aria-hidden="true" /></button>}
+        </div>
+        <div className="assistant-languages" role="group" aria-label={t('nav.language')}>
+          {APP_LANGUAGES.map(([code, name]) => (
+            <button key={code} type="button" className="chip" lang={code === 'sr' ? 'sr-Latn' : code}
+              aria-pressed={answerLang === code} onClick={() => setLang(code)}>{name}</button>
+          ))}
+        </div>
         <section className="assistant-chat" aria-label={t('ai.title')}>
           {messages.length === 0 ? (
             <div className="assistant-welcome">
-              <span className="assistant-icon"><Bot aria-hidden="true" /></span>
-              <p>{t('ai.welcome')}</p>
+              <div className="assistant-suggestions" aria-label={t('ai.quickTitle')}>
+                <button type="button" className="chip" disabled={busy} onClick={() => sendMessage(t('ai.quick.followed'))}>{t('ai.pick.followed')}</button>
+                <button type="button" className="chip" disabled={busy} onClick={() => sendMessage(t('ai.quick.unsafe'))}>{t('ai.pick.unsafe')}</button>
+                <button type="button" className="chip" disabled={busy} onClick={() => sendMessage(t('ai.quick.threat'))}>{t('ai.pick.threat')}</button>
+              </div>
             </div>
           ) : (
             <div className="assistant-messages" aria-live="polite">
@@ -161,7 +144,7 @@ export default function SafetyAssistant() {
                   {message.role === 'assistant' && (privateReplies[index]
                     ? <p className="note" role="status">{t('ai.keptPrivate')}</p>
                     : <div className="assistant-report-actions">
-                      <button type="button" className="btn small" disabled={reporting || busy} onClick={() => startReport(index)}>{t('ai.reportThis')}</button>
+                      <button type="button" className="btn small" disabled={reporting || busy || reportedReplies.includes(message) || messages[index - 1]?.role !== 'user'} onClick={() => startReport(index)}>{t('ai.reportThis')}</button>
                       <button type="button" className="btn small" disabled={reporting || busy} onClick={() => setPrivateReplies((current) => ({ ...current, [index]: true }))}>{t('ai.keepPrivate')}</button>
                     </div>)}
                 </article>
@@ -175,46 +158,29 @@ export default function SafetyAssistant() {
           {submittedReportId && <p className="success" role="status">{t('ai.reportSuccess')} #{submittedReportId}</p>}
           {reportError && <p className="assistant-error" role="alert">{reportError}</p>}
           <form className="assistant-form" onSubmit={(e) => { e.preventDefault(); sendMessage(); }}>
-            <textarea value={draft} maxLength={1600} rows={2} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }} placeholder={t('ai.input')} disabled={busy} />
-            <button type="submit" className="btn btn-primary" disabled={busy || !draft.trim()} aria-label={t('ai.send')}><Send size={18} aria-hidden="true" /><span>{t('ai.send')}</span></button>
+            <textarea value={draft} maxLength={1600} rows={1} enterKeyHint="send" onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  e.currentTarget.form.requestSubmit();
+                }
+              }} aria-label={t('ai.input')} placeholder={t('ai.input')} readOnly={busy} />
+            <button type="submit" className="btn btn-primary" disabled={busy || !draft.trim()} aria-label={t('ai.send')} title={t('ai.send')}>
+              <Send size={18} aria-hidden="true" />
+            </button>
           </form>
         </section>
-        {reportDraft && <form className="card ai-report-review" onSubmit={submitReport}>
-          <h2>{t('ai.reportReviewTitle')}</h2>
-          <p className="note">{t('ai.reportReviewDetails')}</p>
-          <label className="field">{t('ai.reportCategory')}
-            <select value={reportDraft.category} onChange={(e) => setReportDraft({ ...reportDraft, category: e.target.value })}>
-              {['domestic_violence', 'physical_assault', 'sexual_harassment', 'stalking', 'online_harassment', 'threats', 'unsafe_public_situation', 'emergency_situation', 'other'].map((category) => <option key={category} value={category}>{t(`guide.category.${category === 'domestic_violence' ? 'domestic' : category === 'physical_assault' ? 'physical' : category === 'sexual_harassment' ? 'sexual' : category === 'online_harassment' ? 'online' : category === 'unsafe_public_situation' ? 'public' : category === 'emergency_situation' ? 'emergency' : category}`)}</option>)}
+        <p className="note assistant-limit">{t('ai.shortDisclaimer')}</p>
+        <details className="assistant-country-settings">
+          <summary>{t('ai.chatSettings')}{selectedCountry && ` · ${selectedCountry.name}`}</summary>
+          <label className="field">{t('ai.country')}
+            <select value={countryId} onChange={(e) => { setCountryId(e.target.value); save('country', e.target.value); }} disabled={busy}>
+              <option value="">{t('ai.selectCountry')}</option>
+              {(countries.data || []).map((country) => <option key={country.id} value={country.id}>{country.name}</option>)}
             </select>
           </label>
-          <label className="field">{t('ai.reportPriority')}
-            <select value={reportDraft.priority} onChange={(e) => setReportDraft({ ...reportDraft, priority: e.target.value })}>
-              {['urgent', 'high', 'normal'].map((priority) => <option key={priority} value={priority}>{t(`cases.priority.${priority}`)}</option>)}
-            </select>
-          </label>
-          <label className="field">{t('aiReports.summary')}
-            <textarea value={reportDraft.summary} maxLength={1800} rows={5} required onChange={(e) => setReportDraft({ ...reportDraft, summary: e.target.value })} />
-          </label>
-          {countryId && <label className="check"><input type="checkbox" checked={includeCountry} onChange={(e) => setIncludeCountry(e.target.checked)} /> {t('ai.includeCountry')}</label>}
-          <label className="field">{t('ai.reportType')}
-            <select value={reporterType} onChange={(e) => setReporterType(e.target.value)}>
-              <option value="anonymous">{t('ai.anonymous')}</option>
-              <option value="identified">{t('ai.identified')}</option>
-            </select>
-          </label>
-          {reporterType === 'identified' && <>
-            <p className="note">{t('ai.identifiedContactRequired')}</p>
-            <label className="field">{t('ai.contactName')}<input maxLength={120} autoComplete="name" value={reportContact.name} onChange={(e) => setReportContact({ ...reportContact, name: e.target.value })} /></label>
-            <label className="field">{t('ai.contactEmail')}<input type="email" maxLength={190} autoComplete="email" value={reportContact.email} onChange={(e) => setReportContact({ ...reportContact, email: e.target.value })} /></label>
-            <label className="field">{t('ai.contactPhone')}<input type="tel" maxLength={40} autoComplete="tel" value={reportContact.phone} onChange={(e) => setReportContact({ ...reportContact, phone: e.target.value })} /></label>
-          </>}
-          <label className="check"><input type="checkbox" checked={reportConsent} onChange={(e) => setReportConsent(e.target.checked)} /> {t('ai.reportConsent')}</label>
-          <div className="row">
-            <button type="submit" className="btn btn-primary" disabled={!reportConsent || reportSubmitting || !reportDraft.summary.trim() || (reporterType === 'identified' && !hasReportContact)}>{t('ai.submitReport')}</button>
-            <button type="button" className="btn" disabled={reportSubmitting} onClick={() => { setReportDraft(null); reportMessages.current = []; setReportConsent(false); }}>{t('ai.reportCancel')}</button>
-          </div>
-        </form>}
-        <button type="button" className="btn assistant-new" onClick={newConversation}><RotateCcw size={16} aria-hidden="true" /> {t('ai.new')}</button>
+          <p className="note">{t('ai.providerPrivacy')}</p>
+        </details>
       </div>
     </Screen>
   );
