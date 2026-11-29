@@ -47,7 +47,7 @@ export function FakeCallScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const { fakePrefs } = usePrivate();
+  const { fakePrefs, quickExit } = usePrivate();
   const delay = [5, 10].includes(state?.delay) ? state.delay : 0;
   const [phase, setPhase] = useState(state?.active ? 'active' : delay ? 'waiting' : 'incoming');
   const [remaining, setRemaining] = useState(delay);
@@ -184,7 +184,8 @@ export function FakeCallScreen() {
       completionLogged.current = true;
       recordActivity('fake_call_completed', load('country', null));
     }
-    navigate(state?.from || '/home', { replace: true });
+    if (state?.from === '/') quickExit();
+    else navigate(state?.from || '/home', { replace: true });
   };
 
   return (

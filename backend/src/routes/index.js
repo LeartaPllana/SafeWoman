@@ -13,7 +13,7 @@ import * as aiReports from '../controllers/aiReportController.js';
 import * as aiAudio from '../controllers/aiAudioController.js';
 import * as community from '../controllers/communityController.js';
 import { requireAuth, requireRole, optionalAdminScope } from '../middleware/auth.js';
-import { emergencyCaseLimiter, loginLimiter, userActivityLimiter, safetyAssistantLimiter, aiAudioLimiter, communityReadLimiter, communityWriteLimiter } from '../middleware/security.js';
+import { emergencyCaseLimiter, locationShareLimiter, loginLimiter, userActivityLimiter, safetyAssistantLimiter, aiAudioLimiter, communityReadLimiter, communityWriteLimiter } from '../middleware/security.js';
 import { handle } from '../utils/errors.js';
 
 const router = Router();
@@ -22,6 +22,8 @@ const staff = (method, path, roles, fn) =>
   router[method](path, requireAuth, ...(roles ? [requireRole(...roles)] : []), handle(fn));
 
 router.get('/health', (_req, res) => res.json({ ok: true }));
+router.post('/shared-locations', locationShareLimiter, handle(safetyCases.createSharedLocation));
+staff('get', '/admin/shared-locations', ['reviewer'], safetyCases.listSharedLocations);
 router.post('/emergency-cases', emergencyCaseLimiter, handle(safetyCases.createEmergencyCase));
 staff('get', '/emergency-cases', ['reviewer'], safetyCases.listEmergencyCases);
 staff('put', '/emergency-cases/:id', ['reviewer'], safetyCases.updateEmergencyCase);

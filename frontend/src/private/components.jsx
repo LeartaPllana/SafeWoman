@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Share2, MessageSquare, Copy, Users, Siren } from 'lucide-react';
 import { usePrivate } from './PrivateContext.jsx';
@@ -40,18 +40,64 @@ export function ContactCalls() {
   );
 }
 
-export function LocationPanel() {
+export function LocationPanel({ shareOnOpen = false }) {
   const { location, locate } = usePrivate();
   const { t } = useI18n();
   const [shareState, setShareState] = useState(null);
+  const [dashboardShare, setDashboardShare] = useState(null);
+  const [dashboardError, setDashboardError] = useState(null);
   const { status, position } = location;
+  const startedHomeShare = useRef(false);
 
-  async function share() {
+  async function shareWithDashboard(positionToShare) {
+    if (dashboardShare === 'sending' || dashboardShare === 'sent') return;
+    setDashboardShare('sending');
+    setDashboardError(null);
+    try {
+      const { position: fix, status: locationStatus } = positionToShare
+        ? { position: positionToShare, status: 'ready' }
+        : await locate({ quick: true });
+      if (!fix) {
+        setDashboardError(`loc.${locationStatus}`);
+        setDashboardShare('failed');
+        return;
+      }
+      await api('/shared-locations', { method: 'POST', keepalive: true, body: { consent: true, lat: fix.lat, lng: fix.lng } });
+      setDashboardShare('sent');
+    } catch (error) {
+      setDashboardError(['rate_limited', 'network', 'csrf_rejected'].includes(error.code) ? `error.${error.code}` : 'loc.dashboard.failed');
+      setDashboardShare('failed');
+    }
+  }
+
+  async function share(fix) {
     setShareState('opening');
-    const result = await shareText(mapLink(position));
+    void shareWithDashboard(fix);
+    const link = mapLink(fix);
+    const result = await shareText(link);
     if (result === 'unsupported') {
-      setShareState((await copyText(mapLink(position))) ? 'copied' : 'copy_failed');
+      setShareState((await copyText(link)) ? 'copied' : 'copy_failed');
     } else setShareState(result);
+  }
+
+  useEffect(() => {
+    if (!shareOnOpen || startedHomeShare.current) return;
+    startedHomeShare.current = true;
+    void shareWithDashboard();
+  }, [shareOnOpen, shareWithDashboard]);
+
+  const dashboardStatus = dashboardShare === 'failed' ? dashboardError : `loc.dashboard.${dashboardShare || 'sending'}`;
+  if (shareOnOpen) {
+    return (
+      <section className="card" aria-label={t('loc.title')}>
+        <p role="status">{t(dashboardStatus)}</p>
+        {dashboardShare === 'failed' && (
+          <button type="button" className="btn btn-primary" onClick={() => shareWithDashboard()}>
+            {t('common.retry')}
+          </button>
+        )}
+      </section>
+    );
   }
 
   return (
@@ -63,16 +109,21 @@ export function LocationPanel() {
           <p className="mono">{mapLink(position)}</p>
         </>
       )}
+      <p className="note">{t('loc.dashboardNotice')}</p>
       <div className="row">
-        <button type="button" className="btn" disabled={status === 'loading'} onClick={() => { setShareState(null); locate(); }}>
+        <button type="button" className="btn btn-primary" disabled={status === 'loading' || dashboardShare === 'sending' || dashboardShare === 'sent'} onClick={() => shareWithDashboard()}>
+          <MapPin size={18} aria-hidden="true" /> {t('loc.dashboardShare')}
+        </button>
+        <button type="button" className="btn" disabled={status === 'loading' || dashboardShare === 'sending'} onClick={() => { setShareState(null); setDashboardShare(null); locate(); }}>
           <MapPin size={18} aria-hidden="true" /> {t(position ? 'loc.refresh' : 'loc.get')}
         </button>
         {position && status === 'ready' && (
-          <button type="button" className="btn btn-primary" onClick={share}>
-            <Share2 size={18} aria-hidden="true" /> {t('loc.share')}
+          <button type="button" className="btn" disabled={shareState === 'opening' || dashboardShare === 'sending'} onClick={() => share(position)}>
+            <Share2 size={18} aria-hidden="true" /> {t('loc.shareAndDashboard')}
           </button>
         )}
       </div>
+      {dashboardShare && <p className="note" role="status">{t(dashboardStatus)}</p>}
       {shareState && <p className="note" role="status">{t(`msg.state.${shareState}`)}</p>}
     </section>
   );

@@ -78,3 +78,22 @@ export async function createUserActivity(req, res) {
 export async function getActivityAnalytics(req, res) {
   res.json({ data: await UserActivity.analytics(req.query.lang || 'sq') });
 }
+
+const recentLocations = "created_at >= UTC_TIMESTAMP() - INTERVAL 1 DAY";
+
+export async function createSharedLocation(req, res) {
+  const { consent, lat, lng } = req.body || {};
+  if (consent !== true) throw invalid({ consent: 'required' });
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lng) || Math.abs(lng) > 180) {
+    throw invalid({ location: 'invalid' });
+  }
+  await db.query("DELETE FROM shared_locations WHERE created_at < UTC_TIMESTAMP() - INTERVAL 1 DAY");
+  const result = await db.query('INSERT INTO shared_locations (latitude, longitude) VALUES (?, ?)', [lat, lng]);
+  res.status(201).json({ data: { id: Number(result.insertId) } });
+}
+
+export async function listSharedLocations(_req, res) {
+  await db.query("DELETE FROM shared_locations WHERE created_at < UTC_TIMESTAMP() - INTERVAL 1 DAY");
+  const rows = await db.query(`SELECT id, latitude, longitude, created_at FROM shared_locations WHERE ${recentLocations} ORDER BY created_at DESC, id DESC LIMIT 200`);
+  res.json({ data: rows });
+}

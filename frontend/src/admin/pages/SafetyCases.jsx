@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Phone } from 'lucide-react';
+import { FileText, MapPin, Phone } from 'lucide-react';
+import { mapLink } from '../../lib/location.js';
 import { api } from '../../lib/api.js';
 import { useFetch } from '../../lib/useFetch.js';
 import { useI18n, formatDate } from '../../i18n/index.jsx';
 import AIReportsPage from './AIReports.jsx';
-import { ErrorBox, Loading, Pill, useAction, Field } from '../ui.jsx';
+import { ErrorBox, Loading, Pill, useAction, Field, Table } from '../ui.jsx';
 
 const STATUSES = ['new', 'pending', 'in_progress', 'resolved'];
 const PRIORITIES = ['urgent', 'high', 'normal'];
@@ -96,9 +97,33 @@ export function EmergencyCasesPage() {
       <h1>{t('cases.title')}</h1>
       <div className="community-admin-tabs emergency-case-tabs" role="group" aria-label={t('cases.title')}>
         <button type="button" aria-pressed={view === 'calls'} onClick={() => setView('calls')}><Phone size={18} aria-hidden="true" />{t('emergency.title')}</button>
+        <button type="button" aria-pressed={view === 'locations'} onClick={() => setView('locations')}><MapPin size={18} aria-hidden="true" />{t('loc.title')}</button>
         <button type="button" aria-pressed={view === 'reports'} onClick={() => setView('reports')}><FileText size={18} aria-hidden="true" />{t('aiReports.title')}</button>
       </div>
-      {view === 'calls' ? <EmergencyCallCases /> : <AIReportsPage embedded />}
+      {view === 'calls' && <EmergencyCallCases />}
+      {view === 'locations' && <SharedLocations />}
+      {view === 'reports' && <AIReportsPage embedded />}
+    </>
+  );
+}
+
+function SharedLocations() {
+  const { t } = useI18n();
+  const { data, reload, ...status } = useFetch('/admin/shared-locations');
+  useEffect(() => {
+    const timer = setInterval(reload, 2000);
+    return () => clearInterval(timer);
+  }, [reload]);
+  return (
+    <>
+      <Loading {...status} loading={status.loading && !data} reload={reload} />
+      {data && <Table rows={data} columns={[
+        { title: '#', render: (row) => row.id },
+        { title: t('loc.time'), render: (row) => formatDate(row.created_at, true) },
+        { title: t('loc.title'), render: (row) => (
+          <a href={mapLink({ lat: Number(row.latitude), lng: Number(row.longitude) })} target="_blank" rel="noopener noreferrer">{t('adm.view')}</a>
+        ) },
+      ]} />}
     </>
   );
 }

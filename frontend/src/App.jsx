@@ -5,6 +5,8 @@ import { initialState } from './calculator/engine.js';
 import { PrivateProvider } from './private/PrivateContext.jsx';
 import PrivateRoutes from './private/PrivateRoutes.jsx';
 import { stopRingtone } from './lib/ringtone.js';
+import { recordActivity } from './lib/activity.js';
+import { load } from './lib/storage.js';
 
 const HIDDEN_LIMIT = 60000; // return to the calculator after a minute in the background
 
@@ -19,6 +21,14 @@ export default function App() {
     setCalc(initialState);
     setUnlocked(true);
     navigate('/home', { replace: true });
+  }, [navigate]);
+
+  const openSos = useCallback(() => {
+    if (Date.now() - exitedAt.current < 1000) return;
+    setCalc(initialState);
+    setUnlocked(true);
+    recordActivity('sos_activation', load('country', null));
+    navigate('/call', { replace: true, state: { active: true, from: '/' } });
   }, [navigate]);
 
   const quickExit = useCallback(() => {
@@ -52,7 +62,7 @@ export default function App() {
   if (!unlocked) {
     return (
       <Routes>
-        <Route path="/" element={<Calculator state={calc} setState={setCalc} onUnlock={unlock} exitedAt={exitedAt} />} />
+        <Route path="/" element={<Calculator state={calc} setState={setCalc} onUnlock={unlock} onSos={openSos} exitedAt={exitedAt} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     );

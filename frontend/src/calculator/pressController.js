@@ -23,7 +23,7 @@ export function createPressController({
         drop();
         rollover = true;
       }
-      const config = getConfig();
+      const config = getConfig(key);
       const press = { key, id, x, y, fired: false, timer: null };
       active = press;
       if (!rollover && config.keys.includes(key) && now() >= blockedUntil) {

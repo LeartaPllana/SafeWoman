@@ -628,3 +628,10 @@ ai.quickTitle|Merr përgjigje me një prekje|Добиј одговор со ед
 ai.quick.followed|Dikush po më ndjek. Çfarë të bëj tani?|Некој ме следи. Што да направам сега?|Neko me prati. Šta da uradim sada?
 ai.quick.unsafe|Nuk ndihem e sigurt në rrugë. Më ndihmo të largohem sigurt.|Не се чувствувам безбедно на улица. Помогни ми безбедно да заминам.|Ne osjećam se sigurno na ulici. Pomozi mi da se sigurno sklonim.
 ai.quick.threat|Dikush po më kërcënon. Çfarë duhet të bëj?|Некој ми се заканува. Што треба да направам?|Neko mi prijeti. Šta treba da uradim?
+
+loc.dashboardShare|Ndaje vendndodhjen me dashboard-in|Сподели локација|Podijeli lokaciju s osobljem
+loc.dashboardNotice|Vendndodhja aktuale u shfaqet stafit deri në 24 orë.|Персоналот ја гледа локацијата до 24 часа.|Osoblje vidi trenutnu lokaciju do 24 sata.
+loc.dashboard.sending|Po dërgohet vendndodhja...|Се испраќа...|Slanje lokacije...
+loc.dashboard.sent|Vendndodhja u dërgua në dashboard.|Локацијата е испратена.|Lokacija je poslana.
+loc.dashboard.failed|Vendndodhja nuk u dërgua. Kontrollo lejen dhe provo sërish.|Не е испратено. Обидете се повторно.|Lokacija nije poslana. Provjerite dozvolu i pokušajte ponovo.
+loc.shareAndDashboard|Ndaje me dikë dhe me dashboard-in|Сподели со некого и со персоналот|Podijeli s nekim i s osobljem

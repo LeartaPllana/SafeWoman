@@ -60,8 +60,33 @@ const lastNumber = (expr) => expr.match(/(\d+(\.\d*)?(e[+−]?\d+)?|\.\d+)$/)?.[
 // format() may produce exponent notation; evaluate() needs an ASCII sign there.
 const normalise = (expr) => expr.replace(/e−/g, 'e-');
 
+const unary = {
+  square: (value) => value ** 2,
+  root: Math.sqrt,
+  inverse: (value) => 1 / value,
+  sign: (value) => -value,
+};
+
 export function press(state, key) {
   if (key === 'C') return initialState;
+  if (key === 'CE') {
+    if (state.error || state.result !== null) return initialState;
+    const entry = state.expr.match(/(?:−?\d+(?:\.\d*)?(?:e[+−]?\d+)?|−?\.\d+)%*$/)?.[0];
+    if (!entry) return state;
+    const start = state.expr.length - entry.length;
+    const keepMinus = entry.startsWith('−') && start > 0 && !OPERATORS.includes(state.expr[start - 1]);
+    return { ...initialState, expr: state.expr.slice(0, start + Number(keepMinus)) };
+  }
+  if (Object.hasOwn(unary, key)) {
+    if (state.error) return state;
+    try {
+      const value = unary[key](state.expr ? evaluate(normalise(state.expr)) : 0);
+      if (!Number.isFinite(value)) throw new Error('invalid result');
+      return { expr: format(value), result: state.expr || '0', error: false };
+    } catch {
+      return { ...state, error: true };
+    }
+  }
   if (key === '=') {
     if (!state.expr || state.error) return state;
     const source = state.expr.replace(/[+−×÷.]+$/, '');

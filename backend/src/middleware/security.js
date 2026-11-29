@@ -10,6 +10,7 @@ const limiter = (windowMs, max) => rateLimit({
 export const apiLimiter = limiter(15 * 60 * 1000, 600);
 export const loginLimiter = limiter(15 * 60 * 1000, 10);
 export const emergencyCaseLimiter = limiter(15 * 60 * 1000, 5);
+export const locationShareLimiter = limiter(60 * 1000, 12);
 export const userActivityLimiter = limiter(15 * 60 * 1000, 60);
 export const safetyAssistantLimiter = limiter(15 * 60 * 1000, 20);
 export const aiAudioLimiter = limiter(15 * 60 * 1000, 20);

@@ -167,4 +167,13 @@ Object.assign(dict, {
   'error.community_restricted': 'This anonymous session has been temporarily restricted.',
 });
 
+Object.assign(dict, {
+  "loc.shareAndDashboard": "Share with someone and dashboard",
+  "loc.dashboardShare": "Share location with dashboard",
+  "loc.dashboardNotice": "Shares your current location with dashboard staff for up to 24 hours.",
+  "loc.dashboard.sending": "Sharing location...",
+  "loc.dashboard.sent": "Location sent to the dashboard.",
+  "loc.dashboard.failed": "Could not send location. Check location access and try again.",
+});
+
 export default dict;

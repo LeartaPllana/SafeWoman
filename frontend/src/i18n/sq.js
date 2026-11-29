@@ -1,5 +1,11 @@
 // Generated from strings.psv - do not edit by hand.
 export default {
+  "loc.shareAndDashboard": "Ndaje me dikë dhe me dashboard-in",
+  "loc.dashboardShare": "Ndaje vendndodhjen me dashboard-in",
+  "loc.dashboardNotice": "Vendndodhja aktuale u shfaqet stafit deri në 24 orë.",
+  "loc.dashboard.sending": "Po dërgohet vendndodhja...",
+  "loc.dashboard.sent": "Vendndodhja u dërgua në dashboard.",
+  "loc.dashboard.failed": "Vendndodhja nuk u dërgua. Kontrollo lejen dhe provo sërish.",
   "calc.display": "Rezultati",
   "calc.clear": "Pastro",
   "calc.delete": "Fshi",

@@ -5,7 +5,8 @@
 |---|---|
 | Trusted contacts, access settings and code, caller name, language, chosen country, cached emergency numbers | Browser localStorage (`calc.*` keys), **not encrypted** |
 | NORA's temporary SOS contact number | MySQL country configuration and the public development API; configured for all seven active countries in this hackathon setup |
-| Location and emergency message text | Memory only; discarded on quick exit or reload |
+| Location and emergency message text | Held in memory unless you explicitly share a location with dashboard staff |
+| Location shared with dashboard | Coordinates and submission time only. Reviewers can view submissions for 24 hours. Expired submissions are removed on the next location submission or staff lookup. |
 | User activity consent | Local storage; disabled by default and can be revoked in Privacy settings |
 
 *Privacy → Erase* removes the local `calc.*` data. It does not clear browser history or the app cache.
@@ -69,7 +70,7 @@ Browsers may also delete local storage on their own.
 
 ## Administrators
 They manage public information and user-approved reports only. NORA has no end-user account table and does
-not store private chats, locations, call history, or recordings. The AI Safety Reports table stores only
+not store private chats, call history, recordings, or locations that you have not explicitly shared with the dashboard. The AI Safety Reports table stores only
 consented, user-reviewed summaries plus country/contact fields the user voluntarily included. Staff actions
 are logged.
 

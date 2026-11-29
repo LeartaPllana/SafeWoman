@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Siren, PhoneIncoming } from 'lucide-react';
 import { Screen, ActionButton } from '../ui.jsx';
 import { ContactCalls, LocationPanel, MessagePanel, EmergencyCall } from '../components.jsx';
@@ -44,7 +44,8 @@ export function SosActive() {
 
 export const LocationScreen = () => {
   const { t } = useI18n();
-  return <Screen title={t('loc.title')} back="/sos" tone="emergency"><LocationPanel /><Link className="text-link" to="/message">{t('sos.message')}</Link></Screen>;
+  const { state } = useLocation();
+  return <Screen title={t('loc.title')} back={state?.shareFromHome ? '/home' : '/sos'} tone="emergency"><LocationPanel shareOnOpen={state?.shareFromHome === true} />{!state?.shareFromHome && <Link className="text-link" to="/message">{t('sos.message')}</Link>}</Screen>;
 };
 export const MessageScreen = () => {
   const { t } = useI18n();

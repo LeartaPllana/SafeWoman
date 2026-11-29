@@ -4,13 +4,13 @@ export const buildMessage = (text, position, include) =>
   include && position ? `${text.trim()}\n${mapLink(position)}` : text.trim();
 
 /** Resolves to { status, position }. Never rejects and never invents a position. */
-export function requestPosition(geo = globalThis.navigator?.geolocation, timeout = 12000) {
+export function requestPosition(geo = globalThis.navigator?.geolocation, timeout = 12000, { quick = false } = {}) {
   return new Promise((resolve) => {
     if (!geo) return resolve({ status: 'unsupported', position: null });
     geo.getCurrentPosition(
       (p) => resolve({ status: 'ready', position: { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: Math.round(p.coords.accuracy), at: p.timestamp } }),
       (e) => resolve({ status: e.code === 1 ? 'denied' : 'unavailable', position: null }),
-      { enableHighAccuracy: true, timeout, maximumAge: 15000 },
+      { enableHighAccuracy: !quick, timeout, maximumAge: quick ? 0 : 15000 },
     );
   });
 }

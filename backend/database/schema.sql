@@ -390,3 +390,11 @@ CREATE TABLE IF NOT EXISTS ai_safety_reports (
   FOREIGN KEY (country_id) REFERENCES countries(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+CREATE TABLE IF NOT EXISTS shared_locations (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  latitude DECIMAL(9,6) NOT NULL,
+  longitude DECIMAL(9,6) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_shared_locations_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

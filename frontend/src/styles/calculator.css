@@ -13,3 +13,112 @@ body[data-mode="calculator"] { background: #000; }
 .calc-key.op { background: #e8890c; }
 .calc-key.wide { grid-column: span 2; aspect-ratio: auto; height: 100%; }
 .calc-key:focus-visible { outline-color: #fff; }
+
+@media (min-width: 600px), (orientation: landscape) {
+  .calc {
+    align-items: center;
+    padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .calc-body { max-width: 360px; }
+  .calc-screen { min-height: clamp(72px, 19dvh, 150px); }
+  .calc-keys { grid-auto-rows: clamp(44px, 11dvh, 80px); gap: clamp(6px, 1.5dvh, 10px); }
+  .calc-key, .calc-key.wide { aspect-ratio: auto; height: 100%; max-height: none; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .calc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 14px;
+    max-width: 630px;
+  }
+  .calc-screen { min-height: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .calc-key:hover { filter: brightness(1.15); }
+  .calc-key:active { filter: brightness(1.45); }
+}
+
+@media (min-width: 720px) and (min-height: 500px) and (pointer: coarse) {
+  .calc-body { max-width: min(76vw, 510px); }
+  .calc-screen { min-height: clamp(112px, 21dvh, 220px); padding-inline: 14px; }
+  .calc-value { font-size: clamp(3rem, 7vw, 5rem); }
+  .calc-value.small { font-size: clamp(2.2rem, 4.5vw, 3.25rem); }
+  .calc-keys { grid-auto-rows: clamp(54px, 10dvh, 108px); gap: 12px; }
+  .calc-key { font-size: 2rem; border-radius: 28px; }
+  .calc-key.fn { font-size: 1.6rem; }
+}
+
+@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+  body[data-mode="calculator"] { background: #202024; }
+  .calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    padding: clamp(12px, 2vw, 24px);
+  }
+  .calc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(8px, 1.5dvh, 16px);
+    max-width: none;
+  }
+  .calc-screen {
+    min-height: clamp(72px, 20dvh, 190px);
+    padding: 12px clamp(16px, 3vw, 42px);
+    border: 1px solid #333339;
+    border-radius: 12px;
+    background: #17171a;
+  }
+  .calc-value { font-size: clamp(2.5rem, 6vw, 5rem); }
+  .calc-value.small { font-size: clamp(2rem, 4vw, 3.5rem); }
+  .calc-keys { grid-auto-rows: minmax(40px, 1fr); gap: clamp(6px, 1dvh, 12px); }
+  .calc-key { border-radius: 10px; font-size: clamp(1.4rem, 3dvh, 2.4rem); }
+  .calc-key.fn { font-size: clamp(1.2rem, 2.5dvh, 2rem); }
+}
+
+.calc-desktop-history { display: none; }
+@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+  body[data-mode="calculator"] { background: #121819; }
+  .calc-screen { background: #1b2728; border-color: #2d3a3c; }
+  .calc-key { background: #263032; }
+  .calc-key.fn { background: #b4c4c1; color: #172422; }
+  .calc-key.op { background: #344549; }
+  .calc-key[data-key="="] { background: #88dec5; color: #102923; }
+}
+@media (min-width: 720px) and (hover: hover) and (pointer: fine) {
+  .calc-screen { min-height: clamp(88px, 27dvh, 245px); }
+  .calc-keys { grid-auto-rows: minmax(34px, 1fr); }
+  .calc-desktop-history {
+    display: block;
+    position: absolute;
+    top: clamp(24px, 3vw, 38px);
+    left: clamp(24px, 3vw, 42px);
+    color: #eaf7f4;
+  }
+  .calc-desktop-history summary {
+    width: fit-content;
+    padding: 7px 12px;
+    border: 1px solid #536764;
+    border-radius: 8px;
+    background: #263032;
+    cursor: pointer;
+  }
+  .calc-history-panel {
+    width: min(320px, 65vw);
+    max-height: 55dvh;
+    overflow: auto;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #536764;
+    border-radius: 12px;
+    background: #1a2325;
+  }
+  .calc-history-head { display: flex; justify-content: flex-end; }
+  .calc-history-clear { padding: 5px 9px; border: 1px solid #536764; border-radius: 8px; background: transparent; }
+  .calc-desktop-history p, .calc-desktop-history li span { color: #b2c5c1; }
+  .calc-desktop-history ol { margin: 8px 0 0; padding: 0; list-style: none; }
+  .calc-desktop-history li { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid #344547; text-align: right; }
+}

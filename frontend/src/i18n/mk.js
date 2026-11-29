@@ -1,5 +1,11 @@
 // Generated from strings.psv - do not edit by hand.
 export default {
+  "loc.shareAndDashboard": "Сподели со некого и со персоналот",
+  "loc.dashboardShare": "Сподели локација",
+  "loc.dashboardNotice": "Персоналот ја гледа локацијата до 24 часа.",
+  "loc.dashboard.sending": "Се испраќа...",
+  "loc.dashboard.sent": "Локацијата е испратена.",
+  "loc.dashboard.failed": "Не е испратено. Обидете се повторно.",
   "calc.display": "Резултат",
   "calc.clear": "Исчисти",
   "calc.delete": "Избриши",

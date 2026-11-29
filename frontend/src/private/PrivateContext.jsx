@@ -23,9 +23,9 @@ export function PrivateProvider({ quickExit, children }) {
     return saveContacts(list);
   }, []);
 
-  const locate = useCallback(async () => {
+  const locate = useCallback(async ({ quick = false } = {}) => {
     setLocation((l) => ({ ...l, status: 'loading' }));
-    const result = await requestPosition();
+    const result = await requestPosition(undefined, undefined, { quick });
     setLocation(result);
     return result;
   }, []);

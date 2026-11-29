@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bot, Siren, PhoneIncoming, Languages, UsersRound } from 'lucide-react';
+import { Bot, Siren, PhoneIncoming, Languages, UsersRound, MapPin } from 'lucide-react';
 import { Screen, ActionButton } from '../ui.jsx';
 import { usePrivate } from '../PrivateContext.jsx';
 import { APP_LANGUAGES, useI18n } from '../../i18n/index.jsx';
@@ -26,6 +26,8 @@ export default function Home() {
         <ActionButton variant="card-action" icon={Bot} label={t('home.assistant')} text={t('home.assistantText')} onClick={() => navigate('/assistant')} />
         <ActionButton variant="card-action" icon={PhoneIncoming} label={t('home.fake')} text={t('home.fakeText')} onClick={() => startFakeCall(0)} />
         <ActionButton variant="card-action" icon={UsersRound} label={t('home.community')} text={t('home.communityText')} onClick={() => navigate('/community')} />
+        <ActionButton variant="card-action" icon={MapPin} label={t('loc.share')} text={t('loc.dashboardNotice')}
+          onClick={() => navigate('/location', { state: { shareFromHome: true } })} />
       </div>
     </Screen>
   );
