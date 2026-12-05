@@ -15,6 +15,37 @@ function mockCountryQueries() {
   return () => { db.query = originalQuery; };
 }
 
+test('hosted AI sends messages to Groq only after provider consent', async () => {
+  const restoreDb = mockCountryQueries();
+  const originalFetch = globalThis.fetch;
+  const originalKey = env.groqApiKey;
+  let requests = 0;
+  let output;
+  env.groqApiKey = 'test-key';
+  globalThis.fetch = async (url, init) => {
+    requests++;
+    assert.equal(url, 'https://api.groq.com/openai/v1/chat/completions');
+    assert.equal(init.headers.Authorization, 'Bearer test-key');
+    assert.equal(JSON.parse(init.body).messages.at(-1).content, 'Someone sent a threatening message.');
+    return Response.json({ choices: [{ message: { content: 'Save the message if it is safe to do so.' } }] });
+  };
+  try {
+    const req = { path: '/ai/chat', body: {
+      country_id: 3, lang: 'en', messages: [{ role: 'user', content: 'Someone sent a threatening message.' }],
+    } };
+    const res = { json(value) { output = value; } };
+    await assert.rejects(reply(req, res), { code: 'ai_consent_required' });
+    assert.equal(requests, 0);
+    await reply({ ...req, body: { ...req.body, provider_consent: true } }, res);
+    assert.equal(requests, 1);
+    assert.equal(output.data.text, 'Save the message if it is safe to do so.');
+  } finally {
+    env.groqApiKey = originalKey;
+    globalThis.fetch = originalFetch;
+    restoreDb();
+  }
+});
+
 test('assistant uses the local model without a separate accept checkbox', async () => {
   const restoreDb = mockCountryQueries();
   const originalFetch = globalThis.fetch;

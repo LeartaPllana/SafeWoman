@@ -7,6 +7,8 @@ export const env = {
   sessionHours: num(process.env.SESSION_HOURS, 8),
   ollamaBaseUrl: process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434',
   ollamaModel: process.env.OLLAMA_MODEL || 'qwen3:8b',
+  groqApiKey: process.env.GROQ_API_KEY?.trim() || '',
+  groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
   openaiApiKey: process.env.OPENAI_API_KEY || '',
   openaiModel: process.env.OPENAI_MODEL || 'gpt-6.2-sol',
   openaiTtsModel: process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',

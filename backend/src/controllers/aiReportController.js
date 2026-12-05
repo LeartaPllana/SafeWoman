@@ -1,4 +1,5 @@
 import { db } from '../config/db.js';
+import { env } from '../config/env.js';
 import { HttpError, invalid, notFound } from '../utils/errors.js';
 import { parseId, validate } from '../utils/validate.js';
 
@@ -34,6 +35,7 @@ export async function create(req, res) {
     if (!country) throw invalid({ country_id: 'invalid' });
   }
   if (classify) {
+    if (env.groqApiKey && req.body.provider_consent !== true) throw new HttpError(403, 'ai_consent_required');
     const messages = readMessages(req.body).filter(({ role }) => role === 'user');
     if (!messages.length) throw invalid({ messages: 'invalid' });
     Object.assign(d, await summarizeSafetyReport({ messages, lang: req.body.lang }));

@@ -1,4 +1,5 @@
 import express, { Router } from 'express';
+import { env } from '../config/env.js';
 import * as auth from '../controllers/authController.js';
 import * as orgs from '../controllers/organizationController.js';
 import * as services from '../controllers/serviceController.js';
@@ -29,6 +30,7 @@ staff('get', '/emergency-cases', ['reviewer'], safetyCases.listEmergencyCases);
 staff('put', '/emergency-cases/:id', ['reviewer'], safetyCases.updateEmergencyCase);
 router.post('/user-activity', userActivityLimiter, handle(safetyCases.createUserActivity));
 staff('get', '/user-activity', ['reviewer'], safetyCases.getActivityAnalytics);
+router.get('/ai/config', (_req, res) => res.json({ data: { cloud: Boolean(env.groqApiKey) } }));
 router.post('/safety-assistant', safetyAssistantLimiter, handle(safetyAssistant.reply));
 router.post('/ai/chat', safetyAssistantLimiter, handle(safetyAssistant.reply));
 router.post('/ai/summarize', safetyAssistantLimiter, handle(safetyAssistant.summarize));

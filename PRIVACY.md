@@ -19,7 +19,7 @@ Browsers may also delete local storage on their own.
 - In this development demonstration, the configured temporary SOS number is visible to app users in
   each active country. Tapping SOS opens the device dialer with that number; the user confirms the call.
   It is a demo contact, not a police or emergency-service number. Production hides demo numbers.
-- AI Safety chat replies and report summary drafts are generated locally by the Ollama Qwen3 model on the computer running NORA. Chat text is not sent to OpenAI and is not stored by NORA. Local AI can make mistakes; the assistant is not monitored and does not replace emergency or professional help.
+- AI Safety chat replies and report summary drafts use Ollama on the computer running NORA by default. If the hosted demo uses Groq, NORA sends relevant messages to Groq only after you opt in. NORA does not store chat history. Submitted reports are stored separately. AI can make mistakes, and the assistant is not a monitored or professional service.
 - After an AI reply, the user may keep it private or choose **Report this situation**. Reporting generates
   an editable summary draft; this does not save it. NORA stores only the summary and category/priority the
   user reviews and submits after checking a separate consent box. Country and contact details are omitted

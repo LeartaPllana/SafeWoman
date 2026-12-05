@@ -12,6 +12,8 @@ export default function SafetyAssistant() {
   const { startFakeCall } = usePrivate();
   const { t, lang, locale: answerLang, setLang } = useI18n();
   const countries = useFetch(`/countries?lang=${lang}`);
+  const provider = useFetch('/ai/config');
+  const [providerConsent, setProviderConsent] = useState(false);
   const [countryId, setCountryId] = useState(() => String(load('country', '')));
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
@@ -48,6 +50,7 @@ export default function SafetyAssistant() {
     setReportError('');
     setSubmittedReportId(null);
     setPrivateReplies({});
+    setProviderConsent(false);
   }
 
   async function startReport(assistantIndex) {
@@ -61,12 +64,15 @@ export default function SafetyAssistant() {
     try {
       const result = await api('/ai/reports', {
         method: 'POST',
-        body: { consent: true, lang: answerLang, messages: [situation], country_id: null, reporter_type: 'anonymous' },
+        body: {
+          consent: true, lang: answerLang, messages: [situation], country_id: null, reporter_type: 'anonymous',
+          provider_consent: provider.data?.cloud === true && providerConsent,
+        },
       });
       setSubmittedReportId(result.data.id);
       setReportedReplies((current) => [...current, reply]);
-    } catch {
-      setReportError(t('ai.reportError'));
+    } catch (e) {
+      setReportError(t(e.code === 'ai_consent_required' ? 'ai.consentRequired' : 'ai.reportError'));
     } finally {
       reportLock.current = false;
       setReporting(false);
@@ -84,6 +90,7 @@ export default function SafetyAssistant() {
     const content = value.trim();
     if (!content || busy) return;
     const immediate = content === t('ai.quick.followed');
+    if (!immediate && provider.data?.cloud && !providerConsent) { setError(t('ai.consentRequired')); return; }
     if (!immediate && !countryId) { setError(t('ai.selectCountry')); return; }
     const next = [...messages, { role: 'user', content }];
     setDraft('');
@@ -98,12 +105,15 @@ export default function SafetyAssistant() {
     try {
       const result = await api('/ai/chat', {
         method: 'POST',
-        body: { country_id: Number(countryId), lang: answerLang, messages: next.slice(-12) },
+        body: {
+          country_id: Number(countryId), lang: answerLang, messages: next.slice(-12),
+          provider_consent: provider.data?.cloud === true && providerConsent,
+        },
       });
       setMessages((current) => [...current, { role: 'assistant', content: result.data.text }].slice(-30));
       recordSession();
     } catch (e) {
-      const key = e.code === 'ai_not_configured' ? 'ai.notConfigured' : e.code === 'rate_limited' ? 'error.rate_limited' : 'ai.error';
+      const key = e.code === 'ai_consent_required' ? 'ai.consentRequired' : e.code === 'rate_limited' ? 'error.rate_limited' : 'ai.error';
       setMessages(messages);
       setDraft(content);
       setError(t(key));
@@ -127,6 +137,12 @@ export default function SafetyAssistant() {
           ))}
         </div>
         <section className="assistant-chat" aria-label={t('ai.title')}>
+          {provider.data?.cloud && (
+            <label className="check">
+              <input type="checkbox" checked={providerConsent} disabled={busy} onChange={(e) => setProviderConsent(e.target.checked)} />
+              {t('ai.consent')} (Groq)
+            </label>
+          )}
           {messages.length === 0 ? (
             <div className="assistant-welcome">
               <div className="assistant-suggestions" aria-label={t('ai.quickTitle')}>
@@ -179,7 +195,7 @@ export default function SafetyAssistant() {
               {(countries.data || []).map((country) => <option key={country.id} value={country.id}>{country.name}</option>)}
             </select>
           </label>
-          <p className="note">{t('ai.providerPrivacy')}</p>
+          {provider.data?.cloud === false && <p className="note">{t('ai.providerPrivacy')}</p>}
         </details>
       </div>
     </Screen>

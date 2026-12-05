@@ -96,7 +96,34 @@ function removeUnverifiedPhoneSentences(text, verifiedPhoneNumbers, lang) {
   return [safeText, notice].filter(Boolean).join(' ');
 }
 
-async function generateLocally({ instructions, messages, json = false, maxTokens = 600, safetyChat = false }) {
+async function generateInCloud({ instructions, messages, json, safetyChat }) {
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.groqApiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: env.groqModel,
+        messages: [{ role: 'system', content: instructions }, ...messages],
+        max_completion_tokens: 1024,
+        temperature: safetyChat ? 0.4 : 0.2,
+        ...(json && { response_format: { type: 'json_object' } }),
+      }),
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!response.ok) throw new Error('Cloud model request failed.');
+    const result = await response.json();
+    const text = result.choices?.[0]?.message?.content?.trim();
+    if (!text || (safetyChat && text.length > 20 && instructions.includes(text))) {
+      throw new Error('Cloud model did not return an answer.');
+    }
+    return text;
+  } catch {
+    throw new HttpError(502, 'ai_unavailable');
+  }
+}
+
+async function generateAdvice({ instructions, messages, json = false, maxTokens = 600, safetyChat = false }) {
+  if (env.groqApiKey) return generateInCloud({ instructions, messages, json, safetyChat });
   const baseUrl = env.ollamaBaseUrl.replace(/\/+$/, '');
   const body = {
     model: env.ollamaModel,
@@ -171,7 +198,7 @@ export async function generateSafetyAdvice({ messages, countryId, lang, mode = '
     'Verified emergency number: ' + (country.emergency_number || 'None configured.'),
     'Verified organizations:\n' + contacts,
   ].join('\n');
-  const generated = await generateLocally({ instructions, messages, maxTokens: safetyChat ? 108 : 140, safetyChat });
+  const generated = await generateAdvice({ instructions, messages, maxTokens: safetyChat ? 108 : 140, safetyChat });
   const verifiedPhones = [country.emergency_number, ...organizations.map((organization) => organization.phone)].filter(Boolean);
   return removeUnverifiedPhoneSentences(generated, verifiedPhones, lang);
 }
@@ -183,7 +210,7 @@ export async function summarizeSafetyReport({ messages, lang }) {
     'Priority: urgent for immediate danger; high for credible serious or ongoing harm; normal otherwise.',
     'Summary: one short sentence in ' + (LANGUAGE_NAMES[lang] || 'English') + '. Preserve uncertainty and omit identifying details.',
   ].join(' ');
-  const text = await generateLocally({ instructions, messages, json: true, maxTokens: 144 });
+  const text = await generateAdvice({ instructions, messages, json: true, maxTokens: 144 });
   let result;
   try { result = JSON.parse(text); } catch { throw new HttpError(502, 'ai_unavailable'); }
   if (typeof result.summary !== 'string' || !result.summary.trim()) throw new HttpError(502, 'ai_unavailable');
