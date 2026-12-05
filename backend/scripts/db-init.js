@@ -6,10 +6,18 @@ import { env } from '../src/config/env.js';
 const { database, ...server } = env.db;
 if (!/^[A-Za-z0-9_]+$/.test(database)) throw new Error('DB_NAME may contain only letters, digits and _');
 
-const conn = await mysql.createConnection({ ...server, multipleStatements: true, charset: 'utf8mb4' });
+const existingDatabase = process.argv.includes('--existing');
+const conn = await mysql.createConnection({
+  ...server,
+  ...(existingDatabase ? { database } : {}),
+  multipleStatements: true,
+  charset: 'utf8mb4',
+});
 try {
-  await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
-  await conn.query(`USE \`${database}\``);
+  if (!existingDatabase) {
+    await conn.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+    await conn.query(`USE \`${database}\``);
+  }
   for (const file of ['schema.sql', 'seed.sql']) {
     await conn.query(await readFile(new URL(`../database/${file}`, import.meta.url), 'utf8'));
     console.log(`Applied ${file}`);

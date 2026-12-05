@@ -18,6 +18,9 @@ export const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'nora',
+    ssl: process.env.DB_SSL === 'true' || process.env.DB_SSL_CA
+      ? { ca: process.env.DB_SSL_CA || undefined, rejectUnauthorized: true, verifyIdentity: true }
+      : undefined,
   },
 };
 

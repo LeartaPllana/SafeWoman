@@ -25,4 +25,7 @@ const communityRetentionTimer = setInterval(() => {
 }, 24 * 60 * 60 * 1000);
 communityRetentionTimer.unref();
 
-createApp().listen(env.port, () => console.log(`NORA API listening on http://localhost:${env.port}`));
+const host = process.env.HOST || process.env.IP;
+createApp().listen(env.port, host, () => {
+  console.log(`NORA API listening on port ${env.port}`);
+});
