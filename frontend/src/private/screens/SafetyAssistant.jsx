@@ -29,6 +29,20 @@ export default function SafetyAssistant() {
   const reportLock = useRef(false);
   const bottom = useRef(null);
 
+  // The assistant must never keep text from the previous locale. This also
+  // covers changing the language from the main menu while this screen is open.
+  useEffect(() => {
+    setMessages([]);
+    setDraft('');
+    setError('');
+    setReportedReplies([]);
+    setReportError('');
+    setSubmittedReportId(null);
+    setPrivateReplies({});
+    setProviderConsent(false);
+    sessionRecorded.current = false;
+  }, [answerLang]);
+
   useEffect(() => {
     if (countryId || !countries.data?.length) return;
     const kosovo = countries.data.find((country) => country.code === 'XK');
@@ -51,6 +65,11 @@ export default function SafetyAssistant() {
     setSubmittedReportId(null);
     setPrivateReplies({});
     setProviderConsent(false);
+  }
+
+  function changeAssistantLanguage(code) {
+    if (code === answerLang) return;
+    setLang(code);
   }
 
   async function startReport(assistantIndex) {
@@ -128,7 +147,7 @@ export default function SafetyAssistant() {
   }
 
   return (
-    <Screen title={t('ai.title')}>
+    <Screen key={answerLang} title={t('ai.title')}>
       <div className="assistant-wrap" lang={answerLang === 'sr' ? 'sr-Latn' : answerLang}>
         <div className="assistant-toolbar">
           <button type="button" className="btn btn-primary" onClick={() => startFakeCall(0, { active: true })}><ShieldAlert size={17} aria-hidden="true" /> {t('ai.openSOS')}</button>
@@ -138,7 +157,7 @@ export default function SafetyAssistant() {
         <div className="assistant-languages" role="group" aria-label={t('nav.language')}>
           {APP_LANGUAGES.map(([code, name]) => (
             <button key={code} type="button" className="chip" lang={code === 'sr' ? 'sr-Latn' : code}
-              aria-pressed={answerLang === code} onClick={() => setLang(code)}>{name}</button>
+              aria-pressed={answerLang === code} onClick={() => changeAssistantLanguage(code)}>{name}</button>
           ))}
         </div>
         <section className="assistant-chat" aria-label={t('ai.title')}>

@@ -185,4 +185,7 @@ Object.assign(dict, {
   "loc.dashboard.failed": "Could not send location. Check location access and try again.",
 });
 
+Object.assign(dict, { 'nav.helplines': 'Helpline Directory', 'helplines.title': 'Helpline Directory', 'helplines.intro': 'Find official support contacts for violence and domestic violence in the Western Balkans.', 'helplines.selectCountry': 'Select a country', 'helplines.service': 'Service', 'helplines.phone': 'Phone', 'helplines.source': 'Official source', 'helplines.verified': 'Last source verification', 'helplines.call': 'Call Helpline', 'helplines.disclaimer': 'These are real helpline contacts.' });
+Object.assign(dict, { 'guide.resource.who':'WHO: safety planning', 'guide.resource.esafety':'eSafety Commissioner: online safety', 'guide.resource.sparc':'SPARC: stalking safety planning', 'guide.resource.rainn':'RAINN: medical care after sexual assault' });
+Object.assign(dict, { 'demo.or':'OR', 'demo.tryDashboard':'Try Demo Dashboard', 'demo.description':'No account required. Explore the dashboard in a private demo session.', 'demo.indicator':'Demo Mode', 'demo.reset':'Reset Demo Data', 'demo.exit':'Exit Demo' });
 export default dict;

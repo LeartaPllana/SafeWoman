@@ -4,6 +4,7 @@ import { Sessions } from '../models/adminModel.js';
 import { HttpError, handle } from '../utils/errors.js';
 
 export const COOKIE = 'nora_admin';
+export const DEMO_COOKIE = 'nora_demo';
 const hashToken = (t) => createHash('sha256').update(t).digest('hex');
 
 function readCookie(req) {
@@ -39,6 +40,14 @@ export async function loadAdmin(req) {
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
   return Sessions.findAdmin(hashToken(token), Date.now());
 }
+
+export const readDemoToken = (req) => {
+  for (const part of (req.headers.cookie || '').split(';')) {
+    const [k, ...v] = part.trim().split('=');
+    if (k === DEMO_COOKIE) return v.join('=');
+  }
+  return null;
+};
 
 export const requireAuth = handle(async (req, _res, next) => {
   req.admin = await loadAdmin(req);

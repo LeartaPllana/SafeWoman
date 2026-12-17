@@ -1,4 +1,5 @@
 import { db } from '../config/db.js';
+import { env } from '../config/env.js';
 import { HttpError, invalid, notFound } from '../utils/errors.js';
 import { parseId, validate } from '../utils/validate.js';
 
@@ -11,19 +12,22 @@ const STATUSES = ['new', 'pending', 'in_progress', 'resolved'];
 const REPORTER_TYPES = ['anonymous', 'identified'];
 
 export async function create(req, res) {
-  const classify = req.body?.messages !== undefined;
+  const demo = req.body?.demo === true;
+  if (demo && !env.demoMode) throw new HttpError(403, 'demo_disabled');
+  const classify = !demo && req.body?.messages !== undefined;
   const d = validate(req.body, {
     consent: { type: 'bool', required: true },
-    category: { type: 'enum', values: CATEGORIES, required: !classify },
-    summary: { type: 'string', max: 1800, required: !classify },
+    category: { type: 'enum', values: CATEGORIES, required: !classify && !demo },
+    summary: { type: 'string', max: 1800, required: !classify && !demo },
     country_id: { type: 'id' },
-    priority: { type: 'enum', values: PRIORITIES, required: !classify },
+    priority: { type: 'enum', values: PRIORITIES, required: !classify && !demo },
     reporter_type: { type: 'enum', values: REPORTER_TYPES, required: true },
     contact_name: { type: 'string', max: 120 },
     contact_email: { type: 'email' },
     contact_phone: { type: 'phone' },
   });
   if (d.consent !== true) throw invalid({ consent: 'required' });
+  if (demo) Object.assign(d, { summary: 'DEMO: Simulated Safety Assistant report.', category: 'other', priority: 'normal', reporter_type: 'anonymous' });
   d.summary = d.summary?.trim();
   if (!classify && !d.summary) throw invalid({ summary: 'required' });
   if (d.reporter_type === 'identified' && !d.contact_name && !d.contact_email && !d.contact_phone) {
@@ -34,6 +38,7 @@ export async function create(req, res) {
     if (!country) throw invalid({ country_id: 'invalid' });
   }
   if (classify) {
+    if (env.groqApiKey && req.body.provider_consent !== true) throw new HttpError(403, 'ai_consent_required');
     const messages = readMessages(req.body).filter(({ role }) => role === 'user');
     if (!messages.length) throw invalid({ messages: 'invalid' });
     Object.assign(d, await summarizeSafetyReport({ messages, lang: req.body.lang }));

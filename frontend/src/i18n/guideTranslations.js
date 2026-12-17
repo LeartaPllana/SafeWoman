@@ -1,0 +1,8 @@
+export default {
+  en: { 'guide.resource.who':'WHO: safety planning','guide.resource.esafety':'eSafety Commissioner: online safety','guide.resource.sparc':'SPARC: stalking safety planning','guide.resource.rainn':'RAINN: medical care after sexual assault' },
+  sq: { 'guide.resource.who':'OBSH: planifikimi i sigurisë','guide.resource.esafety':'eSafety Commissioner: siguria në internet','guide.resource.sparc':'SPARC: planifikimi i sigurisë ndaj ndjekjes','guide.resource.rainn':'RAINN: kujdesi mjekësor pas sulmit seksual' },
+  sr: { 'guide.resource.who':'SZO: planiranje bezbednosti','guide.resource.esafety':'eSafety Commissioner: bezbednost na internetu','guide.resource.sparc':'SPARC: planiranje bezbednosti kod proganjanja','guide.resource.rainn':'RAINN: medicinska pomoć posle seksualnog napada' },
+  hr: { 'guide.resource.who':'WHO: planiranje sigurnosti','guide.resource.esafety':'eSafety Commissioner: sigurnost na internetu','guide.resource.sparc':'SPARC: planiranje sigurnosti kod uhođenja','guide.resource.rainn':'RAINN: medicinska skrb nakon seksualnog napada' },
+  bs: { 'guide.resource.who':'SZO: planiranje sigurnosti','guide.resource.esafety':'eSafety Commissioner: sigurnost na internetu','guide.resource.sparc':'SPARC: planiranje sigurnosti kod uhođenja','guide.resource.rainn':'RAINN: medicinska pomoć nakon seksualnog napada' },
+  mk: { 'guide.resource.who':'СЗО: планирање на безбедноста','guide.resource.esafety':'eSafety Commissioner: безбедност на интернет','guide.resource.sparc':'SPARC: планирање безбедност при следење','guide.resource.rainn':'RAINN: медицинска помош по сексуален напад' },
+};

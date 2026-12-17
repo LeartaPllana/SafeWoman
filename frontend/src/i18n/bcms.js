@@ -1,5 +1,5 @@
 // Generated from strings.psv - do not edit by hand.
-export default {
+const dict = {
   "loc.shareAndDashboard": "Podijeli s nekim i s osobljem",
   "loc.dashboardShare": "Podijeli lokaciju s osobljem",
   "loc.dashboardNotice": "Osoblje vidi trenutnu lokaciju do 24 sata.",
@@ -638,4 +638,8 @@ export default {
   "demo.caseError": "Demo slučaj nije poslan. Pokušajte ponovo.",
   "demo.assistantNotice": "Demo asistent. Koristite samo izmišljene podatke.",
   "demo.assistantReply": "Simulirani odgovor. Možete poslati anonimni testni izvještaj na kontrolnu ploču.",
+  'nav.helplines': 'Direktorij telefona za pomoć', 'helplines.title': 'Direktorij telefona za pomoć', 'helplines.intro': 'Pronađite zvanične kontakte za nasilje i nasilje u porodici na Zapadnom Balkanu.', 'helplines.selectCountry': 'Izaberite zemlju', 'helplines.service': 'Usluga', 'helplines.phone': 'Telefon', 'helplines.source': 'Zvanični izvor', 'helplines.verified': 'Datum posljednje provjere izvora', 'helplines.call': 'Pozovi telefon za pomoć', 'helplines.disclaimer': 'Ovo su stvarni kontakti telefona za pomoć.',
+  'guide.resource.who':'SZO: planiranje sigurnosti', 'guide.resource.esafety':'eSafety Commissioner: sigurnost na internetu', 'guide.resource.sparc':'SPARC: planiranje sigurnosti kod uhođenja', 'guide.resource.rainn':'RAINN: medicinska pomoć nakon seksualnog napada',
+  'demo.or':'ILI', 'demo.tryDashboard':'Isprobaj demo kontrolnu tablu', 'demo.description':'Nije potreban nalog. Istražite kontrolnu tablu u privatnoj demo sesiji.', 'demo.indicator':'Demo režim', 'demo.reset':'Resetuj demo podatke', 'demo.exit':'Izađi iz demoa',
 };
+export default dict;

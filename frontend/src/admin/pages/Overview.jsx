@@ -7,7 +7,7 @@ import { Loading, Table, useAuth } from '../ui.jsx';
 const DETAIL_TILES = ['total_organizations', 'pending_organizations', 'available_countries'];
 const TILES = ['requiring_review', 'verified_organizations', 'published_services'];
 
-export default function Overview() {
+export default function Overview({ demoMode = false }) {
   const { t } = useI18n();
   const { is } = useAuth();
   const shortcuts = is('reviewer') ? [
@@ -18,7 +18,7 @@ export default function Overview() {
   ] : [
     ['/organizations', 'admin.organizations', Building2],
   ];
-  const { data, ...status } = useFetch('/stats');
+  const { data, ...status } = useFetch(demoMode ? '/demo/stats' : '/stats');
   const max = Math.max(1, ...(data?.by_status.map((s) => Number(s.n)) || []));
   function renderTile(key) {
     return <div className="card tile" key={key}><span>{t(`stats.${key}`)}</span><strong data-testid={`stat-${key}`}>{data[key]}</strong></div>;

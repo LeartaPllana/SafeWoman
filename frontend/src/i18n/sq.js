@@ -1,5 +1,5 @@
 // Generated from strings.psv - do not edit by hand.
-export default {
+const dict = {
   "loc.shareAndDashboard": "Ndaje me dikë dhe me dashboard-in",
   "loc.dashboardShare": "Ndaje vendndodhjen me dashboard-in",
   "loc.dashboardNotice": "Vendndodhja aktuale u shfaqet stafit deri në 24 orë.",
@@ -638,4 +638,8 @@ export default {
   "demo.caseError": "Rasti demo nuk u dërgua. Provo përsëri.",
   "demo.assistantNotice": "Asistent demo. Përdor vetëm të dhëna fiktive.",
   "demo.assistantReply": "Përgjigje e simuluar. Mund të dërgosh një raport testues anonim në panel.",
+  'nav.helplines': 'Direktoria e linjave të ndihmës', 'helplines.title': 'Direktoria e linjave të ndihmës', 'helplines.intro': 'Gjeni kontakte zyrtare për dhunën dhe dhunën në familje në Ballkanin Perëndimor.', 'helplines.selectCountry': 'Zgjidhni shtetin', 'helplines.service': 'Shërbimi', 'helplines.phone': 'Telefoni', 'helplines.source': 'Burimi zyrtar', 'helplines.verified': 'Verifikimi i fundit i burimit', 'helplines.call': 'Telefono linjën e ndihmës', 'helplines.disclaimer': 'Këto janë kontakte reale të linjave të ndihmës.',
+  'guide.resource.who':'OBSH: planifikimi i sigurisë', 'guide.resource.esafety':'eSafety Commissioner: siguria në internet', 'guide.resource.sparc':'SPARC: planifikimi i sigurisë ndaj ndjekjes', 'guide.resource.rainn':'RAINN: kujdesi mjekësor pas sulmit seksual',
 };
+Object.assign(dict, { 'demo.or':'OSE', 'demo.tryDashboard':'Provo Dashboard-in Demo', 'demo.description':'Nuk kërkohet llogari. Eksploro dashboard-in në një sesion privat demo.', 'demo.indicator':'Modalitet Demo', 'demo.reset':'Rivendos të dhënat demo', 'demo.exit':'Dil nga Demo' });
+export default dict;

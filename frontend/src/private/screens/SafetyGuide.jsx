@@ -119,10 +119,10 @@ export default function SafetyGuide() {
       <section className="guide-references" aria-label={t('guide.reference')}>
         <h2>{t('guide.reference')}</h2>
         <ul>
-          <li><a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/NAM-GBV-19-01-OPERATIONAL-GUIDANCE-2018-eng-Clinical-handbook-for-intimate-partner-violence.pdf" target="_blank" rel="noopener noreferrer">WHO: planning for safety</a></li>
-          <li><a href="https://www.esafety.gov.au/key-topics/domestic-family-violence/online-safety-checklist" target="_blank" rel="noopener noreferrer">eSafety Commissioner: online safety</a></li>
-          <li><a href="https://www.stalkingawareness.org/risk-and-safety/" target="_blank" rel="noopener noreferrer">SPARC: stalking safety planning</a></li>
-          <li><a href="https://rainn.org/help-and-healing/if-youve-been-assaulted/getting-medical-help-after-sexual-assault/" target="_blank" rel="noopener noreferrer">RAINN: medical care after sexual assault</a></li>
+            <li><a href="https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/NAM-GBV-19-01-OPERATIONAL-GUIDANCE-2018-eng-Clinical-handbook-for-intimate-partner-violence.pdf" target="_blank" rel="noopener noreferrer">{t('guide.resource.who')}</a></li>
+            <li><a href="https://www.esafety.gov.au/key-topics/domestic-family-violence/online-safety-checklist" target="_blank" rel="noopener noreferrer">{t('guide.resource.esafety')}</a></li>
+            <li><a href="https://www.stalkingawareness.org/risk-and-safety/" target="_blank" rel="noopener noreferrer">{t('guide.resource.sparc')}</a></li>
+            <li><a href="https://rainn.org/help-and-healing/if-youve-been-assaulted/getting-medical-help-after-sexual-assault/" target="_blank" rel="noopener noreferrer">{t('guide.resource.rainn')}</a></li>
         </ul>
       </section>
       <Link className="text-link" to="/safety/quick">{t('nav.safety')}</Link>

@@ -13,18 +13,20 @@ export async function createEmergencyCase(req, res) {
   const data = validate(req.body, {
     consent: { type: 'bool', required: true },
     country_id: { type: 'id', required: true },
+    demo: { type: 'bool' },
   });
   if (!data.consent) throw invalid({ consent: 'required' });
+  if (data.demo && !env.demoMode) throw new HttpError(403, 'demo_disabled');
   const contactCondition = env.production
     ? 'emergency_number IS NOT NULL AND emergency_verified_at IS NOT NULL'
     : '((emergency_number IS NOT NULL AND emergency_verified_at IS NOT NULL) OR sos_contact_number IS NOT NULL)';
   const [country] = await db.query(
-    `SELECT id, sos_contact_number FROM countries WHERE id = ? AND status = 'active' AND ${contactCondition}`,
+    `SELECT id, sos_contact_number FROM countries WHERE id = ? AND status = 'active'${data.demo ? '' : ` AND ${contactCondition}`}`,
     [data.country_id],
   );
   if (!country) throw new HttpError(409, 'emergency_number_unverified');
 
-  const id = await EmergencyCases.create(country.id, !env.production && !!country.sos_contact_number);
+  const id = await EmergencyCases.create(country.id, data.demo || (!env.production && !!country.sos_contact_number), data.demo ? 'not_opened' : 'dialer_opened');
   res.status(201).json({ data: { id, status: 'new' } });
 }
 

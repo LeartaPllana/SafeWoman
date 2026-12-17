@@ -1,12 +1,12 @@
 import { db } from '../config/db.js';
 
 export const EmergencyCases = {
-  async create(countryId, isDemonstration = true) {
+  async create(countryId, isDemonstration = true, callStatus = 'dialer_opened') {
     await db.query("DELETE FROM emergency_cases WHERE status = 'resolved' AND updated_at < UTC_TIMESTAMP() - INTERVAL 90 DAY");
     const result = await db.query(
       `INSERT INTO emergency_cases (country_id, emergency_type, priority, call_status, is_demonstration, details)
-       VALUES (?, 'sos_emergency', 'high', 'dialer_opened', ?, 'sos_activation')`,
-      [countryId, isDemonstration ? 1 : 0],
+       VALUES (?, 'sos_emergency', 'high', ?, ?, 'sos_activation')`,
+      [countryId, callStatus, isDemonstration ? 1 : 0],
     );
     return result.insertId;
   },

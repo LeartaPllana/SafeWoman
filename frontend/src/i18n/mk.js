@@ -1,5 +1,5 @@
 // Generated from strings.psv - do not edit by hand.
-export default {
+const dict = {
   "loc.shareAndDashboard": "Сподели со некого и со персоналот",
   "loc.dashboardShare": "Сподели локација",
   "loc.dashboardNotice": "Персоналот ја гледа локацијата до 24 часа.",
@@ -638,4 +638,8 @@ export default {
   "demo.caseError": "Демо случајот не е испратен. Обидете се повторно.",
   "demo.assistantNotice": "Демо асистент. Користете само измислени податоци.",
   "demo.assistantReply": "Симулиран одговор. Може да испратите анонимен тест-извештај до панелот.",
+  'nav.helplines': 'Директориум на линии за помош', 'helplines.title': 'Директориум на линии за помош', 'helplines.intro': 'Најдете официјални контакти за насилство и семејно насилство на Западен Балкан.', 'helplines.selectCountry': 'Изберете земја', 'helplines.service': 'Услуга', 'helplines.phone': 'Телефон', 'helplines.source': 'Официјален извор', 'helplines.verified': 'Последна проверка на изворот', 'helplines.call': 'Јави се на линијата за помош', 'helplines.disclaimer': 'Ова се вистински контакти на линии за помош.',
+  'guide.resource.who':'СЗО: планирање на безбедноста', 'guide.resource.esafety':'eSafety Commissioner: безбедност на интернет', 'guide.resource.sparc':'SPARC: планирање безбедност при следење', 'guide.resource.rainn':'RAINN: медицинска помош по сексуален напад',
 };
+Object.assign(dict, { 'demo.or':'ИЛИ', 'demo.tryDashboard':'Пробај демо контролна табла', 'demo.description':'Не е потребна сметка. Истражете ја контролната табла во приватна демо-сесија.', 'demo.indicator':'Демо режим', 'demo.reset':'Ресетирај демо податоци', 'demo.exit':'Излези од демо' });
+export default dict;

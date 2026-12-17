@@ -7,13 +7,17 @@ const { db } = await import('./config/db.js');
 const { pruneSafetyRecords } = await import('./models/safetyCasesModel.js');
 const { pruneCommunityRecords } = await import('./controllers/communityController.js');
 
-try {
-  await db.query('SELECT 1 AS ok');
-  await pruneSafetyRecords();
-  await pruneCommunityRecords();
-} catch (err) {
-  console.error('Cannot reach MySQL. Is it running in XAMPP and is backend/.env correct?', err.code || err.message);
-  process.exit(1);
+if (env.demoMode) {
+  console.log('Starting in DEMO_MODE without a database connection.');
+} else {
+  try {
+    await db.query('SELECT 1 AS ok');
+    await pruneSafetyRecords();
+    await pruneCommunityRecords();
+  } catch (err) {
+    console.error('Cannot reach MySQL. Is it running in XAMPP and is backend/.env correct?', err.code || err.message);
+    process.exit(1);
+  }
 }
 
 const retentionTimer = setInterval(() => {
@@ -25,4 +29,7 @@ const communityRetentionTimer = setInterval(() => {
 }, 24 * 60 * 60 * 1000);
 communityRetentionTimer.unref();
 
-createApp().listen(env.port, () => console.log(`NORA API listening on http://localhost:${env.port}`));
+const host = process.env.HOST || process.env.IP;
+createApp().listen(env.port, host, () => {
+  console.log(`NORA API listening on port ${env.port}`);
+});

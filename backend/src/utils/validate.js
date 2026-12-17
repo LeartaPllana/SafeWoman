@@ -1,7 +1,7 @@
 // Small allow-list validator: only declared fields survive.
 import { invalid } from './errors.js';
 
-export const UI_LANGS = ['sq', 'mk', 'bcms'];
+export const UI_LANGS = ['en', 'sq', 'mk', 'bcms'];
 
 const checks = {
   string: (v, r) => typeof v === 'string' && v.length <= (r.max ?? 255),

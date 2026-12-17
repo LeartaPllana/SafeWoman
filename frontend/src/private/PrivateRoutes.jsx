@@ -8,10 +8,11 @@ import { Safety, Language, Privacy, AccessSettings } from './screens/Info.jsx';
 import SafetyGuide from './screens/SafetyGuide.jsx';
 import SafetyAssistant from './screens/SafetyAssistant.jsx';
 import AnonymousCommunity from './screens/AnonymousCommunity.jsx';
+import HelplineDirectory from './screens/HelplineDirectory.jsx';
 
 export default function PrivateRoutes() {
   const routes = [
-    ['/home', Home], ['/support', SupportList], ['/support/:id', OrganizationDetail],
+    ['/home', Home], ['/support', SupportList], ['/support/:id', OrganizationDetail], ['/helplines', HelplineDirectory],
     ['/sos', Sos], ['/sos/active', SosActive], ['/location', LocationScreen], ['/message', MessageScreen],
     ['/emergency', EmergencyScreen], ['/quick-call', QuickCall], ['/contacts', Contacts], ['/community', AnonymousCommunity],
     ['/fake', FakeSetup], ['/call', FakeCallScreen], ['/safety', SafetyGuide], ['/assistant', SafetyAssistant],

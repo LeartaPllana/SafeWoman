@@ -67,7 +67,7 @@ export function FakeCallScreen() {
   const deadline = useRef(Date.now() + delay * 1000);
   const answeredAt = useRef(state?.active ? Date.now() : 0);
   const CallerIcon = state?.active ? Phone : User;
-  const caller = state?.active ? 'SOS Emergency Call' : fakePrefs.custom.trim() || t(`fake.caller.${fakePrefs.caller}`);
+  const caller = state?.active ? t('sos.emergencyCall') : fakePrefs.custom.trim() || t(`fake.caller.${fakePrefs.caller}`);
 
   async function playVoice() {
     if (voiceRequested.current) return;
@@ -241,7 +241,6 @@ export function FakeCallScreen() {
           </div>
         </>
       )}
-      <small className="phone-mark">{t('fake.simulated')}</small>
     </div>
   );
 }

@@ -12,4 +12,5 @@ RUN npm ci --omit=dev
 COPY backend/ ./
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 ENV NODE_ENV=production
+ENV DEMO_MODE=true
 CMD ["node", "src/server.js"]

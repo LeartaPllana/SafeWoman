@@ -1,54 +1,26 @@
-export const REGIONAL_LABELS = {
-  hr: {
-    'admin.overview': 'Pregled nadzorne ploče',
-    'admin.settings': 'Postavke nadzorne ploče',
-    'admin.signOut': 'Odjava',
-    'admin.aiReports': 'AI prijave o sigurnosti',
-    'aiReports.title': 'AI prijave o sigurnosti',
-    'home.assistantText': 'Dobij praktične savjete za svoju situaciju.',
-    'home.fakeText': 'Pokreni simulirani dolazni poziv ako ti treba razlog za odlazak.',
-    'home.communityText': 'Podijeli iskustva i pruži podršku drugima anonimno.',
-    'sos.dialerNotice': 'Telefonska aplikacija može zatražiti potvrdu. SHEild ne može potvrditi je li poziv upućen.',
-    'sos.noVerified': 'Za ovu državu nema provjerenog broja za hitne slučajeve. Koristi samo provjerene brojeve.',
-    'ai.title': 'AI asistent za sigurnost',
-    'ai.pick.followed': 'Netko me prati',
-    'ai.pick.threat': 'Netko mi prijeti',
-    'ai.quick.followed': 'Netko me prati. Što da učinim sada?',
-    'ai.quick.unsafe': 'Ne osjećam se sigurno na ulici. Pomozi mi da se sigurno udaljim.',
-    'ai.quick.threat': 'Netko mi prijeti. Što trebam učiniti?',
-    'ai.fastSteps': 'Uđi u trgovinu ili drugo prometno mjesto s osobljem. Ostani na prometnim, osvijetljenim ulicama. Nemoj ići kući ni sukobljavati se s tom osobom. Zatraži pomoć osoblja i nazovi osobu kojoj vjeruješ. U neposrednoj opasnosti kontaktiraj hitne službe ako je sigurno.',
-    'ai.country': 'Država za lokalne izvore pomoći',
-    'ai.openSOS': 'Otvori SOS mogućnosti',
-    'ai.reportWrite': 'Opiši što se dogodilo bez imena, kontaktnih podataka ili točnih adresa.',
-    'ai.providerPrivacy': 'AI odgovori stvaraju se lokalno. Demonstracijska nadzorna ploča prima anonimni opis koji pregledaš i pošalješ. SHEild u prijavi ne sprema ostatak razgovora ni odabranu državu.',
-    'ai.notConfigured': 'Lokalni AI model nije dostupan. Provjeri radi li Ollama i je li qwen3:8b instaliran.',
-    'ai.keptPrivate': 'Ovaj odgovor ostaje privatan i nije spremljen u bazu.',
-    'ai.summaryError': 'Nacrt nije izrađen. Razgovor nije spremljen.',
-    'ai.error': 'Odgovor nije dostupan. Pokušaj ponovno kada bude sigurno.',
-  },
-  sr: {
-    'admin.overview': 'Pregled kontrolne table',
-    'admin.settings': 'Podešavanja kontrolne table',
-    'admin.signOut': 'Odjava',
-    'admin.aiReports': 'AI prijave o bezbednosti',
-    'aiReports.title': 'AI prijave o bezbednosti',
-    'admin.verification': 'Red za proveru',
-    'home.assistant': 'AI asistent za bezbednost',
-    'home.assistantText': 'Dobij praktične savete za svoju situaciju.',
-    'home.fakeText': 'Pokreni simulirani dolazni poziv ako ti treba razlog da odeš.',
-    'home.communityText': 'Podeli iskustva i pruži podršku drugima anonimno.',
-    'sos.dialerNotice': 'Aplikacija za pozive može da zatraži potvrdu. SHEild ne može da potvrdi da li je poziv upućen.',
-    'sos.noVerified': 'Za ovu državu nema proverenog broja za hitne slučajeve. Koristi samo proverene brojeve.',
-    'ai.title': 'AI asistent za bezbednost',
-    'ai.pick.unsafe': 'Ne osećam se bezbedno',
-    'ai.quick.unsafe': 'Ne osećam se bezbedno na ulici. Pomozi mi da se bezbedno sklonim.',
-    'ai.fastSteps': 'Uđi u prodavnicu ili na drugo prometno mesto sa osobljem. Ostani na prometnim, osvetljenim ulicama. Nemoj ići kući ni sukobljavati se sa tom osobom. Zatraži pomoć osoblja i pozovi osobu od poverenja. U neposrednoj opasnosti pozovi hitne službe ako je bezbedno.',
-    'ai.chatSettings': 'Podešavanja razgovora',
-    'ai.shortDisclaimer': 'Ova demo verzija se ne prati. Za hitnu pomoć otvori SOS.',
-    'ai.loading': 'Priprema se savet…',
-    'ai.error': 'Odgovor nije dostupan. Pokušaj ponovo kada bude bezbedno.',
-    'ai.notConfigured': 'Lokalni AI model nije dostupan. Proveri da li Ollama radi i da li je qwen3:8b instaliran.',
-    'ai.reportWrite': 'Opiši šta se dogodilo bez imena, kontakt podataka ili tačnih adresa.',
-    'ai.providerPrivacy': 'AI odgovori se generišu lokalno. Demo kontrolna tabla prima anonimni opis koji pregledaš i pošalješ. SHEild u prijavi ne čuva ostatak razgovora niti izabranu državu.',
-  },
+import bcms from './bcms.js';
+
+const copy = (value) => ({ ...value });
+const replaceAll = (dictionary, replacements) => Object.fromEntries(
+  Object.entries(dictionary).map(([key, value]) => [key, replacements.reduce((text, [from, to]) => text.replace(from, to), value)]),
+);
+
+const bs = copy(bcms);
+const hr = replaceAll(bcms, [[/glasnoće/g, 'jačine zvuka']]);
+const sr = replaceAll(bcms, [
+  [/Podijelite/g, 'Podelite'], [/Podijeli/g, 'Podeli'], [/podijelite/g, 'podelite'], [/podijeli/g, 'podeli'],
+  [/prijeti/g, 'preti'], [/Prijeti/g, 'Preti'], [/izvješt/g, 'izvešt'], [/Izvješt/g, 'Izvešt'],
+  [/glasnoće/g, 'jačine zvuka'], [/Glasnoće/g, 'Jačine zvuka'],
+  [/pregledniku/g, 'pregledaču'], [/Pregledniku/g, 'Pregledaču'], [/preglednika/g, 'pregledača'], [/Preglednika/g, 'Pregledača'],
+  [/pokuš/g, 'pokuš'], [/Pokuš/g, 'Pokuš'], [/sigurn/g, 'bezbed'], [/Sigurn/g, 'Bezbed'],
+  [/osjeć/g, 'oseć'], [/Osjeć/g, 'Oseć'], [/riješ/g, 'reš'], [/Riješ/g, 'Reš'],
+  [/obavijest/g, 'obavest'], [/Obavijest/g, 'Obavest'], [/povjer/g, 'pover'], [/Povjer/g, 'Pover'],
+]);
+
+const overrides = {
+  bs: { 'role.super_admin': 'Super administrator', 'community.reason.spam': 'Neželjeni sadržaj', 'communityAdmin.tab.messages': 'Razgovori', 'sos.emergencyCall': 'Opcije za hitni poziv' },
+  hr: { 'role.super_admin': 'Superadministrator', 'community.reason.spam': 'Neželjeni sadržaj', 'communityAdmin.tab.messages': 'Razgovori', 'sos.emergencyCall': 'Opcije za hitni poziv' },
+  sr: { 'role.super_admin': 'Superadministrator', 'community.reason.spam': 'Neželjeni sadržaj', 'communityAdmin.tab.messages': 'Razgovori', 'sos.emergencyCall': 'Hitni SOS poziv' },
 };
+const complete = (dictionary, locale) => Object.freeze({ ...dictionary, ...overrides[locale] });
+export const REGIONAL_LABELS = { bs: complete(bs, 'bs'), hr: complete(hr, 'hr'), sr: complete(sr, 'sr') };

@@ -1,4 +1,5 @@
 import express, { Router } from 'express';
+import { env } from '../config/env.js';
 import * as auth from '../controllers/authController.js';
 import * as orgs from '../controllers/organizationController.js';
 import * as services from '../controllers/serviceController.js';
@@ -12,6 +13,7 @@ import * as safetyAssistant from '../controllers/safetyAssistantController.js';
 import * as aiReports from '../controllers/aiReportController.js';
 import * as aiAudio from '../controllers/aiAudioController.js';
 import * as community from '../controllers/communityController.js';
+import * as demo from '../controllers/demoController.js';
 import { requireAuth, requireRole, optionalAdminScope } from '../middleware/auth.js';
 import { emergencyCaseLimiter, locationShareLimiter, loginLimiter, userActivityLimiter, safetyAssistantLimiter, aiAudioLimiter, communityReadLimiter, communityWriteLimiter } from '../middleware/security.js';
 import { handle } from '../utils/errors.js';
@@ -22,17 +24,18 @@ const staff = (method, path, roles, fn) =>
   router[method](path, requireAuth, ...(roles ? [requireRole(...roles)] : []), handle(fn));
 
 router.get('/health', (_req, res) => res.json({ ok: true }));
-router.post('/shared-locations', locationShareLimiter, handle(safetyCases.createSharedLocation));
+router.post('/shared-locations', locationShareLimiter, demo.captureDemo, handle(safetyCases.createSharedLocation));
 staff('get', '/admin/shared-locations', ['reviewer'], safetyCases.listSharedLocations);
-router.post('/emergency-cases', emergencyCaseLimiter, handle(safetyCases.createEmergencyCase));
+router.post('/emergency-cases', emergencyCaseLimiter, demo.captureDemo, handle(safetyCases.createEmergencyCase));
 staff('get', '/emergency-cases', ['reviewer'], safetyCases.listEmergencyCases);
 staff('put', '/emergency-cases/:id', ['reviewer'], safetyCases.updateEmergencyCase);
 router.post('/user-activity', userActivityLimiter, handle(safetyCases.createUserActivity));
 staff('get', '/user-activity', ['reviewer'], safetyCases.getActivityAnalytics);
+router.get('/ai/config', (_req, res) => res.json({ data: { cloud: !env.demoMode && Boolean(env.groqApiKey), demo: env.demoMode } }));
 router.post('/safety-assistant', safetyAssistantLimiter, handle(safetyAssistant.reply));
 router.post('/ai/chat', safetyAssistantLimiter, handle(safetyAssistant.reply));
 router.post('/ai/summarize', safetyAssistantLimiter, handle(safetyAssistant.summarize));
-router.post('/ai/reports', emergencyCaseLimiter, handle(aiReports.create));
+router.post('/ai/reports', emergencyCaseLimiter, demo.captureDemo, handle(aiReports.create));
 staff('get', '/admin/ai-reports', ['reviewer'], aiReports.list);
 staff('get', '/admin/ai-reports/:id', ['reviewer'], aiReports.get);
 staff('patch', '/admin/ai-reports/:id/status', ['reviewer'], aiReports.updateStatus);
@@ -43,7 +46,7 @@ router.post('/ai/speech-to-text', aiAudioLimiter, express.raw({ type: ['audio/we
 router.get('/community/session', communityReadLimiter, community.communitySession, handle(community.getSession));
 router.get('/community/categories', communityReadLimiter, community.communitySession, handle(community.listCategories));
 router.get('/community/posts', communityReadLimiter, community.communitySession, handle(community.listPosts));
-router.post('/community/posts', communityWriteLimiter, community.communitySession, handle(community.createPost));
+router.post('/community/posts', communityWriteLimiter, demo.captureDemo, community.communitySession, handle(community.createPost));
 router.put('/community/posts/:id', communityWriteLimiter, community.communitySession, handle(community.updatePost));
 router.delete('/community/posts/:id', communityWriteLimiter, community.communitySession, handle(community.deletePost));
 router.get('/community/posts/:id/comments', communityReadLimiter, community.communitySession, handle(community.listComments));
@@ -69,6 +72,13 @@ router.post('/auth/login', loginLimiter, handle(auth.login));
 router.post('/auth/logout', handle(auth.logout));
 staff('get', '/auth/me', null, auth.me);
 staff('put', '/auth/password', null, auth.changePassword);
+router.post('/demo/session', handle(demo.start));
+router.get('/demo/session', handle(demo.me));
+router.post('/demo/reset', handle(demo.reset));
+router.post('/demo/logout', handle(demo.logout));
+router.get('/demo/stats', handle(demo.stats));
+  router.get('/demo/sections', handle(demo.sections));
+  router.patch('/demo/community/:id', handle(demo.communityAction));
 
 read('/organizations', orgs.list);
 read('/organizations/:id', orgs.get);

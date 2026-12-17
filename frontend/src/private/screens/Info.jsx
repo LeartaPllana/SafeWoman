@@ -30,15 +30,8 @@ export function Language() {
 
 export function Privacy() {
   const { t } = useI18n();
-  const { updateContacts, setFakePrefs } = usePrivate();
-  const [step, setStep] = useState('idle');
   const [activityAllowed, setActivityAllowed] = useState(() => load('activityConsent', false) === true);
   const [sosReportAllowed, setSosReportAllowed] = useState(() => load('sosReportConsent', false) === true);
-  function erase() {
-    updateContacts([]);
-    setFakePrefs(DEFAULT_FAKE);
-    setStep(eraseAll() ? 'done' : 'failed');
-  }
   return (
     <Screen title={t('privacy.title')}>
       {[1, 2, 3, 4, 5].map((n) => <p className="card" key={n}>{t(`privacy.${n}`)}</p>)}
@@ -58,19 +51,23 @@ export function Privacy() {
         }} /> {t('sos.reportConsent')}</label>
         <p className="note">{t('sos.reportConsentDetails')}</p>
       </section>
-      {step === 'confirm' ? (
-        <div className="card">
-          <p>{t('privacy.eraseConfirm')}</p>
-          <div className="row">
-            <button type="button" className="btn btn-danger" onClick={erase}>{t('common.delete')}</button>
-            <button type="button" className="btn" onClick={() => setStep('idle')}>{t('common.cancel')}</button>
-          </div>
-        </div>
-      ) : <button type="button" className="btn" onClick={() => setStep('confirm')}>{t('privacy.erase')}</button>}
-      {step === 'done' && <p className="note" role="status">{t('privacy.erased')}</p>}
-      {step === 'failed' && <p className="note" role="alert">{t('common.saveFailed')}</p>}
+      <EraseLocalData />
     </Screen>
   );
+}
+
+export function EraseLocalData({ onErased } = {}) {
+  const { t } = useI18n();
+  const { updateContacts, setFakePrefs } = usePrivate();
+  const [step, setStep] = useState('idle');
+  function erase() {
+    updateContacts([]);
+    setFakePrefs(DEFAULT_FAKE);
+    const erased = eraseAll();
+    if (erased && onErased) onErased();
+    else setStep(erased ? 'done' : 'failed');
+  }
+  return <><button type="button" className="btn" onClick={() => setStep('confirm')}>{t('privacy.erase')}</button>{step === 'confirm' && <div className="card erase-confirmation" role="dialog" aria-describedby="erase-local-data-confirm"><p id="erase-local-data-confirm">{t('privacy.eraseConfirm')}</p><div className="row"><button type="button" className="btn btn-danger" onClick={erase}>{t('common.delete')}</button><button type="button" className="btn" onClick={() => setStep('idle')}>{t('common.cancel')}</button></div></div>}{step === 'done' && <p className="note" role="status">{t('privacy.erased')}</p>}{step === 'failed' && <p className="note" role="alert">{t('common.saveFailed')}</p>}</>;
 }
 
 export function AccessSettings() {

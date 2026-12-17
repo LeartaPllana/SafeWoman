@@ -256,7 +256,7 @@ export default function Calculator({ state, setState, onUnlock, onSos, exitedAt 
         <header><button type="button" className="history-edit" onClick={() => setEditingHistory((editing) => !editing)}>{editingHistory ? 'Done' : 'Edit'}</button><button type="button" className="history-close" onClick={() => setShowHistory(false)} aria-label="Close history">×</button></header>
         <div className="history-day">Today</div>
         {history.length === 0 ? <p>There’s no history yet.</p> : history.map(({ expression, value }, index) => (
-          <div className="calc-mobile-history-item" key={`${expression}-${index}`}><span>{expression}</span><strong>{value}</strong>{editingHistory && <button type="button" onClick={() => setHistory((entries) => entries.filter((_, itemIndex) => itemIndex !== index))} aria-label="Delete calculation"><Trash2 size={16} /></button>}</div>
+          <div className="calc-mobile-history-item" key={`${expression}-${index}`}><span>{expression}</span><strong>{value}</strong>{editingHistory && <button type="button" onClick={() => setHistory((entries) => entries.filter((_, itemIndex) => itemIndex !== index))} aria-label={t('calc.delete')}><Trash2 size={16} /></button>}</div>
         ))}
         {history.length > 0 && <button type="button" className="history-clear-mobile" onClick={() => setHistory([])}><Trash2 size={17} /> Clear history</button>}
       </section>}

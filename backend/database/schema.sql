@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS admin_sessions (
   FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS demo_sessions (
+  token_hash CHAR(64) NOT NULL PRIMARY KEY,
+  expires_at BIGINT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_seen_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- Anonymous Community: posts remain private to their author until moderator approval.
 CREATE TABLE IF NOT EXISTS community_categories (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
