@@ -5,7 +5,7 @@ const MAX_LENGTH = 60;
 export const initialState = { expr: '', result: null, error: false };
 
 function tokenize(expr) {
-  return expr.match(/\d+(\.\d*)?(e[+-]?\d+)?|\.\d+|[+−×÷%]/g) || [];
+  return expr.match(/\d+(\.\d*)?(e[+-]?\d+)?|\.\d+|[()+^+−×÷%]/g) || [];
 }
 
 /** Throws on malformed input or division by zero. */
@@ -16,9 +16,16 @@ export function evaluate(expr) {
   function factor() {
     let sign = 1;
     while (tokens[pos] === '−' || tokens[pos] === '+') if (tokens[pos++] === '−') sign = -sign;
-    const t = tokens[pos++];
-    const value = Number(t);
-    if (t === undefined || Number.isNaN(value)) throw new Error('syntax');
+    let value;
+    if (tokens[pos] === '(') {
+      pos++;
+      value = expression();
+      if (tokens[pos++] !== ')') throw new Error('syntax');
+    } else {
+      const t = tokens[pos++];
+      value = Number(t);
+      if (t === undefined || Number.isNaN(value)) throw new Error('syntax');
+    }
     let percents = 0;
     while (tokens[pos] === '%') { pos++; percents++; }
     return { value: sign * value, percents };
@@ -29,6 +36,11 @@ export function evaluate(expr) {
     const first = factor();
     let value = resolve(first);
     let single = true;
+    while (tokens[pos] === '^') {
+      pos++;
+      value **= resolve(factor());
+      single = false;
+    }
     while (tokens[pos] === '×' || tokens[pos] === '÷') {
       const op = tokens[pos++];
       const rhs = resolve(factor());
@@ -39,14 +51,17 @@ export function evaluate(expr) {
     return { value, isPercent: single && first.percents === 1 };
   }
 
-  let total = term().value;
-  while (tokens[pos] === '+' || tokens[pos] === '−') {
-    const op = tokens[pos++];
-    const t = term();
-    // Like a pocket calculator: 200 + 10% adds 10% of 200.
-    const rhs = t.isPercent ? total * t.value : t.value;
-    total = op === '+' ? total + rhs : total - rhs;
+  function expression() {
+    let total = term().value;
+    while (tokens[pos] === '+' || tokens[pos] === '−') {
+      const op = tokens[pos++];
+      const t = term();
+      const rhs = t.isPercent ? total * t.value : t.value;
+      total = op === '+' ? total + rhs : total - rhs;
+    }
+    return total;
   }
+  const total = expression();
   if (pos !== tokens.length || !Number.isFinite(total)) throw new Error('syntax');
   return total;
 }
@@ -126,6 +141,10 @@ export function press(state, key) {
   } else if (key === '%') {
     if (!/[\d%.]$/.test(expr)) return state;
     expr = `${expr.replace(/\.$/, '')}%`;
+  } else if (key === '(' || key === ')') {
+    expr += key;
+  } else if (key === 'xʸ') {
+    expr += '^';
   } else return state;
 
   return { expr, result: null, error: false };
