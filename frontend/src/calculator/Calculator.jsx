@@ -94,6 +94,9 @@ export default function Calculator({ state, setState, onUnlock, onSos, exitedAt 
   handlers.current.short = (key) => {
     playCalculatorClick();
     key = ({ mc: 'MC', mr: 'MR', 'm+': 'M+', 'm−': 'M−' }[key] ?? key);
+    // The discreet first X key opens SOS Emergency in the public calculator.
+    // Scientific mode keeps its normal delete behaviour.
+    if (mobileMode !== 'scientific' && key === 'DEL') return onSos();
     if (!desktop && mobileMode === 'scientific') {
       const source = stateRef.current.expr || '0';
       let value = NaN;
