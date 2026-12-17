@@ -1,6 +1,6 @@
 // Caches static files only (the app shell and built assets). API responses and
 // the admin HTML page are never cached.
-const CACHE = 'shell-v1';
+const CACHE = 'shell-v17-phone-calculator-icon';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -9,7 +9,7 @@ self.addEventListener('install', (event) => {
     const html = await res.clone().text();
     await cache.put('/index.html', res);
     const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-    await cache.addAll([...assets, '/manifest.webmanifest', '/icon.svg', '/icons/icon-192.png']);
+    await cache.addAll([...assets, '/manifest.webmanifest?v=13', '/icons/icon-192.png?v=13', '/icons/icon-512.png?v=13']);
     await self.skipWaiting();
   })());
 });

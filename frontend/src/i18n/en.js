@@ -4,6 +4,15 @@ const humanize = (key) => key.split('.').slice(1).join(' ').replace(/([a-z])([A-
 const dict = Object.fromEntries(Object.keys(sq).map((key) => [key, humanize(key)]));
 
 Object.assign(dict, {
+  'cases.callStatus.not_opened': 'Dialer not opened',
+  'demo.sendCase': 'Send a demo SOS case',
+  'demo.caseSent': 'Demo case sent to the dashboard. No call was placed.',
+  'demo.caseError': 'The demo case could not be sent. Try again.',
+  'demo.assistantNotice': 'Demo assistant. Use fictional information only.',
+  'demo.assistantReply': 'Simulated reply. You can send an anonymous test report to the dashboard.',
+});
+
+Object.assign(dict, {
   'admin.community': 'Community Management',
   'ai.fastTitle': "If someone is following you",
   'ai.fastSteps': "Go to a busy, staffed place such as a shop. Stay on busy, well-lit streets; don't go home or confront the person. Ask staff for help and call someone you trust. In immediate danger, contact local emergency services if safe.",

@@ -391,6 +391,7 @@ error.institution_not_verified|Institucioni i caktuar duhet të jetë organizat�
 home.assistant|Asistenti AI i sigurisë|AI асистент за безбедност|AI asistent za sigurnost
 home.assistantText|Merr udhëzim praktik për situatën tënde.|Добиј практични совети за твојата ситуација.|Dobij praktične savjete za svoju situaciju.
 field.demo_contact|Numri demonstrues i SHEild-s|Демо број на SHEild|Demo broj SHEild-e
+cases.callStatus.not_opened|Hapësja e telefonit nuk u hap|Телефонскиот бирач не е отворен|Birač telefona nije otvoren
 field.callStatus|Statusi i thirrjes|Статус на повикот|Status poziva
 cases.callStatus.dialer_opened|Hapësja e telefonit u hap|Телефонскиот бирач е отворен|Otvoren birač telefona
 cases.caseKind|Lloji i rastit|Вид на случај|Vrsta slučaja
@@ -635,3 +636,9 @@ loc.dashboard.sending|Po dërgohet vendndodhja...|Се испраќа...|Slanje 
 loc.dashboard.sent|Vendndodhja u dërgua në dashboard.|Локацијата е испратена.|Lokacija je poslana.
 loc.dashboard.failed|Vendndodhja nuk u dërgua. Kontrollo lejen dhe provo sërish.|Не е испратено. Обидете се повторно.|Lokacija nije poslana. Provjerite dozvolu i pokušajte ponovo.
 loc.shareAndDashboard|Ndaje me dikë dhe me dashboard-in|Сподели со некого и со персоналот|Podijeli s nekim i s osobljem
+
+demo.sendCase|Dërgo një rast SOS demo|Испрати демо СОС случај|Pošalji demo SOS slučaj
+demo.caseSent|Rasti demo u dërgua në panel. Nuk u krye asnjë telefonatë.|Демо случајот е испратен до панелот. Немаше повик.|Demo slučaj je poslan na kontrolnu ploču. Poziv nije upućen.
+demo.caseError|Rasti demo nuk u dërgua. Provo përsëri.|Демо случајот не е испратен. Обидете се повторно.|Demo slučaj nije poslan. Pokušajte ponovo.
+demo.assistantNotice|Asistent demo. Përdor vetëm të dhëna fiktive.|Демо асистент. Користете само измислени податоци.|Demo asistent. Koristite samo izmišljene podatke.
+demo.assistantReply|Përgjigje e simuluar. Mund të dërgosh një raport testues anonim në panel.|Симулиран одговор. Може да испратите анонимен тест-извештај до панелот.|Simulirani odgovor. Možete poslati anonimni testni izvještaj na kontrolnu ploču.

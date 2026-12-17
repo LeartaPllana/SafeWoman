@@ -63,6 +63,13 @@ export function OrganizationList() {
 
 const BLANK = { country_id: '', name: '', phone: '', email: '', website: '', address: '', source_url: '', internal_notes: '', category_ids: [], language_codes: [], translations: {} };
 
+function normalizeWebAddress(value) {
+  const address = value.trim();
+  return /^(?:[\w-]+\.)+[\w-]+(?=[:/?#]|$)/u.test(address) && !address.includes('://')
+    ? `https://${address}`
+    : address;
+}
+
 export function OrganizationForm() {
   const { id } = useParams();
   const { t, lang } = useI18n();
@@ -93,27 +100,33 @@ export function OrganizationForm() {
 
   function submit(e) {
     e.preventDefault();
-    const body = { ...form, country_id: Number(form.country_id) || null, translations: cleanTranslations(form.translations, SPEC) };
+    const body = {
+      ...form,
+      country_id: Number(form.country_id) || null,
+      website: normalizeWebAddress(form.website),
+      source_url: normalizeWebAddress(form.source_url),
+      translations: cleanTranslations(form.translations, SPEC),
+    };
     action.run(() => api(id ? `/organizations/${id}` : '/organizations', { method: id ? 'PUT' : 'POST', body }),
       (data) => navigate(`/organizations/${data.id}`, { state: { reverify: data.requires_reverification } }));
   }
 
   return (
-    <form onSubmit={submit} noValidate>
+    <form onSubmit={submit}>
       <h1>{t(id ? 'common.edit' : 'common.add')}: {t('adm.type.organization')}</h1>
       <div className="card grid2">
-        {input('name', { maxLength: 200 })}
+        {input('name', { maxLength: 200, required: true })}
         <Field label={t('field.country_id')}>
-          <select name="country_id" value={form.country_id} onChange={(e) => setForm({ ...form, country_id: e.target.value })}>
+          <select name="country_id" required value={form.country_id} onChange={(e) => setForm({ ...form, country_id: e.target.value })}>
             <option value="">—</option>
             {countries.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </Field>
         {input('phone', { type: 'tel' })}
         {input('email', { type: 'email' })}
-        {input('website', { type: 'url' })}
+        {input('website', { inputMode: 'url' })}
         {input('address', { maxLength: 300 })}
-        {input('source_url', { type: 'url' })}
+        {input('source_url', { inputMode: 'url' })}
         {input('internal_notes')}
       </div>
       <fieldset className="card checks">

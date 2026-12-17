@@ -7,6 +7,7 @@ import { telHref, smsHref, probablyPhone } from '../lib/phone.js';
 import { buildMessage, mapLink, shareText, copyText } from '../lib/location.js';
 import { recordActivity } from '../lib/activity.js';
 import { api } from '../lib/api.js';
+import { useFetch } from '../lib/useFetch.js';
 import { load, save } from '../lib/storage.js';
 
 export function CallLink({ phone, label, variant = '', onDial }) {
@@ -177,6 +178,8 @@ export function MessagePanel() {
 /** Emergency numbers are shown only if the server marks them verified. Cached for offline use. */
 export function EmergencyCall() {
   const { t, lang } = useI18n();
+  const { data: config } = useFetch('/ai/config');
+  const [demoStatus, setDemoStatus] = useState('');
   const [cache, setCache] = useState(() => load('numbers', null));
   const [offline, setOffline] = useState(false);
   const [countryId, setCountryId] = useState(() => load('country', ''));
@@ -192,6 +195,15 @@ export function EmergencyCall() {
   }, [lang]);
 
   const country = cache?.list.find((c) => String(c.id) === String(countryId));
+  async function sendDemoCase() {
+    setDemoStatus('sending');
+    try {
+      await api('/emergency-cases', { method: 'POST', body: { consent: true, demo: true, country_id: country.id } });
+      setDemoStatus('sent');
+    } catch {
+      setDemoStatus('error');
+    }
+  }
   function onEmergencyDial() {
     recordActivity('sos_activation', country.id);
     if (load('sosReportConsent', false) === true) {
@@ -211,7 +223,13 @@ export function EmergencyCall() {
         </select>
       </label>
       {offline && cache && <p className="note">{t('emergency.cached')} {formatDate(cache.at, true)}</p>}
-      {country?.emergency_number ? (
+      {config?.demo ? (
+        <>
+          <button type="button" className="btn btn-primary" disabled={!country || demoStatus === 'sending'} onClick={sendDemoCase}>{t('demo.sendCase')}</button>
+          {demoStatus === 'sent' && <p role="status">{t('demo.caseSent')}</p>}
+          {demoStatus === 'error' && <p role="alert">{t('demo.caseError')}</p>}
+        </>
+      ) : country?.emergency_number ? (
         <>
           <CallLink variant="btn-danger" onDial={onEmergencyDial} phone={country.emergency_number} label={`${t('emergency.callNumber')} ${country.emergency_number}`} />
           <p className="note">{t('emergency.verifiedOn')} {formatDate(country.emergency_verified_at)}</p>

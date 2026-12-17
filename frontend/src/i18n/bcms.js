@@ -398,6 +398,7 @@ export default {
   "home.assistant": "AI asistent za sigurnost",
   "home.assistantText": "Dobij praktične savjete za svoju situaciju.",
   "field.demo_contact": "Demo broj SHEild-e",
+  "cases.callStatus.not_opened": "Birač telefona nije otvoren",
   "field.callStatus": "Status poziva",
   "cases.callStatus.dialer_opened": "Otvoren birač telefona",
   "cases.caseKind": "Vrsta slučaja",
@@ -632,4 +633,9 @@ export default {
   "ai.quick.followed": "Neko me prati. Šta da uradim sada?",
   "ai.quick.unsafe": "Ne osjećam se sigurno na ulici. Pomozi mi da se sigurno sklonim.",
   "ai.quick.threat": "Neko mi prijeti. Šta treba da uradim?",
+  "demo.sendCase": "Pošalji demo SOS slučaj",
+  "demo.caseSent": "Demo slučaj je poslan na kontrolnu ploču. Poziv nije upućen.",
+  "demo.caseError": "Demo slučaj nije poslan. Pokušajte ponovo.",
+  "demo.assistantNotice": "Demo asistent. Koristite samo izmišljene podatke.",
+  "demo.assistantReply": "Simulirani odgovor. Možete poslati anonimni testni izvještaj na kontrolnu ploču.",
 };

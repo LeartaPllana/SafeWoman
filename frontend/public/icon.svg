@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2c2c2e"/><rect x="14" y="10" width="36" height="12" rx="3" fill="#d1d1d6"/><g fill="#8e8e93"><circle cx="19" cy="33" r="4"/><circle cx="32" cy="33" r="4"/><circle cx="19" cy="48" r="4"/><circle cx="32" cy="48" r="4"/></g><g fill="#ff9f0a"><circle cx="45" cy="33" r="4"/><circle cx="45" cy="48" r="4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#858585"/><stop offset="1" stop-color="#444"/></linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f5f5"/><stop offset="1" stop-color="#c9c9c9"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#202020"/><stop offset="1" stop-color="#090909"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#858585"/><stop offset="1" stop-color="#626262"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="2" y="2" width="508" height="508" rx="112" fill="url(#plate)" stroke="#fff" stroke-width="4"/>
+  <rect x="130" y="55" width="260" height="390" rx="35" fill="url(#body)" stroke="#050505" stroke-width="7" filter="url(#shadow)"/>
+  <rect x="160" y="89" width="200" height="92" rx="9" fill="url(#screen)" stroke="#aaa" stroke-width="3"/>
+  <g fill="#ddd" stroke="#fff" stroke-width="2">
+    <circle cx="190" cy="244" r="25"/><circle cx="261" cy="244" r="25"/>
+    <circle cx="190" cy="316" r="25"/><circle cx="261" cy="316" r="25"/>
+    <circle cx="190" cy="388" r="25"/><circle cx="261" cy="388" r="25"/>
+  </g>
+  <g fill="#ff8a00" stroke="#ffad43" stroke-width="2">
+    <circle cx="333" cy="244" r="25"/><circle cx="333" cy="316" r="25"/><circle cx="333" cy="388" r="25"/>
+  </g>
+</svg>

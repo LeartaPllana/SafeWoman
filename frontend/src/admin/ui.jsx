@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { useI18n, APP_LANGUAGES, DICTS } from '../i18n/index.jsx';
+import { useI18n, APP_LANGUAGES, LANGUAGES, DICTS } from '../i18n/index.jsx';
 
 export const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);

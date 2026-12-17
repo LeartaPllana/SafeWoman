@@ -398,6 +398,7 @@ export default {
   "home.assistant": "Asistenti AI i sigurisë",
   "home.assistantText": "Merr udhëzim praktik për situatën tënde.",
   "field.demo_contact": "Numri demonstrues i SHEild-s",
+  "cases.callStatus.not_opened": "Hapësja e telefonit nuk u hap",
   "field.callStatus": "Statusi i thirrjes",
   "cases.callStatus.dialer_opened": "Hapësja e telefonit u hap",
   "cases.caseKind": "Lloji i rastit",
@@ -632,4 +633,9 @@ export default {
   "ai.quick.followed": "Dikush po më ndjek. Çfarë të bëj tani?",
   "ai.quick.unsafe": "Nuk ndihem e sigurt në rrugë. Më ndihmo të largohem sigurt.",
   "ai.quick.threat": "Dikush po më kërcënon. Çfarë duhet të bëj?",
+  "demo.sendCase": "Dërgo një rast SOS demo",
+  "demo.caseSent": "Rasti demo u dërgua në panel. Nuk u krye asnjë telefonatë.",
+  "demo.caseError": "Rasti demo nuk u dërgua. Provo përsëri.",
+  "demo.assistantNotice": "Asistent demo. Përdor vetëm të dhëna fiktive.",
+  "demo.assistantReply": "Përgjigje e simuluar. Mund të dërgosh një raport testues anonim në panel.",
 };
